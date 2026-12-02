@@ -542,6 +542,36 @@ strong {
   margin: 0;
 }
 
+/* Kasten "Auf einen Blick": schmal einspaltig, mittel zwei Spalten mit der letzten Karte über die ganze Breite,
+   breit oben drei und unten zwei gleich breite Karten. Karten einer Reihe sind gleich hoch (Raster dehnt). */
+.eckdaten-blick {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 46rem) and (max-width: 63.99rem) {
+  .eckdaten-blick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eckdaten-blick > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .eckdaten-blick {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .eckdaten-blick > div {
+    grid-column: span 2;
+  }
+
+  .eckdaten-blick > div:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
 .stufen,
 .liste,
 .schritte {
