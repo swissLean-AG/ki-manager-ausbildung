@@ -1185,6 +1185,19 @@ h3,
       transform: scaleX(1);
     }
 
+    /* Mit dem vierten Menüpunkt "Praxis" fehlte neben Marke, Sprung und Knopf der Platz, die Marke brach um und der
+       Kopf wurde höher. Nur dann engere Menüpunkte; ohne den Menüpunkt bleibt der Kopf wie bisher. Gemessen von
+       1024 bis 1440 px, auch mit Bildlaufleiste: Kopf einzeilig. */
+    .menue-liste:has(> li > a[href='/praxis/']) .menue-link {
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+
+    .menue-liste:has(> li > a[href='/praxis/']) .menue-link::before {
+      left: 0.5rem;
+      right: 0.5rem;
+    }
+
     /* Ohne Skript: Tafel nur, solange Zeiger oder Fokus im Untermenü sind, damit sie nichts dauerhaft verdeckt. */
     html:not(.menue-js) .menue-unter:not(:focus-within):not(:hover) > .menue-panel {
       display: none;

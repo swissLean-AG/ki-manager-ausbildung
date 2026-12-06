@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ki-manager-ausbildung.ch/</loc>
     <lastmod>2026-12-02</lastmod>
@@ -7,6 +7,10 @@
   <url>
     <loc>https://ki-manager-ausbildung.ch/fragen/</loc>
     <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://ki-manager-ausbildung.ch/praxis/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/impressum/</loc>
@@ -23,6 +27,14 @@
   <url>
     <loc>https://ki-manager-ausbildung.ch/datenschutz/</loc>
     <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://ki-manager-ausbildung.ch/praxis/tipps/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://ki-manager-ausbildung.ch/ueber/stefan-bischof/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/leistungen/prozessanalyse/</loc>
@@ -51,5 +63,12 @@
   <url>
     <loc>https://ki-manager-ausbildung.ch/leistungen/digitale-transformation/</loc>
     <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://ki-manager-ausbildung.ch/praxis/ki-verantwortlicher-erste-dreissig-tage/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <image:image>
+      <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/ki-verantwortlicher-erste-dreissig-tage-1600.webp</image:loc>
+    </image:image>
   </url>
 </urlset>

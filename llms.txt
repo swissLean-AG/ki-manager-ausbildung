@@ -36,6 +36,13 @@ Stand: 13.11.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sin
 - [Digitale Transformation](https://ki-manager-ausbildung.ch/leistungen/digitale-transformation/): Wegweiser für die Digitalisierung im KMU: sehen, vereinfachen, verbinden, KI einsetzen, mit der passenden Leistung zu jedem Schritt.
 - [Strategische Beratung](https://ki-manager-ausbildung.ch/leistungen/strategische-beratung/): Mit der Geschäftsleitung Nordstern, Jahresziele und Roadmap festlegen und jedes Jahr in einem Zielworkshop überprüfen.
 
+## Praxis
+
+- [Praxis](https://ki-manager-ausbildung.ch/praxis/): Erfahrungen, Tipps, Fragen aus dem Kurs und Zahlen: wie Schweizer KMU KI im eigenen Betrieb einsetzen, belegt aus der KI-Manager-Ausbildung.
+- [Tipps](https://ki-manager-ausbildung.ch/praxis/tipps/): Tipps für den Einsatz von KI im Schweizer KMU: kurze, belegte Antworten auf eine konkrete Frage aus dem Alltag, ohne Bauanleitung und ohne Fachjargon.
+- [KI-Verantwortlicher geworden: die ersten dreissig Tage](https://ki-manager-ausbildung.ch/praxis/ki-verantwortlicher-erste-dreissig-tage/): Neu KI-Verantwortlicher im Schweizer KMU? Was du im ersten Monat klärst, welchen Ablauf du zuerst angehst und welche Ausbildung zur Rolle passt.
+- [Stefan Bischof](https://ki-manager-ausbildung.ch/ueber/stefan-bischof/): Stefan Bischof ist stellvertretender Geschäftsführer der swissLean AG und verantwortet die Inhalte der KI-Manager-Ausbildung und die Artikel unter Praxis.
+
 ## Rechtliches
 
 - [Datenschutz](https://ki-manager-ausbildung.ch/datenschutz/): Welche Daten beim Besuch und bei der Buchung anfallen.

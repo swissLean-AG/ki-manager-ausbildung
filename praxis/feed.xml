@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Praxis</title>
+    <link>https://ki-manager-ausbildung.ch/praxis/</link>
+    <description>Erfahrungen, Tipps, Fragen aus dem Kurs und Zahlen: wie Schweizer KMU KI im eigenen Betrieb einsetzen, belegt aus der KI-Manager-Ausbildung.</description>
+    <language>de-CH</language>
+    <lastBuildDate>Sun, 06 Dec 2026 06:00:00 +0100</lastBuildDate>
+    <item>
+      <title>KI-Verantwortlicher geworden: die ersten dreissig Tage</title>
+      <link>https://ki-manager-ausbildung.ch/praxis/ki-verantwortlicher-erste-dreissig-tage/</link>
+      <guid isPermaLink="true">https://ki-manager-ausbildung.ch/praxis/ki-verantwortlicher-erste-dreissig-tage/</guid>
+      <pubDate>Sun, 06 Dec 2026 06:00:00 +0100</pubDate>
+      <description>Neu KI-Verantwortlicher im Schweizer KMU? Was du im ersten Monat klärst, welchen Ablauf du zuerst angehst und welche Ausbildung zur Rolle passt.</description>
+    </item>
+  </channel>
+</rss>

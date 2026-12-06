@@ -1,0 +1,241 @@
+/* Praxis-Bereich (F1, Design §3 und Fund F-12): Darstellung der Praxis-Bausteine. Nur Klassen mit Präfix praxis-
+   (nie die ID praxis, Befund S4-F1-12). Der Bau legt diese Datei erst mit dem ersten Artikel als stil/praxis.css ab.
+   Farben aus basis.css (dunkler Grund, heller Text); Verweise in --akzent-hell für ausreichenden Kontrast. */
+
+.praxis-haupt {
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+  overflow-wrap: break-word;
+}
+
+/* Standzeile wie auf den übrigen Seiten, auf dunklem Grund in der leisen Textfarbe. */
+.praxis-haupt .stand {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  color: var(--text-leise);
+}
+
+/* Kostenhinweis im Aufruf. */
+.praxis-kosten {
+  color: var(--text-leise);
+  margin: 0 0 1rem;
+}
+
+.praxis-brotkrumen {
+  max-width: var(--breite);
+  margin: 0 auto 1.25rem;
+  padding: 0 var(--rand);
+}
+
+/* Nur Textverweise; die Knöpfe (.knopf) behalten ihre Farben aus basis.css. */
+.praxis-haupt a:not(.knopf) {
+  color: var(--akzent-hell);
+  text-underline-offset: 0.15em;
+}
+.praxis-haupt a:not(.knopf):hover {
+  color: var(--text);
+}
+
+.praxis-h1 {
+  font-family: var(--schrift-titel);
+  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+  hyphens: manual;
+}
+
+.praxis-meta {
+  color: var(--text-leise);
+  font-size: 0.95rem;
+  margin: 0 0 1.5rem;
+}
+
+.praxis-titelbild {
+  margin: 0 0 1.5rem;
+}
+.praxis-titelbild img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.5rem;
+  background: var(--linie);
+}
+.praxis-bildnachweis {
+  color: var(--text-leise);
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+/* .antwort aus leistungen.css ist für den hellen Grund gefärbt; auf dem dunklen Grund der Praxis-Seiten heller Text. */
+.praxis-antwort {
+  color: var(--text);
+  max-width: none;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  margin: 0 0 2rem;
+}
+
+.praxis-blick {
+  border: 1px solid var(--linie);
+  border-left: 4px solid var(--akzent);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  margin: 0 0 2.5rem;
+}
+.praxis-blick h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+}
+.praxis-blick ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.praxis-blick li + li {
+  margin-top: 0.35rem;
+}
+.praxis-fall {
+  font-weight: 600;
+}
+
+.praxis-abschnitt h2,
+.praxis-bewusst-nicht h2,
+.praxis-fragen h2,
+.praxis-verwandt h2,
+.praxis-rubriken h2,
+.praxis-neueste h2,
+.praxis-aufruf h2 {
+  font-family: var(--schrift-titel);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem);
+  line-height: 1.25;
+  margin: 2.25rem 0 0.75rem;
+}
+.praxis-abschnitt p,
+.praxis-bewusst-nicht p,
+.praxis-fragen p,
+.praxis-profil p {
+  line-height: 1.65;
+  margin: 0 0 1rem;
+}
+
+.praxis-beobachtung {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--schein);
+  border-left: 4px solid var(--akzent-hell);
+}
+.praxis-beobachtung p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.praxis-bewusst-nicht {
+  margin-top: 2.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--linie);
+}
+
+.praxis-aufruf,
+.praxis-fragen,
+.praxis-autorkasten,
+.praxis-verwandt,
+.praxis-rubriken,
+.praxis-neueste,
+.praxis-profil,
+.praxis-kopf {
+  margin-top: 2rem;
+}
+.praxis-fragen h3 {
+  font-size: 1.05rem;
+  margin: 1.25rem 0 0.35rem;
+}
+
+.praxis-autor-raster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+}
+/* Grosse Systemschrift auf schmalen Bildschirmen: Der Text rückt unter das Porträt, statt mit
+   langen Wörtern wie "Stellvertretender" über den Rand zu laufen. */
+.praxis-autor-raster > div {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+.praxis-portraet {
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+.praxis-autorkasten {
+  border-top: 1px solid var(--linie);
+  padding-top: 1.5rem;
+}
+.praxis-autorkasten p {
+  margin: 0 0 0.4rem;
+}
+.praxis-autor-name {
+  font-weight: 700;
+}
+/* Tippflächen mindestens 44 x 44 px: kurze Brotkrumen wie "Praxis" und "Tipps" und der
+   Autorname im Autorkasten. */
+.praxis-brotkrumen a {
+  min-width: 44px;
+  justify-content: center;
+}
+.praxis-autor-name a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.praxis-autor-rolle,
+.praxis-datum,
+.praxis-ki-hinweis {
+  color: var(--text-leise);
+  font-size: 0.95rem;
+}
+
+.praxis-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+.praxis-kachel a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--linie);
+  border-radius: 0.5rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.praxis-kachel a:hover,
+.praxis-kachel a:focus-visible {
+  border-color: var(--akzent-hell);
+}
+.praxis-kachel-titel {
+  font-family: var(--schrift-titel);
+  font-size: 1.1rem;
+  line-height: 1.3;
+  margin: 0;
+}
+.praxis-kachel-text {
+  color: var(--text);
+  line-height: 1.5;
+}
+.praxis-kachel-meta {
+  color: var(--text-leise);
+  font-size: 0.9rem;
+}
+.praxis-einleitung {
+  max-width: 46rem;
+}
+.praxis-profile {
+  padding-left: 1.2rem;
+}
