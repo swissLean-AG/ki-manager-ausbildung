@@ -41,6 +41,7 @@ Stand: 13.11.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sin
 - [Praxis](https://ki-manager-ausbildung.ch/praxis/): Erfahrungen, Tipps, Fragen aus dem Kurs und Zahlen: wie Schweizer KMU KI im eigenen Betrieb einsetzen, belegt aus der KI-Manager-Ausbildung.
 - [Tipps](https://ki-manager-ausbildung.ch/praxis/tipps/): Tipps für den Einsatz von KI im Schweizer KMU: kurze, belegte Antworten auf eine konkrete Frage aus dem Alltag, ohne Bauanleitung und ohne Fachjargon.
 - [KI-Verantwortlicher geworden: die ersten dreissig Tage](https://ki-manager-ausbildung.ch/praxis/ki-verantwortlicher-erste-dreissig-tage/): Neu KI-Verantwortlicher im Schweizer KMU? Was du im ersten Monat klärst, welchen Ablauf du zuerst angehst und welche Ausbildung zur Rolle passt.
+- [KI-Weiterbildung neben dem Vollzeitjob: worauf es ankommt](https://ki-manager-ausbildung.ch/praxis/ki-weiterbildung-neben-dem-vollzeitjob/): KI-Weiterbildung neben dem Job: wie du die Zeit im Schweizer Arbeitsalltag planst, welches Format passt und wie du deine Chefin oder deinen Chef überzeugst.
 - [Stefan Bischof](https://ki-manager-ausbildung.ch/ueber/stefan-bischof/): Stefan Bischof ist stellvertretender Geschäftsführer der swissLean AG und verantwortet die Inhalte der KI-Manager-Ausbildung und die Artikel unter Praxis.
 
 ## Rechtliches
