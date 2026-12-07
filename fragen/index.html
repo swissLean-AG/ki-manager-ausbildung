@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; child-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com/gtag/js; style-src 'self'; img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; font-src 'self'; media-src 'self'; connect-src https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; child-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#CC3300">
@@ -58,7 +58,10 @@
         "value": "CHE-327.394.130"
       },
       "sameAs": [
-        "https://www.linkedin.com/company/swisslean"
+        "https://www.linkedin.com/company/swisslean",
+        "https://www.facebook.com/swisslean",
+        "https://www.youtube.com/@swisslean",
+        "https://www.instagram.com/swisslean/"
       ],
       "address": {
         "@type": "PostalAddress",
@@ -75,7 +78,7 @@
       "name": "Fragen und Antworten zur KI-Manager-Ausbildung",
       "description": "Alle Antworten zur KI-Manager-Ausbildung an einem Ort: Aufbau, Zeitaufwand, Technik, Datenschutz und Abschluss, für Chefs und für Mitarbeitende aus KMU.",
       "inLanguage": "de-CH",
-      "dateModified": "2026-11-13",
+      "dateModified": "2026-12-07",
       "publisher": {
         "@type": "Organization",
         "@id": "https://ki-manager-ausbildung.ch/#organisation",
@@ -122,7 +125,7 @@
           "name": "Was kostet die Ausbildung?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Die Kosten erfährst du auf Anfrage im Informationsgespräch. Dort klären wir auch, wie viele Personen aus deinem Betrieb teilnehmen und was das für die Konditionen bedeutet."
+            "text": "Die KI-Manager-Ausbildung kostet CHF 6'490 exkl. MwSt. pro Person (CHF 7'015.70 inkl. 8.1 % MwSt.), Stand Januar 2027. Nehmen mehrere Personen aus deinem Betrieb teil, klären wir im Informationsgespräch, was das für die Konditionen bedeutet. Was alles enthalten ist, steht unter Kosten der Ausbildung."
           }
         },
         {
@@ -131,6 +134,38 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Durch die Sessions führt ein Dozent der Ausbildung. Sandro Bischof leitet mit und kümmert sich um Technik und Einrichtung. Stefan Bischof verantwortet die Inhalte. Beide führen auch die Infogespräche."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist die Ausbildung auch für die Geschäftsleitung gedacht?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. In den bisherigen Gruppen sassen Geschäftsleiter neben Leuten aus dem Innendienst. Wer den Betrieb führt, sieht in der Ausbildung selbst, wo Künstliche Intelligenz im eigenen Hauptprozess Zeit zurückgibt, und entscheidet danach aus eigener Erfahrung über den nächsten Schritt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gibt es die Ausbildung auch als KI-Schulung für unser Team?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mehrere Personen aus demselben Betrieb können gemeinsam teilnehmen und an verschiedenen Abläufen arbeiten. In Session fünf nutzen deine Mitarbeitenden die Werkzeuge in einem sicheren Rahmen. Mehr dazu unter Ausbildung für Teams."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Muss ich meine Mitarbeitenden in KI schulen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sinnvoll ist es, sobald Mitarbeitende mit KI-Werkzeugen arbeiten: Sie sollten wissen, welche Daten sie eingeben dürfen und wie sie Ergebnisse prüfen. In der Ausbildung ist das Thema von Session fünf, in der deine Mitarbeitenden die Werkzeuge in einem sicheren Rahmen nutzen. Ob für deinen Betrieb eine rechtliche Pflicht besteht, etwa bei Geschäften in der EU, klärst du am besten mit deiner Rechtsberatung."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Braucht unser Betrieb einen KI-Beauftragten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hilfreich ist es, wenn jemand im Betrieb für KI zuständig ist: die Werkzeuge kennt, Regeln für den Umgang festhält und neue Abläufe anstösst. Diese Rolle kann nach der Ausbildung die Person übernehmen, die teilgenommen hat. Ob für deinen Betrieb eine rechtliche Pflicht besteht, klärst du am besten mit deiner Rechtsberatung."
           }
         },
         {
@@ -175,6 +210,14 @@
         },
         {
           "@type": "Question",
+          "name": "Zahlt mein Arbeitgeber mit, und kann ich die Kosten abziehen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ob dein Arbeitgeber die Ausbildung ganz oder teilweise übernimmt, vereinbarst du mit ihm. Weil du in der Ausbildung am eigenen Betrieb arbeitest, ist sie für ihn eine Weiterbildung mit direktem Nutzen im Alltag. Ob du selbst bezahlte Kosten bei den Steuern abziehen kannst, hängt von deiner Lage und deinem Kanton ab. Verbindlich beantwortet das die Steuerverwaltung oder deine Treuhandstelle."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Wie ist die Ausbildung aufgebaut?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -187,6 +230,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Die KI-Manager-Ausbildung ist eine Praxisausbildung der swissLean AG. Sie schliesst mit einem Umsetzungsprojekt im eigenen Betrieb ab. Sie ist kein staatlich anerkannter Abschluss. Was zählt, ist das Werkzeug, das danach in deinem Betrieb läuft."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was kann ich nach der Ausbildung vorweisen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ein Umsetzungsprojekt, das in deinem eigenen Betrieb läuft, und dein eigenes KI-System, das du in Session sechs der Gruppe vorstellst. Die KI-Manager-Ausbildung ist kein staatlich anerkannter Abschluss. Eidgenössisch geregelt ist in der Schweiz der Fachausweis AI Business Specialist."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie unterscheidet sich die Ausbildung von einem Hochschullehrgang oder einem Fachausweis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ein Hochschullehrgang (CAS) und der eidgenössische Fachausweis führen zu einem formalen Abschluss. Die KI-Manager-Ausbildung ist eine berufsbegleitende KI-Weiterbildung in Form einer Praxisausbildung: In sechs Online-Sessions baust du KI-Werkzeuge für deinen eigenen Betrieb, und am Schluss läuft dort ein Umsetzungsprojekt. Wer einen formalen Abschluss braucht, ist mit einem Hochschullehrgang oder dem Fachausweis besser bedient. Einordnung im Detail"
           }
         },
         {
@@ -304,7 +363,7 @@
           <li><a href="#ablauf">Aufbau, Ablauf und Technik</a></li>
         </ul>
       </nav>
-      <p class="stand-text">Stand: <time datetime="2026-11-13">13.11.2026</time></p>
+      <p class="stand-text">Stand: <time datetime="2026-12-07">07.12.2026</time></p>
     </div>
   </div>
 
@@ -321,7 +380,7 @@
       </details>
       <details>
         <summary>Soll ich selbst teilnehmen oder jemanden aus dem Team schicken?</summary>
-        <p>Beides geht. In den bisherigen Gruppen sassen Geschäftsleiter neben Leuten aus dem Innendienst. Wichtig ist, dass die Person die Abläufe kennt, die sie verbessern will, und zwischen den Sessions Zeit dafür bekommt.</p>
+        <p>Beides geht. In den bisherigen Gruppen sassen Geschäftsleiter neben Leuten aus dem Innendienst. Wichtig ist, dass die Person die Abläufe kennt, die sie verbessern will, und <a href="/praxis/ki-weiterbildung-neben-dem-vollzeitjob/">zwischen den Sessions Zeit</a> dafür bekommt.</p>
       </details>
       <details>
         <summary>Können mehrere Personen aus meinem Betrieb teilnehmen?</summary>
@@ -329,11 +388,27 @@
       </details>
       <details>
         <summary>Was kostet die Ausbildung?</summary>
-        <p>Die Kosten erfährst du auf Anfrage im Informationsgespräch. Dort klären wir auch, wie viele Personen aus deinem Betrieb teilnehmen und was das für die Konditionen bedeutet.</p>
+        <p>Die KI-Manager-Ausbildung kostet CHF 6'490 exkl. MwSt. pro Person (CHF 7'015.70 inkl. 8.1 % MwSt.), Stand Januar 2027. Nehmen mehrere Personen aus deinem Betrieb teil, klären wir im Informationsgespräch, was das für die Konditionen bedeutet. Was alles enthalten ist, steht unter <a href="/ausbildung/#kosten">Kosten der Ausbildung</a>.</p>
       </details>
       <details>
         <summary>Wer leitet die Ausbildung?</summary>
         <p>Durch die Sessions führt ein Dozent der Ausbildung. Sandro Bischof leitet mit und kümmert sich um Technik und Einrichtung. Stefan Bischof verantwortet die Inhalte. Beide führen auch die Infogespräche.</p>
+      </details>
+      <details>
+        <summary>Ist die Ausbildung auch für die Geschäftsleitung gedacht?</summary>
+        <p>Ja. In den bisherigen Gruppen sassen Geschäftsleiter neben Leuten aus dem Innendienst. Wer den Betrieb führt, sieht in der Ausbildung selbst, wo Künstliche Intelligenz im eigenen Hauptprozess Zeit zurückgibt, und entscheidet danach aus eigener Erfahrung über den nächsten Schritt.</p>
+      </details>
+      <details>
+        <summary>Gibt es die Ausbildung auch als KI-Schulung für unser Team?</summary>
+        <p>Mehrere Personen aus demselben Betrieb können gemeinsam teilnehmen und an verschiedenen Abläufen arbeiten. In Session fünf nutzen deine Mitarbeitenden die Werkzeuge in einem sicheren Rahmen. Mehr dazu unter <a href="/ausbildung/#teams">Ausbildung für Teams</a>.</p>
+      </details>
+      <details>
+        <summary>Muss ich meine Mitarbeitenden in KI schulen?</summary>
+        <p>Sinnvoll ist es, sobald Mitarbeitende mit KI-Werkzeugen arbeiten: Sie sollten wissen, welche Daten sie eingeben dürfen und wie sie Ergebnisse prüfen. In der Ausbildung ist das Thema von Session fünf, in der deine Mitarbeitenden die Werkzeuge in einem sicheren Rahmen nutzen. Ob für deinen Betrieb eine rechtliche Pflicht besteht, etwa bei Geschäften in der EU, klärst du am besten mit deiner Rechtsberatung.</p>
+      </details>
+      <details>
+        <summary>Braucht unser Betrieb einen KI-Beauftragten?</summary>
+        <p>Hilfreich ist es, wenn jemand <a href="/praxis/ki-verantwortlicher-erste-dreissig-tage/">im Betrieb für KI zuständig</a> ist: die Werkzeuge kennt, Regeln für den Umgang festhält und neue Abläufe anstösst. Diese Rolle kann nach der Ausbildung die Person übernehmen, die teilgenommen hat. Ob für deinen Betrieb eine rechtliche Pflicht besteht, klärst du am besten mit deiner Rechtsberatung.</p>
       </details>
     </div>
   </section>
@@ -361,6 +436,10 @@
         <summary>Wie überzeuge ich meine Chefin oder meinen Chef?</summary>
         <p>Mit einem konkreten Ablauf aus eurem Alltag, der heute Zeit frisst, und mit den Beispielen auf der <a href="/">Startseite</a>, vom Ausschreibungswerkzeug bis zum Cockpit für die Geschäftsleitung. Noch einfacher ist es, das Infogespräch gemeinsam zu buchen. Dann hört deine Chefin oder dein Chef direkt, was andere Betriebe gebaut haben.</p>
       </details>
+      <details>
+        <summary>Zahlt mein Arbeitgeber mit, und kann ich die Kosten abziehen?</summary>
+        <p>Ob dein Arbeitgeber die Ausbildung ganz oder teilweise übernimmt, vereinbarst du mit ihm. Weil du in der Ausbildung am eigenen Betrieb arbeitest, ist sie für ihn eine Weiterbildung mit direktem Nutzen im Alltag. Ob du selbst bezahlte Kosten bei den Steuern abziehen kannst, hängt von deiner Lage und deinem Kanton ab. Verbindlich beantwortet das die Steuerverwaltung oder deine Treuhandstelle.</p>
+      </details>
     </div>
   </section>
 
@@ -374,6 +453,14 @@
       <details>
         <summary>Welchen Abschluss bekomme ich?</summary>
         <p>Die KI-Manager-Ausbildung ist eine Praxisausbildung der swissLean AG. Sie schliesst mit einem Umsetzungsprojekt im eigenen Betrieb ab. Sie ist kein staatlich anerkannter Abschluss. Was zählt, ist das Werkzeug, das danach in deinem Betrieb läuft.</p>
+      </details>
+      <details>
+        <summary>Was kann ich nach der Ausbildung vorweisen?</summary>
+        <p>Ein Umsetzungsprojekt, das in deinem eigenen Betrieb läuft, und dein eigenes KI-System, das du in Session sechs der Gruppe vorstellst. Die KI-Manager-Ausbildung ist kein staatlich anerkannter Abschluss. Eidgenössisch geregelt ist in der Schweiz der Fachausweis AI Business Specialist.</p>
+      </details>
+      <details>
+        <summary>Wie unterscheidet sich die Ausbildung von einem Hochschullehrgang oder einem Fachausweis?</summary>
+        <p>Ein Hochschullehrgang (CAS) und der eidgenössische Fachausweis führen zu einem formalen Abschluss. Die KI-Manager-Ausbildung ist eine berufsbegleitende KI-Weiterbildung in Form einer Praxisausbildung: In sechs Online-Sessions baust du KI-Werkzeuge für deinen eigenen Betrieb, und am Schluss läuft dort ein Umsetzungsprojekt. Wer einen formalen Abschluss braucht, ist mit einem Hochschullehrgang oder dem Fachausweis besser bedient. <a href="/ausbildung/#einordnung">Einordnung im Detail</a></p>
       </details>
       <details>
         <summary>Was brauche ich technisch?</summary>
@@ -442,7 +529,23 @@
       <li><a href="/impressum/">Impressum</a></li>
     </ul>
   </div>
+<!-- messung-fuss -->
+<p class="rahmen fuss-einwilligung"><button type="button" class="fuss-knopf" data-einwilligung-oeffnen hidden>Cookie-Einstellungen</button></p>
+<!-- /messung-fuss -->
 </footer>
+<!-- messung -->
+<div class="einwilligung" id="einwilligung" role="region" aria-labelledby="einwilligung-titel" tabindex="-1" hidden>
+  <div class="rahmen einwilligung-kasten">
+    <p class="einwilligung-titel" id="einwilligung-titel">Darf diese Seite Besuche messen?</p>
+    <p>Mit deiner Einwilligung zählen wir Besuche und Klicks mit Google Analytics und setzen dafür Cookies. Ohne Einwilligung setzt die Seite keine Cookies, es gehen nur cookielose Signale ohne Kennung an den Messdienst. Deine Wahl kannst du jederzeit unten auf der Seite unter "Cookie-Einstellungen" ändern. Mehr dazu unter <a href="/datenschutz/#reichweitenmessung">Datenschutz</a>.</p>
+    <div class="knopfreihe einwilligung-knoepfe">
+      <button type="button" class="knopf knopf-leise knopf-klein" data-einwilligung="nein">Ablehnen</button>
+      <button type="button" class="knopf knopf-leise knopf-klein" data-einwilligung="ja">Akzeptieren</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="/skript/messung.mjs"></script>
+<!-- /messung -->
 <link rel="stylesheet" href="/stil/menue.css">
 </body>
 </html>

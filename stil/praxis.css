@@ -239,3 +239,66 @@
 .praxis-profile {
   padding-left: 1.2rem;
 }
+
+/* F3-sichtbarkeit B1: Tabelle im Artikel. Der Rahmen scrollt waagrecht, die Seite nie (320 px ohne Überlauf). Der
+   Bereich ist per Tastatur erreichbar (tabindex), der Fokus deshalb sichtbar. */
+.praxis-tabelle {
+  margin: 1.5rem 0 2rem;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--linie);
+  border-radius: 0.5rem;
+}
+.praxis-tabelle:focus-visible {
+  outline: 2px solid var(--akzent-hell);
+  outline-offset: 2px;
+}
+.praxis-tabelle table {
+  width: 100%;
+  min-width: 28rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.praxis-tabelle caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 600;
+  padding: 0.75rem 1rem 0.5rem;
+}
+.praxis-tabelle th,
+.praxis-tabelle td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.55rem 1rem;
+  border-top: 1px solid var(--linie);
+  overflow-wrap: normal;
+  hyphens: auto;
+}
+.praxis-tabelle thead th {
+  color: var(--text-leise);
+  font-weight: 600;
+  border-top: 0;
+}
+.praxis-tabelle tbody th {
+  font-weight: 600;
+}
+
+/* F3-sichtbarkeit B2: Begriffsliste. */
+.praxis-begriffe h2 {
+  font-family: var(--schrift-titel);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem);
+  line-height: 1.25;
+  margin: 2.25rem 0 0.75rem;
+}
+.praxis-begriffsliste {
+  margin: 0 0 2rem;
+}
+.praxis-begriffsliste dt {
+  font-weight: 600;
+  margin-top: 1rem;
+}
+.praxis-begriffsliste dd {
+  margin: 0.25rem 0 0;
+  line-height: 1.6;
+}

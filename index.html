@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; child-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com/gtag/js; style-src 'self'; img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; font-src 'self'; media-src 'self'; connect-src https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; child-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#CC3300">
@@ -61,7 +61,10 @@
         "value": "CHE-327.394.130"
       },
       "sameAs": [
-        "https://www.linkedin.com/company/swisslean"
+        "https://www.linkedin.com/company/swisslean",
+        "https://www.facebook.com/swisslean",
+        "https://www.youtube.com/@swisslean",
+        "https://www.instagram.com/swisslean/"
       ],
       "address": {
         "@type": "PostalAddress",
@@ -78,7 +81,7 @@
       "name": "KI-Manager-Ausbildung für Schweizer KMU | swissLean AG",
       "description": "Von der Anfrage bis zur Schlussrechnung: Sieh, wo KI deinem Betrieb Zeit zurückgibt, und bau in der KI-Manager-Ausbildung dein KI-Betriebssystem.",
       "inLanguage": "de-CH",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-07",
       "publisher": {
         "@type": "Organization",
         "@id": "https://ki-manager-ausbildung.ch/#organisation",
@@ -422,7 +425,7 @@
     <div class="rahmen">
       <p class="dachzeile">So läuft die Ausbildung</p>
       <h2 id="ausbildung-titel">Wer baut das bei euch? Der <span class="ganz">KI-Manager</span> aus dem eigenen Team. swissLean begleitet.</h2>
-      <p class="einleitung">In der <a href="/ausbildung/">KI-Manager-Ausbildung</a> lernst du, eigene KI-Werkzeuge und KI-Agenten für deine Abläufe zu bauen und sicher zu betreiben. Es ist kein Theoriekurs: Du arbeitest von der ersten Session an mit den Unterlagen deines eigenen Betriebs an deinem eigenen System.</p>
+      <p class="einleitung">Ein KI-Manager ist die Person im Betrieb, die KI-Werkzeuge und KI-Agenten für die eigenen Abläufe baut, sicher betreibt und weiterentwickelt. In der <a href="/ausbildung/">KI-Manager-Ausbildung</a>, einer berufsbegleitenden Weiterbildung in Künstlicher Intelligenz für Schweizer KMU, lernst du genau das. Es ist kein Theoriekurs und keine Schulung von der Stange: Du arbeitest von der ersten Session an mit den Unterlagen deines eigenen Betriebs an deinem eigenen System.</p>
 
       <dl class="eckdaten">
         <div><dt>Dauer</dt><dd>Rund drei Monate mit sechs Sessions</dd></div>
@@ -664,10 +667,6 @@
         <p>Datenschutz ist ab der ersten Stufe Teil der Ausbildung: Du lernst, KI-Werkzeuge sicher und datenschutzkonform einzusetzen. Für dein Claude-Konto empfehlen wir einen Plan, der deine Daten standardmässig nicht zum Training verwendet, oder du schaltest diese Option selbst aus.</p>
       </details>
       <details>
-        <summary>Was kostet die Ausbildung?</summary>
-        <p>Die Kosten erfährst du auf Anfrage im Informationsgespräch. Dort klären wir auch, wie viele Personen aus deinem Betrieb teilnehmen und was das für die Konditionen bedeutet.</p>
-      </details>
-      <details>
         <summary>Können mehrere Personen aus meinem Betrieb teilnehmen?</summary>
         <p>Ja. Mehrere Personen aus demselben Betrieb können gemeinsam teilnehmen und an verschiedenen Abläufen arbeiten. Die Einzelheiten besprechen wir im Informationsgespräch.</p>
       </details>
@@ -680,7 +679,7 @@
         <p>Du buchst unten einen Termin per Teams oder rufst uns direkt an. Im Gespräch geht es um deinen Betrieb und die Frage, ob die Ausbildung dazu passt. Danach erhältst du die Unterlagen und entscheidest in Ruhe.</p>
       </details>
       <p class="station-weiter"><a href="/fragen/">Alle Fragen und Antworten, für Chefs und Mitarbeitende</a></p>
-      <p class="stand-text">Stand: <time datetime="2026-12-02">02.12.2026</time></p>
+      <p class="stand-text">Stand: <time datetime="2026-12-07">07.12.2026</time></p>
     </div>
   </section>
 
@@ -853,6 +852,9 @@
       <li><a href="/impressum/">Impressum</a></li>
     </ul>
   </div>
+<!-- messung-fuss -->
+<p class="rahmen fuss-einwilligung"><button type="button" class="fuss-knopf" data-einwilligung-oeffnen hidden>Cookie-Einstellungen</button></p>
+<!-- /messung-fuss -->
 </footer>
 <script type="module" src="/skript/stimme.mjs"></script>
 <script type="module" src="/skript/seite.mjs"></script>
@@ -1027,6 +1029,19 @@
 </script>
 <!-- /jsonld-zusatz -->
 
-  <link rel="stylesheet" href="/stil/menue.css">
+  <!-- messung -->
+<div class="einwilligung" id="einwilligung" role="region" aria-labelledby="einwilligung-titel" tabindex="-1" hidden>
+  <div class="rahmen einwilligung-kasten">
+    <p class="einwilligung-titel" id="einwilligung-titel">Darf diese Seite Besuche messen?</p>
+    <p>Mit deiner Einwilligung zählen wir Besuche und Klicks mit Google Analytics und setzen dafür Cookies. Ohne Einwilligung setzt die Seite keine Cookies, es gehen nur cookielose Signale ohne Kennung an den Messdienst. Deine Wahl kannst du jederzeit unten auf der Seite unter "Cookie-Einstellungen" ändern. Mehr dazu unter <a href="/datenschutz/#reichweitenmessung">Datenschutz</a>.</p>
+    <div class="knopfreihe einwilligung-knoepfe">
+      <button type="button" class="knopf knopf-leise knopf-klein" data-einwilligung="nein">Ablehnen</button>
+      <button type="button" class="knopf knopf-leise knopf-klein" data-einwilligung="ja">Akzeptieren</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="/skript/messung.mjs"></script>
+<!-- /messung -->
+<link rel="stylesheet" href="/stil/menue.css">
 </body>
 </html>

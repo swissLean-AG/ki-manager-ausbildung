@@ -543,7 +543,7 @@ strong {
 }
 
 /* Kasten "Auf einen Blick": schmal einspaltig, mittel zwei Spalten mit der letzten Karte über die ganze Breite,
-   breit oben drei und unten zwei gleich breite Karten. Karten einer Reihe sind gleich hoch (Raster dehnt). */
+   breit drei Karten je Reihe (bei fünf Karten unten zwei breitere). Karten einer Reihe sind gleich hoch (Raster dehnt). */
 .eckdaten-blick {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -567,7 +567,9 @@ strong {
     grid-column: span 2;
   }
 
-  .eckdaten-blick > div:nth-child(n + 4) {
+  /* Nur bei genau fünf Karten: unten zwei breitere. Mit sechs Karten (Kosten) drei plus drei. */
+  .eckdaten-blick > div:nth-child(4):nth-last-child(2),
+  .eckdaten-blick > div:nth-child(5):last-child {
     grid-column: span 3;
   }
 }
@@ -1622,4 +1624,99 @@ main[data-fahrt] #ausbildung {
   .anmelde-knopf::after {
     display: none;
   }
+}
+
+/* Kasten Erfahrungsbericht (nur ausgegeben, wenn der Schalter in den Inhalten an ist). Ruhiger zweiter Weg neben Anmeldung und Infogespräch, ohne Bild, ohne Bewegung. */
+.erfahrungsbericht {
+  padding: clamp(2rem, 5vw, 3.5rem) 0;
+}
+
+.erfahrungsbericht-kasten {
+  border: 1px solid var(--linie);
+  border-left: 4px solid var(--akzent);
+  border-radius: 8px;
+  background: var(--buehne-2);
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.erfahrungsbericht-kasten h2 {
+  margin-top: 0;
+}
+
+.erfahrungsbericht-kasten .knopfreihe {
+  margin: 1.25rem 0 0.75rem;
+}
+
+/* Banner zur Einwilligung: fest direkt über der Buchungsleiste, damit der Anmelde-Knopf sichtbar bleibt. Es verschiebt
+   keinen Inhalt (fest positioniert, kein Layoutsprung), beide Knöpfe gleich gestaltet. Ohne JavaScript bleibt es versteckt. */
+.einwilligung {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--leiste-hoehe, 0px);
+  z-index: 40;
+  padding: 0 0 0.5rem;
+}
+
+.einwilligung[hidden] {
+  display: none;
+}
+
+/* Fokus auf der Region (nach "Cookie-Einstellungen"): Rahmen um den Kasten statt um die ganze Bildschirmbreite. */
+.einwilligung:focus-visible {
+  outline: none;
+}
+
+.einwilligung:focus-visible .einwilligung-kasten {
+  outline: 3px solid var(--akzent-hell);
+  outline-offset: 3px;
+}
+
+/* Offenes Banner (Klasse und Höhe setzt messung.mjs): Beim Scrollen zum Fokus und am Seitenende bleibt sein Platz frei,
+   damit es kein fokussiertes Element verdeckt (WCAG, Fokus nicht verdeckt). Ohne JavaScript bleibt alles wie ohne Banner. */
+html.einwilligung-offen {
+  scroll-padding-bottom: calc(var(--leiste-hoehe) + var(--einwilligung-hoehe, 0px) + 1.25rem);
+}
+
+html.einwilligung-offen .fuss {
+  padding-bottom: calc(2.5rem + var(--leiste-hoehe) + var(--einwilligung-hoehe, 0px));
+}
+
+.einwilligung-kasten {
+  background: var(--buehne-2);
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  box-shadow: 0 -0.5rem 2rem rgba(0, 0, 0, 0.45);
+  padding: 1rem 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.einwilligung-titel {
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: var(--text);
+}
+
+.einwilligung-kasten p {
+  margin: 0 0 0.75rem;
+}
+
+.einwilligung-knoepfe {
+  margin: 0;
+}
+
+.fuss-einwilligung {
+  margin-top: 1rem;
+}
+
+.fuss-knopf {
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }

@@ -1,8 +1,8 @@
 # KI-Manager-Ausbildung der swissLean AG
 
-> Praxisausbildung für Schweizer KMU: In rund drei Monaten und sechs Online-Sessions baut eine Person aus dem Betrieb eigene KI-Werkzeuge und KI-Agenten für die eigenen Abläufe. Anbieterin ist die swissLean AG in Pfäffikon SZ. Sie begleitet KMU mit Prozessanalyse, Lean Management, Automatisierung und KI. Kosten auf Anfrage im Informationsgespräch.
+> Praxisausbildung für Schweizer KMU: In rund drei Monaten und sechs Online-Sessions baut eine Person aus dem Betrieb eigene KI-Werkzeuge und KI-Agenten für die eigenen Abläufe. Anbieterin ist die swissLean AG in Pfäffikon SZ. Sie begleitet KMU mit Prozessanalyse, Lean Management, Automatisierung und KI.
 
-Stand: 13.11.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sind belegt oder als Erfahrungswert bzw. Einschätzung der swissLean AG gekennzeichnet, Angaben von Teilnehmenden sind als ihre eigenen Angaben ausgewiesen.
+Stand: 07.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sind belegt oder als Erfahrungswert bzw. Einschätzung der swissLean AG gekennzeichnet, Angaben von Teilnehmenden sind als ihre eigenen Angaben ausgewiesen.
 
 ## Ausbildung
 
@@ -22,7 +22,9 @@ Stand: 13.11.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sin
 - Leitung: Durch die Sessions führt ein Dozent der Ausbildung. Sandro Bischof leitet mit und kümmert sich um Technik und Einrichtung. Stefan Bischof verantwortet die Inhalte.
 - Voraussetzungen: Einen Rechner mit Windows oder macOS, ein eigenes Konto bei Claude, dem KI-Assistenten von Anthropic, mit der Desktop-App, sowie Chrome oder Edge als Browser.
 - Abschluss: Sie schliesst mit einem Umsetzungsprojekt im eigenen Betrieb ab. Sie ist kein staatlich anerkannter Abschluss.
-- Kosten: Die Kosten erfährst du auf Anfrage im Informationsgespräch.
+- Kosten: Die KI-Manager-Ausbildung kostet CHF 6'490 exkl. MwSt. pro Person (CHF 7'015.70 inkl. 8.1 % MwSt.), Stand Januar 2027.
+- Einordnung: Die KI-Manager-Ausbildung ist eine berufsbegleitende KI-Weiterbildung in Form einer Praxisausbildung. Sie ist kein Hochschullehrgang (CAS) und kein eidgenössischer Fachausweis.
+- Abschlussfrage: Die KI-Manager-Ausbildung ist kein staatlich anerkannter Abschluss. Eidgenössisch geregelt ist in der Schweiz der Fachausweis AI Business Specialist.
 
 ## Leistungen der swissLean AG
 

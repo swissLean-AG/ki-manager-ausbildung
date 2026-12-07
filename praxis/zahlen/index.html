@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; child-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com/gtag/js; style-src 'self'; img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; font-src 'self'; media-src 'self'; connect-src https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; child-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#CC3300">
@@ -61,7 +61,10 @@
         "value": "CHE-327.394.130"
       },
       "sameAs": [
-        "https://www.linkedin.com/company/swisslean"
+        "https://www.linkedin.com/company/swisslean",
+        "https://www.facebook.com/swisslean",
+        "https://www.youtube.com/@swisslean",
+        "https://www.instagram.com/swisslean/"
       ],
       "address": {
         "@type": "PostalAddress",
@@ -200,7 +203,7 @@
   <section class="praxis-aufruf" id="gespraech" aria-labelledby="praxis-aufruf-titel" data-fingerabdruck="aus">
     <div class="rahmen rahmen-schmal">
       <h2 id="praxis-aufruf-titel">Sprich mit uns über deinen Betrieb.</h2>
-      <p class="praxis-kosten">Die Kosten erfährst du auf Anfrage im Informationsgespräch.</p>
+      <p class="praxis-kosten">Was die KI-Manager-Ausbildung kostet und was enthalten ist, steht unter <a href="/ausbildung/#kosten">Kosten der Ausbildung</a>.</p>
       <div class="knopfreihe">
         <a class="knopf" href="https://anmeldung.ki-manager-ausbildung.ch/">Jetzt anmelden</a>
         <a class="knopf knopf-leise" href="https://bookings.cloud.microsoft/book/Grobanalyse@swiss-lean.ch/s/bb764048-fe34-4ce4-ada8-b9b99915b2b5/" target="_blank" rel="noopener noreferrer">Infogespräch per Teams buchen</a>
@@ -243,7 +246,23 @@
       <li><a href="/impressum/">Impressum</a></li>
     </ul>
   </div>
+<!-- messung-fuss -->
+<p class="rahmen fuss-einwilligung"><button type="button" class="fuss-knopf" data-einwilligung-oeffnen hidden>Cookie-Einstellungen</button></p>
+<!-- /messung-fuss -->
 </footer>
 <link rel="stylesheet" href="/stil/menue.css">
+<!-- messung -->
+<div class="einwilligung" id="einwilligung" role="region" aria-labelledby="einwilligung-titel" tabindex="-1" hidden>
+  <div class="rahmen einwilligung-kasten">
+    <p class="einwilligung-titel" id="einwilligung-titel">Darf diese Seite Besuche messen?</p>
+    <p>Mit deiner Einwilligung zählen wir Besuche und Klicks mit Google Analytics und setzen dafür Cookies. Ohne Einwilligung setzt die Seite keine Cookies, es gehen nur cookielose Signale ohne Kennung an den Messdienst. Deine Wahl kannst du jederzeit unten auf der Seite unter "Cookie-Einstellungen" ändern. Mehr dazu unter <a href="/datenschutz/#reichweitenmessung">Datenschutz</a>.</p>
+    <div class="knopfreihe einwilligung-knoepfe">
+      <button type="button" class="knopf knopf-leise knopf-klein" data-einwilligung="nein">Ablehnen</button>
+      <button type="button" class="knopf knopf-leise knopf-klein" data-einwilligung="ja">Akzeptieren</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="/skript/messung.mjs"></script>
+<!-- /messung -->
 </body>
 </html>
