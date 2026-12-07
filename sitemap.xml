@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/impressum/</loc>
@@ -33,8 +33,12 @@
     <lastmod>2026-12-06</lastmod>
   </url>
   <url>
+    <loc>https://ki-manager-ausbildung.ch/praxis/zahlen/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
     <loc>https://ki-manager-ausbildung.ch/ueber/stefan-bischof/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/leistungen/prozessanalyse/</loc>
@@ -76,6 +80,13 @@
     <lastmod>2026-12-06</lastmod>
     <image:image>
       <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/ki-verantwortlicher-erste-dreissig-tage-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ki-manager-ausbildung.ch/praxis/ki-im-kmu-woran-es-in-der-praxis-scheitert/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/ki-im-kmu-woran-es-in-der-praxis-scheitert-1600.webp</image:loc>
     </image:image>
   </url>
 </urlset>
