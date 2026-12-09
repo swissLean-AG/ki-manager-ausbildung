@@ -2,7 +2,7 @@
 
 > Praxisausbildung für Schweizer KMU: In rund drei Monaten und sechs Online-Sessions baut eine Person aus dem Betrieb eigene KI-Werkzeuge und KI-Agenten für die eigenen Abläufe. Anbieterin ist die swissLean AG in Pfäffikon SZ. Sie begleitet KMU mit Prozessanalyse, Lean Management, Automatisierung und KI.
 
-Stand: 08.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sind belegt oder als Erfahrungswert bzw. Einschätzung der swissLean AG gekennzeichnet, Angaben von Teilnehmenden sind als ihre eigenen Angaben ausgewiesen.
+Stand: 09.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sind belegt oder als Erfahrungswert bzw. Einschätzung der swissLean AG gekennzeichnet, Angaben von Teilnehmenden sind als ihre eigenen Angaben ausgewiesen.
 
 ## Ausbildung
 
@@ -44,6 +44,7 @@ Stand: 08.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sin
 - [Tipps](https://ki-manager-ausbildung.ch/praxis/tipps/): Tipps für den Einsatz von KI im Schweizer KMU: kurze, belegte Antworten auf eine konkrete Frage aus dem Alltag, ohne Bauanleitung und ohne Fachjargon.
 - [Fragen aus dem Kurs](https://ki-manager-ausbildung.ch/praxis/fragen-aus-dem-kurs/): Fragen aus dem Kurs: was Teilnehmende der KI-Manager-Ausbildung während der Sessions gefragt haben und welche Antworten sich in der Praxis bewährt haben.
 - [Zahlen](https://ki-manager-ausbildung.ch/praxis/zahlen/): Zahlen aus der Praxis: belegte Vorher-Nachher-Werte aus Schweizer KMU, die mit eigenen KI-Werkzeugen Zeit im Hauptprozess zurückgewonnen haben.
+- [KI-Manager werden in der Schweiz: Aufgaben, Gehalt, Weg](https://ki-manager-ausbildung.ch/praxis/ki-manager-werden-schweiz/): Was ein KI-Manager im Schweizer KMU macht, ob die Bezeichnung geschützt ist, wie sich der Verdienst einordnen lässt und welche drei Wege in die Rolle führen.
 - [Claude KI im KMU: was sie im Büroalltag kann und was nicht](https://ki-manager-ausbildung.ch/praxis/claude-ki-im-kmu/): Was Claude KI im Büro eines Schweizer KMU kann: Dokumente lesen, Texte überarbeiten, Tabellen auswerten. Dazu Grenzen, Datenweg und die Kontoart ohne Training.
 - [KI im KMU einführen: woran es in der Praxis scheitert](https://ki-manager-ausbildung.ch/praxis/ki-im-kmu-woran-es-in-der-praxis-scheitert/): KI im KMU einführen heisst mehr als ChatGPT testen. Sieben Fehlerbilder mit Schweizer Zahlen zeigen, woran es scheitert und wie du dein Vorhaben prüfst.
 - [KI-Verantwortlicher geworden: die ersten dreissig Tage](https://ki-manager-ausbildung.ch/praxis/ki-verantwortlicher-erste-dreissig-tage/): Neu KI-Verantwortlicher im Schweizer KMU? Was du im ersten Monat klärst, welchen Ablauf du zuerst angehst und welche Ausbildung zur Rolle passt.

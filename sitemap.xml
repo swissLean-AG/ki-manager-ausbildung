@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/impressum/</loc>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/ueber/stefan-bischof/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/claude-ki-im-kmu/</loc>
@@ -61,7 +61,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/fragen-aus-dem-kurs/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/leistungen/ki-betriebssystem/</loc>
@@ -74,6 +74,13 @@
   <url>
     <loc>https://ki-manager-ausbildung.ch/leistungen/strategische-beratung/</loc>
     <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://ki-manager-ausbildung.ch/praxis/ki-manager-werden-schweiz/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image>
+      <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/ki-manager-werden-schweiz-1600.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/leistungen/digitale-transformation/</loc>
