@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/tipps/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/zahlen/</loc>
@@ -72,6 +72,13 @@
     <lastmod>2026-11-13</lastmod>
   </url>
   <url>
+    <loc>https://ki-manager-ausbildung.ch/praxis/ki-weiterbildung-schweiz/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image>
+      <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/ki-weiterbildung-schweiz-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://ki-manager-ausbildung.ch/leistungen/strategische-beratung/</loc>
     <lastmod>2026-11-13</lastmod>
   </url>
@@ -85,6 +92,20 @@
   <url>
     <loc>https://ki-manager-ausbildung.ch/leistungen/digitale-transformation/</loc>
     <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://ki-manager-ausbildung.ch/praxis/ki-kompetenz-im-betrieb-aufbauen/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image>
+      <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/ki-kompetenz-im-betrieb-aufbauen-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ki-manager-ausbildung.ch/praxis/ki-verantwortlicher-im-unternehmen/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image>
+      <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/ki-verantwortlicher-im-unternehmen-1600.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/ki-weiterbildung-neben-dem-vollzeitjob/</loc>
