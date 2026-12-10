@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com/gtag/js; style-src 'self'; img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; font-src 'self'; media-src 'self'; connect-src https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; child-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com/gtag/js https://www.googletagmanager.com/gtag/destination https://www.googleadservices.com; style-src 'self'; img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch; font-src 'self'; media-src 'self'; connect-src https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; child-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#CC3300">
 <title>Seite nicht gefunden | KI-Manager-Ausbildung</title>
@@ -115,11 +115,19 @@
 <!-- messung -->
 <div class="einwilligung" id="einwilligung" role="region" aria-labelledby="einwilligung-titel" tabindex="-1" hidden>
   <div class="rahmen einwilligung-kasten">
-    <p class="einwilligung-titel" id="einwilligung-titel">Darf diese Seite Besuche messen?</p>
-    <p>Mit deiner Einwilligung zählen wir Besuche und Klicks mit Google Analytics und setzen dafür Cookies. Ohne Einwilligung setzt die Seite keine Cookies, es gehen nur cookielose Signale ohne Kennung an den Messdienst. Deine Wahl kannst du jederzeit unten auf der Seite unter "Cookie-Einstellungen" ändern. Mehr dazu unter <a href="/datenschutz/#reichweitenmessung">Datenschutz</a>.</p>
-    <div class="knopfreihe einwilligung-knoepfe">
+    <p class="nur-vorlesen" id="einwilligung-titel">Cookie-Einstellungen</p>
+    <p data-fassung="hinweis" hidden>Wir messen mit Google Analytics und Google Ads, wie du auf diese Seite kommst und welche Seiten zu Anfragen führen. Dafür setzt Google Cookies auf deinem Gerät. Du kannst das hier oder jederzeit unten auf jeder Seite unter «Cookie-Einstellungen» ablehnen. Personalisierte Werbung setzen wir nicht ein. Mehr dazu unter <a href="/datenschutz/#reichweitenmessung">Datenschutz</a>.</p>
+    <p data-fassung="optin" hidden>Wir möchten mit Google Analytics und Google Ads messen, wie du auf diese Seite kommst und welche Seiten zu Anfragen führen. Dafür brauchen wir deine Einwilligung. Ohne Einwilligung laden wir keine Google-Dienste. Du kannst deine Wahl jederzeit unten auf jeder Seite unter «Cookie-Einstellungen» ändern. Mehr dazu unter <a href="/datenschutz/#reichweitenmessung">Datenschutz</a>.</p>
+    <div class="einwilligung-knoepfe">
+      <button type="button" class="knopf knopf-leise knopf-klein" data-einwilligung="messen">Einverstanden</button>
       <button type="button" class="knopf knopf-leise knopf-klein" data-einwilligung="nein">Ablehnen</button>
-      <button type="button" class="knopf knopf-leise knopf-klein" data-einwilligung="ja">Akzeptieren</button>
+      <button type="button" class="knopf knopf-leise knopf-klein" data-einstellungen aria-expanded="false" aria-controls="einwilligung-einstellungen">Einstellungen</button>
+    </div>
+    <div class="einwilligung-einstellungen" id="einwilligung-einstellungen" hidden>
+      <p><label><input type="checkbox" checked disabled> <strong>Notwendig</strong> (immer an): speichert deine Auswahl für zwölf Monate.</label></p>
+      <p><label><input type="checkbox" data-messen> <strong>Reichweite und Werbewirkung messen</strong> (Schweiz: an, abwählbar; sonst: aus): Google Analytics 4 und Google-Ads-Conversion-Messung. Wir sehen, über welche Anzeige oder Seite Anfragen entstehen. Wer du bist, erfahren wir nur, wenn du uns eine Anfrage schickst.</label></p>
+      <p><strong>Personalisierte Werbung:</strong> setzen wir nicht ein.</p>
+      <p><button type="button" class="knopf knopf-leise knopf-klein" data-speichern>Auswahl speichern</button></p>
     </div>
   </div>
 </div>

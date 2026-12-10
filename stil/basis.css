@@ -1702,8 +1702,51 @@ html.einwilligung-offen .fuss {
   margin: 0 0 0.75rem;
 }
 
+/* Einverstanden und Ablehnen stehen in zwei gleich breiten Spalten derselben Zeile, also gleich breit
+   und gleich hoch; Einstellungen darunter über die ganze Breite, ab 40rem als dritte Spalte daneben. */
 .einwilligung-knoepfe {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
   margin: 0;
+}
+
+.einwilligung-knoepfe .knopf {
+  width: 100%;
+}
+
+.einwilligung-knoepfe [data-einstellungen] {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 40rem) {
+  .einwilligung-knoepfe {
+    grid-template-columns: repeat(2, minmax(0, 11rem)) auto;
+    justify-content: start;
+  }
+
+  .einwilligung-knoepfe [data-einstellungen] {
+    grid-column: auto;
+  }
+}
+
+.einwilligung-einstellungen {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--linie);
+}
+
+.einwilligung-einstellungen label {
+  display: flex;
+  gap: 0.625rem;
+  align-items: baseline;
+}
+
+.einwilligung-einstellungen input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--akzent);
 }
 
 .fuss-einwilligung {
