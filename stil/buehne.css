@@ -83,6 +83,126 @@ html {
   margin-bottom: 0;
 }
 
+/* Vertrauensfeld der Startseite: Zeile zum Gruppenstart, Feld mit dem offiziellen Label der swissAI Association
+   (helle Fassung, darum auf weissem Grund) und das runde Siegel "Mit swissLean-Zertifikat" in der Leuchtfarbe. Feste Masse
+   (width/height am Bild, feste Siegelgrösse), nichts lädt nach und verschiebt etwas. Weiss auf #CC3300 hat einen
+   Kontrast von 5.2:1, auf #a82a00 (Hover) 7.0:1 (WCAG AA). Lage siehe Abschnitt "Lage des Startfelds" am Dateiende.
+   Feld und Band dürfen schmaler werden als ihr Inhalt bei Normalschrift: Mit grosser Systemschrift würde das Label
+   sonst die Spalte der ganzen Startbühne verbreitern und die Seite nach rechts überlaufen lassen. */
+.hero-vertrauen-karte {
+  display: none;
+}
+
+.hero-vertrauen {
+  min-width: 0;
+}
+
+.hero-vertrauen-band {
+  position: relative;
+  z-index: 1;
+  margin: 0 var(--rand);
+  padding: 1rem clamp(1.25rem, 3vw, 2.25rem);
+  background: var(--karte);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+}
+
+.hero .hero-gruppen {
+  margin: 0 0 0.75rem;
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hero .hero-gruppen::before {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--akzent-hell);
+  vertical-align: 0.1em;
+}
+
+.hero-siegel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.swissai-feld {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.5rem 0.625rem 0.4375rem;
+  background: #ffffff;
+  border-radius: 12px;
+  color: #3f3f46;
+  text-decoration: none;
+}
+
+.swissai-feld img {
+  display: block;
+  width: 10.5rem;
+  max-width: 100%;
+  height: auto;
+}
+
+.swissai-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.swissai-feld:hover .swissai-text,
+.swissai-feld:focus-visible .swissai-text {
+  text-decoration: underline;
+}
+
+/* Siegel: Kreis mit weissem Innenring, Text "Mit swissLean-Zertifikat". Umbruch nur an Leerzeichen und am Bindestrich,
+   keine Silbentrennung; Breite und Schrift sind so gewählt, dass jedes Wort in den Kreis passt (gemessen). */
+.zertifikat-knopf {
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 6.5rem;
+  height: 6.5rem;
+  padding: 0.375rem;
+  border-radius: 50%;
+  background: var(--akzent);
+  box-shadow: inset 0 0 0 4px var(--akzent), inset 0 0 0 5px #ffffff, 0 0 1.25rem rgba(204, 51, 0, 0.45);
+  color: var(--auf-akzent);
+  font-family: var(--schrift-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  hyphens: manual;
+}
+
+.zertifikat-knopf:hover {
+  background: var(--akzent-dunkel);
+  box-shadow: inset 0 0 0 4px var(--akzent-dunkel), inset 0 0 0 5px #ffffff, 0 0 1.25rem rgba(204, 51, 0, 0.45);
+  color: var(--auf-akzent);
+}
+
+/* Während einer Gleitfahrt blendet das Band mit der Startkarte aus und kehrt mit ihr zurück. */
+.halte-an .hero > .hero-vertrauen {
+  transition: opacity 0.4s ease;
+}
+
+.gleitet .hero > .hero-vertrauen {
+  opacity: 0;
+}
+
 .hero .plan-titel {
   display: inline-block;
   padding: 0.25rem 0.75rem;
@@ -1034,5 +1154,72 @@ html {
   .karte-kopf,
   .buchen-leiste {
     border: 1px solid CanvasText;
+  }
+}
+
+/* ---------- Lage des Startfelds ----------
+   Gemessen: Die Startkarte füllt auf Handy, Tablet hoch und niedrigem Querformat den Platz zwischen
+   Kopf und Leiste schon fast ganz (Rest 0 bis 35 px). In der Karte reicht der Platz für Gruppenzeile, Feld und Siegel
+   nur im Querformat mit Raster ab 52rem Höhe; dort stehen sie in der Karte. Sonst steht dasselbe Feld als eigenes Band
+   direkt unter der Karte, vor Hausgrafik und Stationsliste; die Karte bleibt ganz über der Leiste. Im HTML stehen beide
+   Fassungen, sichtbar ist je Format genau eine. */
+@media not all and (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .hero .hero-vertrauen-band {
+    grid-row: 2;
+  }
+
+  /* Die Knopfreihe bleibt unten in der Karte ohne Rand wie vor dem Paket (die verborgene Kartenfassung folgt ihr). */
+  .hero .hero-text > .knopfreihe {
+    margin-bottom: 0;
+  }
+}
+
+@media (orientation: portrait) {
+  .hero .hero-vertrauen-band {
+    margin-inline: max(var(--rand), (100% - 46rem) / 2);
+  }
+}
+
+/* Handy: Die Hausgrafik folgt nach dem Band (weiter unter der Karte). */
+@media (max-width: 39.99rem) and (min-height: 45rem) {
+  .hero .hausgrafik {
+    grid-row: 3;
+  }
+}
+
+/* Querformat mit Raster und wenig Höhe: Band in Zeile 2 unter der Karte, die Stationsliste rückt in Zeile 3. */
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+  .hero .hero-vertrauen-band {
+    grid-row: 2;
+    grid-column: 1;
+    justify-self: start;
+    max-width: max(46rem, 40vw - 2rem);
+    margin: 0 0 0 var(--karte-links);
+  }
+
+  .hero .plan {
+    grid-row: 3;
+  }
+}
+
+/* Querformat mit Raster ab 52rem Höhe: in der Startkarte, direkt unter der Knopfreihe. Das Feld macht die Karte
+   rund 9rem höher; mittig gesetzt rückte ihre Oberkante um die Hälfte davon nach oben, weg von der gestalteten Lage.
+   Der kleinere Rand unten hält die Oberkante dort und lässt die Karte nach unten wachsen, mit Abstand zur Leiste. */
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) and (min-height: 52rem) {
+  .hero .hero-text {
+    margin-bottom: -1rem;
+  }
+
+  .hero-vertrauen-karte {
+    display: block;
+    margin-top: -0.25rem;
+  }
+
+  .hero .hero-vertrauen-band {
+    display: none;
+  }
+
+  .hero .plan {
+    grid-row: 2;
   }
 }

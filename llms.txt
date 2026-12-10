@@ -21,7 +21,8 @@ Stand: 09.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sin
 - Gruppe: Kleingruppe mit höchstens zehn Teilnehmenden.
 - Leitung: Durch die Sessions führt ein Dozent der Ausbildung. Sandro Bischof leitet mit und kümmert sich um Technik und Einrichtung. Stefan Bischof verantwortet die Inhalte.
 - Voraussetzungen: Einen Rechner mit Windows oder macOS, ein eigenes Konto bei Claude, dem KI-Assistenten von Anthropic, mit der Desktop-App, sowie Chrome oder Edge als Browser.
-- Abschluss: Sie schliesst mit einem Umsetzungsprojekt im eigenen Betrieb ab. Sie ist kein staatlich anerkannter Abschluss.
+- Abschluss: Sie schliesst mit einem Umsetzungsprojekt im eigenen Betrieb und dem swissLean-Zertifikat KI-Manager ab. Das ist ein Zertifikat der swissLean AG. Sie ist kein staatlich anerkannter Abschluss.
+- Beginn: Neue Gruppen starten jeden Monat.
 - Kosten: Die KI-Manager-Ausbildung kostet CHF 6'490 exkl. MwSt. pro Person (CHF 7'015.70 inkl. 8.1 % MwSt.), Stand Januar 2027.
 - Einordnung: Die KI-Manager-Ausbildung ist eine berufsbegleitende KI-Weiterbildung in Form einer Praxisausbildung. Sie ist kein Hochschullehrgang (CAS) und kein eidgenössischer Fachausweis.
 - Abschlussfrage: Die KI-Manager-Ausbildung ist kein staatlich anerkannter Abschluss. Eidgenössisch geregelt ist in der Schweiz der Fachausweis AI Business Specialist.
@@ -62,6 +63,7 @@ Stand: 09.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sin
 ## Kontakt
 
 - Anbieterin: swissLean AG, Churerstrasse 88, 8808 Pfäffikon SZ, https://swiss-lean.ch/
+- Mitgliedschaft: Mitglied der swissAI Association, https://www.swissai.ch/
 - E-Mail: stefan.bischof@swiss-lean.ch
 - Telefon: +41 55 415 33 33
 - [Anmeldung und Anfrage](https://anmeldung.ki-manager-ausbildung.ch/)
