@@ -1,5 +1,5 @@
-/* Praxis-Bereich (F1, Design §3 und Fund F-12): Darstellung der Praxis-Bausteine. Nur Klassen mit Präfix praxis-
-   (nie die ID praxis, Befund S4-F1-12). Der Bau legt diese Datei erst mit dem ersten Artikel als stil/praxis.css ab.
+/* Praxis-Bereich: Darstellung der Praxis-Bausteine. Nur Klassen mit Präfix praxis- (nie die ID praxis, die tragen
+   schon die Leistungsseiten). Der Bau legt diese Datei erst mit dem ersten Artikel als stil/praxis.css ab.
    Farben aus basis.css (dunkler Grund, heller Text); Verweise in --akzent-hell für ausreichenden Kontrast. */
 
 .praxis-haupt {
@@ -240,7 +240,7 @@
   padding-left: 1.2rem;
 }
 
-/* F3-sichtbarkeit B1: Tabelle im Artikel. Der Rahmen scrollt waagrecht, die Seite nie (320 px ohne Überlauf). Der
+/* Tabelle im Artikel. Der Rahmen scrollt waagrecht, die Seite nie (320 px ohne Überlauf). Der
    Bereich ist per Tastatur erreichbar (tabindex), der Fokus deshalb sichtbar. */
 .praxis-tabelle {
   margin: 1.5rem 0 2rem;
@@ -284,7 +284,7 @@
   font-weight: 600;
 }
 
-/* F3-sichtbarkeit B2: Begriffsliste. */
+/* Begriffsliste. */
 .praxis-begriffe h2 {
   font-family: var(--schrift-titel);
   font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem);

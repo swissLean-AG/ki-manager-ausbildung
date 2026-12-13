@@ -11,7 +11,10 @@ function eingebettet() {
 }
 
 function verberge(el) {
-  if (el.nodeType === 1 && !el.hasAttribute('data-rahmen')) el.style.setProperty('display', 'none', 'important');
+  if (el.nodeType !== 1 || el.hasAttribute('data-rahmen')) return;
+  // Ein modaler Dialog sperrt sonst den Hinweislink: entfernen statt ausblenden.
+  if (el.tagName === 'DIALOG') el.remove();
+  else el.style.setProperty('display', 'none', 'important');
 }
 
 function zeigeHinweis() {

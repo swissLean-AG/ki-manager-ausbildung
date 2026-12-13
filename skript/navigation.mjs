@@ -7,27 +7,37 @@
 // über mehrere Stationen erzeugt eine Meldung (der alte Abschnitt verlässt die Linie, der neue erreicht sie).
 // Aktiv ist die Station auf der Linie; besucht sind alle Stationen davor, unter der Fahrt alle.
 // Browser ohne IntersectionObserver: Messung beim Scrollen wie bisher, aber erst nach der ersten Bewegung.
+//
+// Feld «Zum Start» (.geschoss-start): ein Ausgang, keine Station. Es steht nicht in der Reihe der
+// Stationen, sonst zählte es bei «besucht» mit und sein Ziel (#start, direkt in <main>) verschöbe den Behälter der
+// Stationen. Aktiv ist es genau dann, wenn vor der ersten Station nichts aktiv und nichts besucht ist (Seitenanfang).
 import { beiBewegung } from './fortschritt.mjs';
 
-function setze(links, neu, besuchtBis) {
+function markiere(a, an) {
+  if (an) a.setAttribute('aria-current', 'location');
+  else a.removeAttribute('aria-current');
+  a.classList.toggle('aktiv', an);
+}
+
+function setze(links, neu, besuchtBis, heim) {
   links.forEach((a, i) => {
-    if (i === neu) a.setAttribute('aria-current', 'location');
-    else a.removeAttribute('aria-current');
-    a.classList.toggle('aktiv', i === neu);
+    markiere(a, i === neu);
     a.classList.toggle('besucht', i < besuchtBis);
   });
+  if (heim) markiere(heim, neu < 0 && besuchtBis === 0);
 }
 
 export function starteNavigation(nav) {
   if (!nav) return { stoppe() {} };
-  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const heim = nav.querySelector('a.geschoss-start');
+  const links = [...nav.querySelectorAll('a[href^="#"]')].filter((a) => a !== heim);
   const ziele = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
   let stand = '';
   const zeige = (neu, besuchtBis) => {
     const s = `${neu}|${besuchtBis}`;
     if (s === stand) return;
     stand = s;
-    setze(links, neu, besuchtBis);
+    setze(links, neu, besuchtBis, heim);
   };
 
   const behaelter = ziele.find(Boolean)?.parentElement;

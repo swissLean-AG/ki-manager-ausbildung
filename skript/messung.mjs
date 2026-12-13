@@ -1,15 +1,11 @@
-// Reichweiten- und Werbewirkungsmessung mit GA4 und dem Ads-Tag: ein Skript gtag/js nach dem Laden, kein Container.
-// Regionsweiche in zwei Schichten: Nur ein Gerät mit der Zeitzone Europe/Zurich gilt als Schweizer Gerät. Dort lädt der
-// Tag ohne Wahl mit Hinweis-Banner (Modell "hinweis"), vorher ein Regionsstandard "alles abgelehnt" für EWR und GB und
-// danach der allgemeine Standard mit Messung erlaubt. Jedes andere Gerät und das Modell "zustimmung" laden vor der Wahl
-// nichts und zeigen das Opt-in-Banner. ad_personalization bleibt in jedem Zustand abgelehnt, Signale aus.
-// Die Wahl liegt im Cookie kima_wahl (messen oder nein, 12 Monate, auf der Stammdomain für beide Hosts). Der Altwert
-// "kima-einwilligung" im localStorage wird einmal gelesen und entfernt: nein bleibt nein, ja wird verworfen.
-// Ablehnen: update alles abgelehnt, Messcookies auf Host und Stammdomain gelöscht, Klick-ID und UTM aus Anmelde-Links
-// entfernt; danach geht im selben Aufruf nichts mehr an gtag (Sendesperre) und ab dem nächsten lädt kein Tag.
-// Links auf die Anmeldeseite tragen immer von, Klick-ID und UTM nur bei erlaubter Messung (kima_klick: 90 Tage).
-// Der obere Teil sind reine Funktionen mit eingeschleuster Zone, Uhr, Cookie, Speicher und gtag (Unit-Tests); nur der
-// untere Teil berührt die Seite. Ohne JavaScript bleiben Banner und Fussknopf versteckt und es wird nichts gemessen.
+// Messung mit GA4 und dem Ads-Tag: ein Skript gtag/js nach dem Laden, kein Container. Schweizer Gerät heisst Zeitzone
+// Europe/Zurich; dort misst der Tag schon ohne Wahl (Modelle "hinweis", "wall"), Regionsstandard "abgelehnt" für EWR
+// und GB. Andere Geräte und das Modell "zustimmung" laden vor der Wahl nichts. ad_personalization abgelehnt, Signale aus.
+// Wahl im Cookie kima_wahl (12 Monate, Stammdomain): messen, statistik, werbung oder nein; Altwert "kima-einwilligung"
+// im localStorage: nein bleibt nein. Statistik ist GA4, Werbung Conversion, Klick-ID und UTM. Abschalten: update
+// denied, Cookies gelöscht, Sendesperre, beim nächsten Laden kein config. Oben reine Funktionen, unten die Seite.
+// Wall ("wall" Schweiz, "wall_alle" alle): ohne Wahl modaler Dialog, zweite Ebene mit Schaltern; Datenschutz und
+// Impressum sperren nie.
 export const MESS_ID = 'G-RG1ER1HSRR';
 export const TAG = 'https://www.googletagmanager.com/gtag/js?id=G-RG1ER1HSRR';
 export const STAMM = 'ki-manager-ausbildung.ch';
@@ -21,11 +17,17 @@ export const ZWOELF_MONATE = 31536000;
 export const NEUNZIG_TAGE = 7776000;
 // Regionsstandard: EWR (EU, IS, LI, NO) und GB, 31 Codes.
 export const STRENG = ['AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'HU', 'IE', 'IS', 'IT', 'LI', 'LT', 'LU', 'LV', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK', 'GB'];
+// Modelle mit Hinweis auf Schweizer Geräten und Modelle mit Wall; Seiten, die nie sperren.
+export const HINWEIS_MODELLE = ['hinweis', 'wall', 'wall_alle'];
+export const WALL_MODELLE = ['wall', 'wall_alle'];
+export const WALL_FREI = /^\/(datenschutz|impressum)(\/|$)/;
+// Die vier Werte der Wahl mit [Statistik, Werbung].
+export const KATEGORIEN = { messen: [true, true], statistik: [true, false], werbung: [false, true], nein: [false, false] };
 // <ads> vom Bau gesetzt, nicht von Hand ändern
-export const ADS = {"tag_id":"AW-708044476","labels":{"anmeldung_selbst":"-p-vCOiSkskdELzNz9EC","anmeldung_fuer_andere":"sDD_COuSkskdELzNz9EC","anfrage_unterlagen":"QkGsCNbMl8kdELzNz9EC","anfrage_rueckruf":"pXYRCNnMl8kdELzNz9EC","frage":"osX2CNzMl8kdELzNz9EC","infogespraech_klick":"Gn6SCN_Ml8kdELzNz9EC","anmeldung_klick":"jd-oCOLMl8kdELzNz9EC"},"einwilligung_modell":"hinweis","aktiv":true};
+export const ADS = {"tag_id":"AW-708044476","labels":{"anmeldung_selbst":"-p-vCOiSkskdELzNz9EC","anmeldung_fuer_andere":"sDD_COuSkskdELzNz9EC","anfrage_unterlagen":"QkGsCNbMl8kdELzNz9EC","anfrage_rueckruf":"pXYRCNnMl8kdELzNz9EC","frage":"osX2CNzMl8kdELzNz9EC","infogespraech_klick":"Gn6SCN_Ml8kdELzNz9EC","anmeldung_klick":"jd-oCOLMl8kdELzNz9EC"},"einwilligung_modell":"wall","aktiv":true};
 // </ads>
 
-const MESSCOOKIE = /^(_ga|_ga_.+|_gcl_(au|aw|gb|dc)|kima_klick)$/;
+const MESSCOOKIE = { statistik: /^_ga(_.+)?$/, werbung: /^(_gcl_(au|aw|gb|dc)|kima_klick)$/ };
 // Formate der Kennungen aus der Adresse, gleich wie auf der Anmeldeseite.
 const FORM = {
   gclid: /^[A-Za-z0-9_-]{10,250}$/,
@@ -35,22 +37,31 @@ const FORM = {
 };
 const KLICK_ARTEN = ['gclid', 'gbraid', 'wbraid'];
 const KLICK_UTM = ['utm_campaign', 'utm_term', 'utm_content'];
-const MESSEN_ERLAUBT = new Set(['ch_ohne_widerspruch', 'opt_in']);
 const SIGNALE_AUS = { allow_google_signals: false, allow_ad_personalization_signals: false };
 const ERLAUBT = { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted' };
 const ABGELEHNT = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' };
 
 export const istSchweiz = (zone) => zone === 'Europe/Zurich';
 
-// Wahl aus dem Cookie-Text; der reservierte Wert messen+personal und jeder unbekannte Wert gelten als keine Wahl.
+// Wahl aus dem Cookie-Text; jeder Wert ausser den vier gilt als keine Wahl.
 export function liesWahl(cookieText = '') {
   for (const teil of String(cookieText).split(';')) {
     const i = teil.indexOf('=');
     if (i < 0 || teil.slice(0, i).trim() !== WAHL) continue;
     const wert = teil.slice(i + 1).trim();
-    return wert === 'messen' || wert === 'nein' ? wert : null;
+    return Object.hasOwn(KATEGORIEN, wert) ? wert : null;
   }
   return null;
+}
+
+// Wert der Wahl aus den zwei Schaltern.
+export const wahlAus = (statistik, werbung) => Object.keys(KATEGORIEN).find((k) => KATEGORIEN[k][0] === statistik && KATEGORIEN[k][1] === werbung);
+
+// Consent-Einstellung je Kategorie; ad_personalization ist nie granted.
+export function einstellung(statistik, werbung) {
+  if (statistik && werbung) return { ...ERLAUBT };
+  const g = (an) => (an ? 'granted' : 'denied');
+  return { ...ABGELEHNT, analytics_storage: g(statistik), ad_storage: g(werbung), ad_user_data: g(werbung) };
 }
 
 // Stammdomain nur auf ihr selbst und ihren Unterhosts, sonst (Testserver) Cookie ohne Domain.
@@ -62,7 +73,7 @@ function cookieZeile(name, wert, sekunden, host, stamm) {
 }
 export const wahlCookie = (wert, host, stamm = STAMM) => cookieZeile(WAHL, wert, ZWOELF_MONATE, host, stamm);
 
-// Gültige Klick-IDs und UTM-Werte aus der Adresse als Paare: je Schlüssel genau einmal vorhanden, nach NFC im Format.
+// Gültige Klick-IDs und UTM-Werte aus der Adresse als Paare: je Schlüssel genau einmal, nach NFC im Format.
 export function kennungen(suche) {
   const p = new URLSearchParams(String(suche));
   return Object.keys(FORM)
@@ -77,8 +88,7 @@ export function kennungen(suche) {
 // Herkunftspfad der Seite, nur Kleinbuchstaben, Ziffern, Schrägstrich und Bindestrich, höchstens 81 Zeichen.
 export const vonPfad = (pfad) => (/^\/[a-z0-9/-]{0,80}$/.test(pfad) ? pfad : null);
 
-// Cookie kima_klick als URL-kodierte Query: erste gültige Klick-ID (gclid vor gbraid vor wbraid), dazu utm_campaign,
-// utm_term, utm_content und die Zeit t. Rohwert höchstens 600 Zeichen, sonst ohne UTM.
+// Cookie kima_klick: erste gültige Klick-ID, dazu UTM und Zeit t; höchstens 600 Zeichen, sonst ohne UTM.
 export function klickCookie(paare, zeit, host, stamm = STAMM) {
   const k = KLICK_ARTEN.map((a) => paare.find(([n]) => n === a)).find(Boolean);
   const utm = paare.filter(([n]) => KLICK_UTM.includes(n));
@@ -86,34 +96,29 @@ export function klickCookie(paare, zeit, host, stamm = STAMM) {
   return wert ? cookieZeile('kima_klick', wert, NEUNZIG_TAGE, host, stamm) : null;
 }
 
-// Löschzeilen für alle Messcookies im Cookie-Text, je ohne Domain, auf dem Host und auf der Stammdomain.
-export function loeschZeilen(cookieText, host, stamm = STAMM) {
-  const namen = new Set(String(cookieText).split(';').map((t) => t.split('=')[0].trim()).filter((n) => MESSCOOKIE.test(n)));
+// Löschzeilen für die Messcookies der genannten Kategorien, je ohne Domain, auf dem Host und der Stammdomain.
+export function loeschZeilen(cookieText, host, stamm = STAMM, arten = ['statistik', 'werbung']) {
+  const namen = new Set(String(cookieText).split(';').map((t) => t.split('=')[0].trim()).filter((n) => arten.some((a) => MESSCOOKIE[a].test(n))));
   const d = cookieDomain(host, stamm);
   const domains = ['', `; Domain=${host}`, `; Domain=.${host}`, ...(d && d !== host ? [`; Domain=${d}`, `; Domain=.${d}`] : [])];
   return [...namen].flatMap((n) => domains.map((x) => `${n}=; Max-Age=0; Path=/${x}`));
 }
 
-// Einwilligungsstatus: abgelehnt, opt_in, ch_ohne_widerspruch oder offen.
+// Einwilligungsstatus: mit Wahl opt_in, wenn Werbung an ist, sonst abgelehnt; ohne Wahl ch_ohne_widerspruch oder offen.
 export function status(wahl, zone, modell) {
-  if (wahl === 'nein') return 'abgelehnt';
-  if (wahl === 'messen') return 'opt_in';
-  return modell === 'hinweis' && istSchweiz(zone) ? 'ch_ohne_widerspruch' : 'offen';
+  if (wahl) return KATEGORIEN[wahl]?.[1] ? 'opt_in' : 'abgelehnt';
+  return HINWEIS_MODELLE.includes(modell) && istSchweiz(zone) ? 'ch_ohne_widerspruch' : 'offen';
 }
 
-// Aufrufe an gtag beim Start: Regionsstandard zuerst, dann allgemeiner Standard, bei Wahl messen das update.
-function startAufrufe(zugestimmt, ads, jetzt) {
-  const a = [
-    ['consent', 'default', { ...ABGELEHNT, region: STRENG }],
-    ['consent', 'default', { ...ERLAUBT, ad_personalization: 'denied', wait_for_update: 500 }],
-  ];
-  if (zugestimmt) a.push(['consent', 'update', { ...ERLAUBT }]);
-  a.push(['set', 'ads_data_redaction', true], ['js', jetzt], ['config', MESS_ID, { ...SIGNALE_AUS }]);
-  if (ads.aktiv && ads.tag_id) a.push(['config', ads.tag_id, { ...SIGNALE_AUS }]);
-  return a;
+// Gerät mit Wall: Modell wall auf einem Schweizer Gerät oder wall_alle.
+export const wallGeraet = (zone, modell) => modell === 'wall_alle' || (modell === 'wall' && istSchweiz(zone));
+
+// Wall sichtbar und sperrend: Gerät mit Wall, keine Wahl, keine freie Seite.
+export function wallAktiv(wahl, zone, modell, pfad = '') {
+  return !wahl && wallGeraet(zone, modell) && !WALL_FREI.test(String(pfad));
 }
 
-// Klick-ID- und UTM-Parameter aus einem Link auf die Anmeldeseite entfernen; alles andere bleibt unverändert.
+// Klick-ID- und UTM-Parameter aus einem Link auf die Anmeldeseite entfernen; sonst bleibt alles.
 export function ohneKennungen(href) {
   if (!String(href).startsWith(`https://${ANMELDUNG}/`)) return href;
   const u = new URL(href);
@@ -133,11 +138,10 @@ export function mitParametern(href, paare) {
   return u.toString();
 }
 
-// Aufrufe an gtag für einen Klick. Infogespräch (Bookings) und Anmeldung: generate_lead nur an GA4 und eine
-// Ads-Conversion mit dem Label der Aktion; ein leeres Label heisst nur GA4. Telefon und Erfahrungsbericht wie bisher.
-// Nur Art, Zieldomain und Herkunftspfad, nie die ganze Adresse (der Bookings-Link enthält eine Mailadresse).
+// Aufrufe an gtag für einen Klick: generate_lead an GA4, Conversion mit dem Label der Aktion, immer mit Ziel. Nur Art,
+// Zieldomain und Herkunftspfad, nie die ganze Adresse.
 export function klickAufrufe(href, basis, pfad, ads = ADS) {
-  if (href.startsWith('tel:')) return [['event', 'generate_lead', { lead_art: 'Anruf-Klick' }]];
+  if (href.startsWith('tel:')) return [['event', 'generate_lead', { send_to: MESS_ID, lead_art: 'Anruf-Klick' }]];
   let a;
   try {
     a = new URL(href, basis);
@@ -146,7 +150,7 @@ export function klickAufrufe(href, basis, pfad, ads = ADS) {
   }
   let art;
   if (a.hostname === ANMELDUNG) {
-    if (a.pathname.startsWith('/erfahrungsbericht/')) return [['event', 'erfahrungsbericht_klick', { von: a.searchParams.get('von') ?? '' }]];
+    if (a.pathname.startsWith('/erfahrungsbericht/')) return [['event', 'erfahrungsbericht_klick', { send_to: MESS_ID, von: a.searchParams.get('von') ?? '' }]];
     art = { lead_art: 'Anmeldung-Klick', aktion: 'anmeldung_klick' };
   } else if (a.hostname === BOOKINGS) art = { lead_art: 'Infogespräch-Klick', aktion: 'infogespraech_klick' };
   else return [];
@@ -156,6 +160,9 @@ export function klickAufrufe(href, basis, pfad, ads = ADS) {
   if (ads.aktiv && ads.tag_id && label) aufrufe.push(['event', 'conversion', { send_to: `${ads.tag_id}/${label}`, transport_type: 'beacon' }]);
   return aufrufe;
 }
+
+// Kategorie eines Aufrufs: Conversion und alles an das Ads-Konto ist Werbung, der Rest Statistik.
+const kategorieVon = (a) => (a[1] === 'conversion' || /^AW-/.test(String(a[0] === 'config' ? a[1] : a[2]?.send_to)) ? 'werbung' : 'statistik');
 
 function liesAltwert(speicher) {
   try {
@@ -167,11 +174,9 @@ function liesAltwert(speicher) {
   }
 }
 
-// Messobjekt: start() setzt die Aufrufe nach der Regionsweiche, sende() ist der einzige Weg zu gtag nach dem Start
-// (Sendesperre), waehle() setzt die Wahl, link() bringt einen Link auf die Anmeldeseite auf den Stand der Wahl.
-// cookie = { lies, setze } wie document.cookie, ladeTag lädt gtag/js, suche und pfad stammen aus der Adresse.
+// Messobjekt: sende() ist der einzige Weg zu gtag (Sendesperre je Kategorie). cookie = { lies, setze }.
 export function erstelleMessung({ zone = '', host = '', suche = '', pfad = '', cookie, speicher = null, gtag, ladeTag, jetzt = () => new Date(), ads = ADS, stamm = STAMM }) {
-  const modell = ads.einwilligung_modell === 'zustimmung' ? 'zustimmung' : 'hinweis';
+  const modell = ['zustimmung', ...WALL_MODELLE].includes(ads.einwilligung_modell) ? ads.einwilligung_modell : 'hinweis';
   let wahl = liesWahl(cookie.lies());
   if (liesAltwert(speicher) === 'nein' && wahl === null) {
     wahl = 'nein';
@@ -179,14 +184,26 @@ export function erstelleMessung({ zone = '', host = '', suche = '', pfad = '', c
   }
   let begonnen = false;
   let gemerkt = false;
+  const gesendet = new Set();
   const paare = kennungen(suche);
   const von = vonPfad(pfad);
-  // Klick-ID aus der Adresse merken, einmal je Aufruf und nur, wenn gemessen werden darf.
+  // Ohne Wahl misst ein Schweizer Gerät im Hinweis- oder Wall-Modell beides, jedes andere nichts.
+  const an = (i) => (wahl ? KATEGORIEN[wahl][i] : m.status === 'ch_ohne_widerspruch');
+  // Klick-ID aus der Adresse merken, einmal je Aufruf und nur mit Werbung.
   function merke() {
-    if (gemerkt || !MESSEN_ERLAUBT.has(m.status)) return;
+    if (gemerkt || !m.werbung) return;
     gemerkt = true;
     const z = klickCookie(paare, jetzt().toISOString(), host, stamm);
     if (z) cookie.setze(z);
+  }
+  // config je eingeschalteter Kategorie, je Ziel höchstens einmal.
+  function konfiguriere() {
+    for (const [ja, id] of [[m.statistik, MESS_ID], [m.werbung && ads.aktiv, ads.tag_id]]) {
+      if (ja && id && !gesendet.has(id)) {
+        gesendet.add(id);
+        gtag('config', id, { ...SIGNALE_AUS });
+      }
+    }
   }
   const m = {
     get wahl() {
@@ -195,47 +212,92 @@ export function erstelleMessung({ zone = '', host = '', suche = '', pfad = '', c
     get status() {
       return status(wahl, zone, modell);
     },
+    get statistik() {
+      return an(0);
+    },
+    get werbung() {
+      return an(1);
+    },
+    get wallGeraet() {
+      return wallGeraet(zone, modell);
+    },
+    get wall() {
+      return wallAktiv(wahl, zone, modell, pfad);
+    },
+    get wallFrei() {
+      return !wahl && m.wallGeraet && WALL_FREI.test(pfad);
+    },
     get banner() {
-      if (wahl) return null;
+      if (wahl || m.wallGeraet) return null;
       return m.status === 'ch_ohne_widerspruch' ? 'hinweis' : 'optin';
     },
     get fassung() {
-      return modell === 'hinweis' && istSchweiz(zone) ? 'hinweis' : 'optin';
+      return HINWEIS_MODELLE.includes(modell) && istSchweiz(zone) ? 'hinweis' : 'optin';
     },
+    // Regionsstandard, allgemeiner Standard, mit Wahl das update; config nur je eingeschalteter Kategorie.
     start() {
-      const s = m.status;
-      if (!MESSEN_ERLAUBT.has(s)) return;
-      for (const a of startAufrufe(s === 'opt_in', ads, jetzt())) gtag(...a);
+      if (!m.statistik && !m.werbung) return;
+      gtag('consent', 'default', { ...ABGELEHNT, region: STRENG });
+      gtag('consent', 'default', { ...ERLAUBT, ad_personalization: 'denied', wait_for_update: 500 });
+      if (wahl) gtag('consent', 'update', einstellung(m.statistik, m.werbung));
+      gtag('set', 'ads_data_redaction', true);
+      gtag('js', jetzt());
       begonnen = true;
+      konfiguriere();
       merke();
       ladeTag();
     },
     link(href) {
-      const frei = MESSEN_ERLAUBT.has(m.status);
+      const frei = m.werbung;
       return mitParametern(frei ? href : ohneKennungen(href), [...(von ? [['von', von]] : []), ...(frei ? paare : [])]);
     },
     sende(...args) {
-      if (wahl === 'nein' || !begonnen) return false;
+      if (!begonnen || !m[kategorieVon(args)]) return false;
       gtag(...args);
       return true;
     },
     waehle(neu) {
-      if (neu !== 'messen' && neu !== 'nein') return;
+      if (!Object.hasOwn(KATEGORIEN, neu)) return;
       wahl = neu;
       cookie.setze(wahlCookie(neu, host, stamm));
-      if (neu === 'messen') {
-        if (begonnen) gtag('consent', 'update', { ...ERLAUBT });
-        else m.start();
-        merke();
-        return;
-      }
-      if (begonnen) gtag('consent', 'update', { ...ABGELEHNT });
-      gemerkt = false;
-      for (const z of loeschZeilen(cookie.lies(), host, stamm)) cookie.setze(z);
+      if (begonnen) {
+        gtag('consent', 'update', einstellung(m.statistik, m.werbung));
+        konfiguriere();
+      } else m.start();
+      if (!m.werbung) gemerkt = false;
+      m.raeume();
+      merke();
+    },
+    // Cookies abgeschalteter Kategorien löschen (Wahl, Laden).
+    raeume() {
+      const aus = ['statistik', 'werbung'].filter((k) => wahl && !m[k]);
+      if (aus.length) for (const z of loeschZeilen(cookie.lies(), host, stamm, aus)) cookie.setze(z);
     },
   };
   return m;
 }
+
+// Wortlaut der Wall, nur mit Rechtsprüfung ändern. Links absolut, damit sie überall gleich sind.
+export const WALL = {
+  titel: 'Kurz zu Cookies',
+  text: 'Wir nutzen Google Analytics und Google Ads, um zu messen, wie du auf diese Seite kommst und welche Inhalte zu Anfragen führen. Dafür setzt Google Cookies auf deinem Gerät. Personalisierte Werbung setzen wir nicht ein.',
+  zusatz: 'Unter «Mehr Informationen» kannst du Statistik und Werbung einzeln abschalten.',
+  knopf: 'Akzeptieren',
+  mehr: 'Mehr Informationen',
+  satz: ['Mehr dazu unter ', 'Datenschutz', '. ', 'Impressum', ''],
+  datenschutz: `https://${STAMM}/datenschutz/#reichweitenmessung`,
+  impressum: `https://${STAMM}/impressum/`,
+  titel2: 'Cookie-Einstellungen',
+  einleitung: 'Notwendige Cookies brauchen wir für den Betrieb der Seite. Statistik und Werbung kannst du hier abschalten. Deine Wahl gilt zwölf Monate und lässt sich unten auf jeder Seite unter «Cookie-Einstellungen» ändern.',
+  kategorien: [
+    ['notwendig', 'Notwendig', 'Speichert deine Wahl, damit wir dich nicht bei jedem Aufruf neu fragen. Cookie kima_wahl, von uns gesetzt, zwölf Monate.'],
+    ['statistik', 'Statistik', 'Google Analytics 4 zählt, welche Seiten aufgerufen werden und woher die Besuche kommen, ohne Google Signals. Cookies _ga und _ga_<Kennung>, Anbieter Google, bis 2 Jahre.'],
+    ['werbung', 'Werbung', 'Google Ads misst, ob eine Anzeige zu einer Anmeldung oder Anfrage führt; personalisierte Werbung setzen wir nicht ein. Cookies _gcl_au und _gcl_aw, Anbieter Google, 90 Tage, dazu unser Cookie kima_klick mit der Klickkennung der Anzeige, 90 Tage.'],
+  ],
+  immer: 'immer aktiv',
+  speichern: 'Auswahl speichern',
+  alle: 'Alle akzeptieren',
+};
 
 // ---------- Seite ----------
 function seite() {
@@ -253,7 +315,7 @@ function seite() {
     s.setAttribute('data-messung', '');
     document.head.appendChild(s);
   }
-  // Erst nach dem Laden der Seite, damit der Tag den ersten Bildschirm nicht bremst.
+  // Erst nach dem Laden, damit der Tag den ersten Bildschirm nicht bremst.
   function ladeTag() {
     if (document.readyState === 'complete') setTimeout(lade, 0);
     else fenster.addEventListener('load', () => setTimeout(lade, 0), { once: true });
@@ -280,8 +342,16 @@ function seite() {
     gtag,
     ladeTag,
   });
-  messung.start();
-  // Links auf die Anmeldeseite auf den Stand der Wahl bringen: beim Laden, nach jeder Wahl und beim Klick.
+  // Im fremden Rahmen fehlt kima_wahl (SameSite=Lax): dort keine Messung.
+  const oben = fenster.top === fenster.self;
+  if (oben) messung.start();
+  messung.raeume();
+  // Sendesperre für GA4: der Abschalter hält einen geladenen Tag ab.
+  const abschalten = () => {
+    fenster[`ga-disable-${MESS_ID}`] = !messung.statistik;
+  };
+  abschalten();
+  // Anmelde-Links nach der Wahl: beim Laden, nach Wahl und Klick.
   function nachfuehren(a) {
     const alt = a.getAttribute('href') ?? '';
     const neu = messung.link(alt);
@@ -291,18 +361,33 @@ function seite() {
   const alleNachfuehren = () => document.querySelectorAll('a[href]').forEach(nachfuehren);
   alleNachfuehren();
 
-  // Banner als Region mit tabindex="-1": beim ersten Besuch kein Fokus, so bleiben Seite und Kamerafahrt per Tastatur
-  // bedienbar und keine Taste trifft eine Wahl. Über "Cookie-Einstellungen" geöffnet, geht der Fokus auf die Region mit
-  // offenen Einstellungen, nach der Wahl zurück zum Fussknopf. Solange es offen ist, trägt <html> die Klasse
-  // einwilligung-offen und die Höhe in --einwilligung-hoehe: das Banner verdeckt kein fokussiertes Element.
+  // Banner: erster Besuch ohne Fokus, Fussknopf fokussiert; offen setzt <html> Klasse und Höhe.
   const banner = document.getElementById('einwilligung');
   const feld = document.getElementById('einwilligung-einstellungen');
   const kasten = feld?.querySelector('[data-messen]');
   const einstellen = banner?.querySelector('[data-einstellungen]');
   const wurzel = document.documentElement;
+  // Doppeltipp und jeder Wechsel, der Knöpfe unter den Finger bringt: 400 ms ohne Zeiger, erneut von vorn; zu hält sie.
+  const zu = new Set();
+  const sperre = (e) => {
+    clearTimeout(e.uhr);
+    zu.add(e);
+    e.style.pointerEvents = 'none';
+    e.uhr = setTimeout(() => (zu.delete(e), (e.style.pointerEvents = '')), 400);
+  };
+  // Mehrfachklick, gehaltener Tipp, Druck in einer Sperre: der Klick wählt und schaltet nichts.
+  let frueh = false;
+  document.addEventListener('pointerdown', () => (frueh = zu.size > 0), true);
+  const einmal = (e) => {
+    if (e.detail > 1 || (frueh && e.detail)) e.preventDefault(), e.stopImmediatePropagation();
+    frueh = false;
+  };
   let letzterOeffner = null;
+  let wall = null;
+  let modal = false;
   function merkeHoehe() {
-    if (banner && !banner.hidden) wurzel.style.setProperty('--einwilligung-hoehe', `${Math.ceil(banner.getBoundingClientRect().height)}px`);
+    const offen = banner && !banner.hidden ? banner : wall?.open && !modal ? wall : null;
+    if (offen) wurzel.style.setProperty('--einwilligung-hoehe', `${Math.ceil(offen.getBoundingClientRect().height)}px`);
   }
   function einstellungen(offen) {
     if (!feld) return;
@@ -321,43 +406,190 @@ function seite() {
     if (oeffner) {
       letzterOeffner = oeffner;
       banner.focus({ preventScroll: true });
+      sperre(banner.firstElementChild);
     }
   }
+  // Wall ohne Wahl: Escape schliesst nicht, Zurück führt zur Vorseite; Rad, Wischen, Tasten nicht zur Fahrt.
+  const stoppe = (e) => {
+    if (modal && wall?.open) e.stopPropagation();
+  };
+  for (const t of ['wheel', 'touchmove', 'keydown']) document.addEventListener(t, stoppe, { passive: true });
+  function element(tag, klasse, text, attribute = {}) {
+    const e = document.createElement(tag);
+    if (klasse) e.className = klasse;
+    if (text) e.textContent = text;
+    for (const [k, w] of Object.entries(attribute)) e.setAttribute(k, w);
+    return e;
+  }
+  function knopf(klasse, text, tun) {
+    const k = element('button', klasse, text, { type: 'button' });
+    k.addEventListener('click', tun);
+    return k;
+  }
+  function reihe(...knoepfe) {
+    const r = element('div', 'wall-knoepfe');
+    r.append(...knoepfe);
+    return r;
+  }
+  const schalter = () => wall.querySelectorAll('[role="switch"]:not([aria-disabled])');
+  function baueWall() {
+    const d = element('dialog', 'wall', '', { id: 'einwilligung-wall', tabindex: '-1' });
+    d.addEventListener('click', einmal, true);
+    const eins = element('div', '', '', { 'data-ebene': '1' });
+    const zwei = element('div', '', '', { 'data-ebene': '2', hidden: '' });
+    eins.append(
+      element('h2', 'wall-titel', WALL.titel, { id: 'wall-titel' }),
+      element('p', 'wall-text', WALL.text, { id: 'wall-text' }),
+      element('p', 'wall-text', WALL.zusatz),
+      reihe(knopf('knopf', WALL.knopf, () => entscheide('messen')), knopf('knopf knopf-leise', WALL.mehr, () => ebene(2))),
+    );
+    zwei.append(element('h2', 'wall-titel', WALL.titel2, { id: 'wall-titel-2', tabindex: '-1' }), element('p', 'wall-text', WALL.einleitung, { id: 'wall-einleitung' }));
+    // Schalter: Notwendig an und nicht bedienbar, Statistik und Werbung als role="switch".
+    for (const [art, name, beschreibung] of WALL.kategorien) {
+      const kopf = element('h3', '', name, { id: `wall-${art}` });
+      const s = element('button', 'schalter', '', { type: 'button', role: 'switch', 'aria-labelledby': kopf.id, 'data-kategorie': art, 'aria-checked': 'true' });
+      if (art === 'notwendig') {
+        s.setAttribute('aria-disabled', 'true');
+        kopf.append(' ', element('span', 'wall-immer', WALL.immer));
+      } else s.addEventListener('click', () => s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true')));
+      const kat = element('div', 'wall-kategorie');
+      kat.append(kopf, s, element('p', '', beschreibung));
+      zwei.append(kat);
+    }
+    const speichere = () => {
+      const [statistik, werbung] = [...schalter()].map((s) => s.getAttribute('aria-checked') === 'true');
+      entscheide(wahlAus(statistik, werbung));
+    };
+    zwei.append(reihe(knopf('knopf knopf-leise', WALL.speichern, speichere), knopf('knopf', WALL.alle, () => entscheide('messen'))));
+    const satz = element('p', 'wall-satz');
+    const [a, ds, b, im, c] = WALL.satz;
+    const link = (t, href) => Object.assign(element('a', '', t), { href });
+    satz.append(a, link(ds, WALL.datenschutz), b, link(im, WALL.impressum), c);
+    d.append(eins, zwei, satz);
+    d.addEventListener('cancel', (e) => messung.wall && e.preventDefault());
+    d.addEventListener('close', () => {
+      if (messung.wall && d.isConnected) {
+        d.showModal();
+        d.focus();
+        history.back();
+      } else schliesseWall();
+    });
+    return d;
+  }
+  // Ebene 1 oder 2; die zweite zeigt den Stand (ohne Wahl alles an), Fokus auf den Titel.
+  function ebene(n) {
+    for (const e of wall.querySelectorAll('[data-ebene]')) e.hidden = e.getAttribute('data-ebene') !== String(n);
+    wall.setAttribute('aria-labelledby', n === 2 ? 'wall-titel-2' : 'wall-titel');
+    wall.setAttribute('aria-describedby', n === 2 ? 'wall-einleitung' : 'wall-text');
+    if (n === 2) {
+      for (const s of schalter()) s.setAttribute('aria-checked', String(!messung.wahl || messung[s.getAttribute('data-kategorie')]));
+      wall.querySelector('#wall-titel-2').focus();
+      sperre(wall);
+    }
+    merkeHoehe();
+  }
+  // Dialog: sperrend mit showModal, auf freien Seiten show() ohne Hintergrund und Fokus.
+  function oeffne(sperren) {
+    if (!wall.isConnected) document.body.append(wall);
+    if (!wall.open) {
+      modal = sperren;
+      wall.classList.toggle('wall-frei', !sperren);
+      wurzel.classList.add(sperren ? 'wall-offen' : 'einwilligung-offen');
+      if (sperren) wall.showModal();
+      else {
+        // show() holt den Fokus in den Dialog, hier bleibt er auf der Seite.
+        wall.show();
+        if (wall.contains(document.activeElement)) document.activeElement.blur();
+      }
+    }
+    if (modal) wall.focus();
+  }
+  // Ohne showModal: keine Sperre, Banner wie im Hinweis-Modell.
+  function bereit() {
+    if (!wall) wall = baueWall();
+    return typeof wall.showModal === 'function';
+  }
+  function zeigeWall() {
+    if (!messung.wall && !messung.wallFrei) return;
+    if (!bereit()) {
+      if (!messung.wahl) zeige();
+      return;
+    }
+    oeffne(messung.wall);
+    ebene(1);
+  }
+  // Fussknopf: mit Wall die zweite Ebene, sonst Banner mit offenen Einstellungen.
+  function oeffneEinstellungen(oeffner) {
+    if (!messung.wallGeraet || !bereit()) return zeige(oeffner);
+    letzterOeffner = oeffner;
+    oeffne(true);
+    ebene(2);
+  }
+  // Fokus auf dem Dialog, nicht auf dem Knopf (Leertaste nimmt nicht an), auch nach Sprungmarken.
+  const halteFokus = () => {
+    if (modal && wall?.open && !wall.contains(document.activeElement)) wall.focus();
+  };
+  for (const t of ['load', 'hashchange', 'scroll']) fenster.addEventListener(t, () => setTimeout(halteFokus, 0), { passive: true });
+  // Aus dem Seiten-Cache mit anderer Wahl: neu laden.
+  fenster.addEventListener('pageshow', (e) => {
+    if (e.persisted && liesWahl(document.cookie) !== messung.wahl) fenster.location.reload();
+  });
+  function schliesseWall() {
+    if (!wall || messung.wall) return;
+    const zurueck = wall.contains(document.activeElement) ? letzterOeffner : null;
+    modal = false;
+    wurzel.classList.remove('wall-offen', 'einwilligung-offen');
+    if (wall.open) wall.close();
+    wall.remove();
+    // Doppeltipp: der zweite Tipp trifft nicht die Seite.
+    sperre(wurzel);
+    zurueck?.focus();
+  }
+
   function entscheide(wert) {
+    fenster[`ga-disable-${MESS_ID}`] = !KATEGORIEN[wert][0];
     messung.waehle(wert);
-    // Sendesperre: Ein schon geladener Tag sendet sonst eigene Signale weiter (etwa beim Verlassen der Seite); der dokumentierte
-    // Abschalter je Mess-ID stoppt ihn im laufenden Aufruf.
-    fenster[`ga-disable-${MESS_ID}`] = wert === 'nein';
+    abschalten();
     alleNachfuehren();
-    if (!banner) return;
-    const fokusImBanner = banner.contains(document.activeElement);
-    banner.hidden = true;
-    einstellungen(false);
-    wurzel.classList.remove('einwilligung-offen');
-    wurzel.style.removeProperty('--einwilligung-hoehe');
-    if (fokusImBanner && letzterOeffner) letzterOeffner.focus();
+    schliesseWall();
+    if (banner) {
+      const fokusImBanner = banner.contains(document.activeElement);
+      banner.hidden = true;
+      einstellungen(false);
+      wurzel.classList.remove('einwilligung-offen');
+      wurzel.style.removeProperty('--einwilligung-hoehe');
+      if (fokusImBanner && letzterOeffner) letzterOeffner.focus();
+    }
   }
   if (banner) {
+    banner.addEventListener('click', einmal, true);
     for (const knopf of banner.querySelectorAll('[data-einwilligung]')) {
       knopf.addEventListener('click', () => entscheide(knopf.getAttribute('data-einwilligung')));
     }
-    einstellen?.addEventListener('click', () => einstellungen(Boolean(feld?.hidden)));
+    einstellen?.addEventListener('click', () => (einstellungen(Boolean(feld?.hidden)), sperre(banner.firstElementChild)));
     feld?.querySelector('[data-speichern]')?.addEventListener('click', () => entscheide(kasten?.checked ? 'messen' : 'nein'));
     fenster.addEventListener('resize', merkeHoehe, { passive: true });
   }
   for (const oeffner of document.querySelectorAll('[data-einwilligung-oeffnen]')) {
     oeffner.hidden = false;
-    oeffner.addEventListener('click', () => zeige(oeffner));
+    oeffner.addEventListener('click', () => oeffneEinstellungen(oeffner));
   }
   if (messung.banner) zeige();
+  zeigeWall();
+  // Wahl aus anderem Tab: vor Klick und bei Tabwechsel, nie im Rahmen.
+  function nachlesen() {
+    const w = liesWahl(document.cookie);
+    if (oben && w && w !== messung.wahl) entscheide(w);
+  }
+  document.addEventListener('visibilitychange', nachlesen);
 
-  // Klicks auf Infogespräch, Anmeldung, Telefon und Erfahrungsbericht als Ereignis, nur über messung.sende und vor dem
-  // Seitenwechsel (Einfangphase, synchron).
+  // Klicks auf Infogespräch, Anmeldung, Telefon, Erfahrungsbericht: Ereignis nur über messung.sende, synchron vorher.
   document.addEventListener(
     'click',
     (ereignis) => {
       const ziel = ereignis.target instanceof Element ? ereignis.target.closest('a[href]') : null;
       if (!ziel) return;
+      nachlesen();
       for (const a of klickAufrufe(nachfuehren(ziel), document.baseURI, document.location.pathname)) messung.sende(...a);
     },
     { capture: true },

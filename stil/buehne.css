@@ -988,10 +988,12 @@ html {
   border-bottom: 1px solid var(--linie);
 }
 
+/* Handy: links das Feld «Zum Start» (Trefferfläche 48 x 48), daneben die sieben Stationen zu je 44 px.
+   Mit dem Feld Zum Start. Vorher 308 x 44 px. */
 .plan-svg {
   display: block;
-  width: 308px;
-  height: 44px;
+  width: 356px;
+  height: 48px;
   overflow: visible;
 }
 
@@ -1058,13 +1060,56 @@ html {
   stroke-width: 3;
 }
 
-.geschoss[data-ziel='buero'] { transform: translate(0px, 0px); }
-.geschoss[data-ziel='planung'] { transform: translate(44px, 0px); }
-.geschoss[data-ziel='werkstatt'] { transform: translate(88px, 0px); }
-.geschoss[data-ziel='lager'] { transform: translate(132px, 0px); }
-.geschoss[data-ziel='baustelle'] { transform: translate(176px, 0px); }
-.geschoss[data-ziel='dienstleistung'] { transform: translate(220px, 0px); }
-.geschoss[data-ziel='chefetage'] { transform: translate(264px, 0px); }
+/* Feld «Zum Start»: Ausgang zum Raketenstart, keine Station der Fahrt. Etwas grösser als die
+   Stationen (Fläche 48 statt 40 px, Trefferfläche 52 px, auf dem Handy 48 px) und schon in Ruhe leicht in der
+   Akzentfarbe: getönte Fläche wie ein besuchtes Stockwerk, heller Akzentrand, weisses Piktogramm (15.7:1 zur Fläche).
+   Am Seitenanfang aktiv wie eine Station (navigation.mjs), dann gelten die Regeln von .geschoss.aktiv. */
+.geschoss-start .geschoss-flaeche {
+  fill: #3b1a0c;
+  stroke: var(--akzent-hell);
+  stroke-width: 2;
+}
+
+.geschoss-start .piktogramm {
+  stroke: #fff;
+}
+
+.geschoss-start:not(.aktiv):hover .geschoss-flaeche {
+  fill: var(--akzent-dunkel);
+}
+
+/* Der Sprung zum Start landet ganz oben, genau wie beim ersten Öffnen (Kopf mit Menü sichtbar, Fahrt am Anfang).
+   Ohne diesen Abstand richtete der Browser die Startsektion unter dem Kopf aus (gemessen scrollY 72 px); die nächste
+   Wischbewegung fuhr dann von einer Zwischenlage los. 100vh ist immer mehr als Kopf und Scrollabstand zusammen. */
+main[data-fahrt] #start {
+  scroll-margin-top: 100vh;
+}
+
+.geschoss[data-ziel='start'] { transform: scale(0.923077); }
+.geschoss[data-ziel='buero'] { transform: translate(48px, 2px); }
+.geschoss[data-ziel='planung'] { transform: translate(92px, 2px); }
+.geschoss[data-ziel='werkstatt'] { transform: translate(136px, 2px); }
+.geschoss[data-ziel='lager'] { transform: translate(180px, 2px); }
+.geschoss[data-ziel='baustelle'] { transform: translate(224px, 2px); }
+.geschoss[data-ziel='dienstleistung'] { transform: translate(268px, 2px); }
+.geschoss[data-ziel='chefetage'] { transform: translate(312px, 2px); }
+
+/* Unter 360 px Breite passen acht Felder nicht mit je 44 px in die Leiste (48 + 7 x 44 = 356 px). Das Feld «Zum Start»
+   behält 48 px, die Stationen rücken auf 38 px zusammen (über WCAG 2.5.8 mit 24 px). Pixel statt rem, weil die
+   Leiste in Pixeln gezeichnet ist und eine grössere Grundschrift an ihrer Breite nichts ändert. */
+@media (max-width: 359.98px) {
+  .plan-svg {
+    width: 314px;
+  }
+
+  .geschoss[data-ziel='buero'] { transform: translate(48px, 5px) scale(0.863636); }
+  .geschoss[data-ziel='planung'] { transform: translate(86px, 5px) scale(0.863636); }
+  .geschoss[data-ziel='werkstatt'] { transform: translate(124px, 5px) scale(0.863636); }
+  .geschoss[data-ziel='lager'] { transform: translate(162px, 5px) scale(0.863636); }
+  .geschoss[data-ziel='baustelle'] { transform: translate(200px, 5px) scale(0.863636); }
+  .geschoss[data-ziel='dienstleistung'] { transform: translate(238px, 5px) scale(0.863636); }
+  .geschoss[data-ziel='chefetage'] { transform: translate(276px, 5px) scale(0.863636); }
+}
 
 /* Desktop: schwebend am rechten Rand, Stockwerke von unten (Büro) nach oben (Chefetage) */
 @media (min-width: 80rem) {
@@ -1088,9 +1133,10 @@ html {
     transform: translateY(-50%);
   }
 
+  /* Feld Zum Start unter dem Büro (y 330 bis 382), vorher 330 px hoch. */
   .plan-svg {
     width: 52px;
-    height: 330px;
+    height: 384px;
   }
 
   .plan-dach {
@@ -1117,6 +1163,7 @@ html {
     transition: opacity 0.2s ease;
   }
 
+  .geschoss-name[data-name='start'] { transform: translate(4px, 330px); }
   .geschoss-name[data-name='buero'] { transform: translate(4px, 282px); }
   .geschoss-name[data-name='planung'] { transform: translate(4px, 238px); }
   .geschoss-name[data-name='werkstatt'] { transform: translate(4px, 194px); }
@@ -1127,6 +1174,7 @@ html {
 
   /* Namen nur bei Zeigen und Fokus. Die aktive Station zeigt das Symbol (aria-current); eine dauerhafte
      Beschriftung lief in die rechte Einblendungskarte (gemessen bei 1280 und 1440 px Breite). */
+  .plan-svg:has(.geschoss[data-ziel='start']:is(:hover, :focus-visible)) .geschoss-name[data-name='start'],
   .plan-svg:has(.geschoss[data-ziel='buero']:is(:hover, :focus-visible)) .geschoss-name[data-name='buero'],
   .plan-svg:has(.geschoss[data-ziel='planung']:is(:hover, :focus-visible)) .geschoss-name[data-name='planung'],
   .plan-svg:has(.geschoss[data-ziel='werkstatt']:is(:hover, :focus-visible)) .geschoss-name[data-name='werkstatt'],
@@ -1137,6 +1185,7 @@ html {
     opacity: 1;
   }
 
+  .geschoss[data-ziel='start'] { transform: translate(0px, 330px); }
   .geschoss[data-ziel='buero'] { transform: translate(4px, 282px); }
   .geschoss[data-ziel='planung'] { transform: translate(4px, 238px); }
   .geschoss[data-ziel='werkstatt'] { transform: translate(4px, 194px); }
@@ -1144,6 +1193,13 @@ html {
   .geschoss[data-ziel='baustelle'] { transform: translate(4px, 106px); }
   .geschoss[data-ziel='dienstleistung'] { transform: translate(4px, 62px); }
   .geschoss[data-ziel='chefetage'] { transform: translate(4px, 18px); }
+}
+
+/* Flache Fenster unter 384 px Höhe: Plan auf drei Viertel, damit er samt Feld Zum Start im Bild bleibt. */
+@media (min-width: 80rem) and (max-height: 383.98px) {
+  .gebaeudeplan {
+    transform: translateY(-50%) scale(0.75);
+  }
 }
 
 /* ---------- Buchen-Leiste ----------

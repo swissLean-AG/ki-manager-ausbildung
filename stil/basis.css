@@ -947,6 +947,11 @@ h3,
   z-index: 50;
 }
 
+/* Banner und freie Wall liegen über der Kopfzeile, ein offenes Menü wieder darüber. */
+.kopf:has(details[open]) {
+  z-index: 70;
+}
+
 .menue {
   order: 3;
   flex: 1 0 100%;
@@ -1654,8 +1659,10 @@ main[data-fahrt] #ausbildung {
   left: 0;
   right: 0;
   bottom: var(--leiste-hoehe, 0px);
-  z-index: 40;
+  z-index: 60;
   padding: 0 0 0.5rem;
+  /* Die volle Breite fängt keine Klicks ab, nur der sichtbare Kasten. */
+  pointer-events: none;
 }
 
 .einwilligung[hidden] {
@@ -1689,6 +1696,11 @@ html.einwilligung-offen .fuss {
   box-shadow: 0 -0.5rem 2rem rgba(0, 0, 0, 0.45);
   padding: 1rem 1.25rem;
   font-size: 0.9375rem;
+  pointer-events: auto;
+  /* Grosse Grundschrift auf kleinen Bildschirmen: oben nichts abgeschnitten, der Kasten scrollt innen. */
+  max-height: calc(100vh - var(--leiste-hoehe, 0px) - 1rem);
+  max-height: calc(100dvh - var(--leiste-hoehe, 0px) - 1rem);
+  overflow-y: auto;
 }
 
 .einwilligung-titel {
@@ -1747,6 +1759,185 @@ html.einwilligung-offen .fuss {
   width: 1.125rem;
   height: 1.125rem;
   accent-color: var(--akzent);
+}
+
+/* Cookie-Wall: modaler Dialog in der Mitte, Seite dahinter abgedunkelt und
+   ohne Scrollen. Auf kleinen Bildschirmen scrollt nur der Dialog selbst. */
+html.wall-offen {
+  overflow: hidden;
+}
+
+.wall {
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  margin: auto;
+  padding: 1.75rem 1.5rem 1.25rem;
+  background: var(--buehne-2);
+  color: var(--text);
+  border: 1px solid var(--linie);
+  border-top: 3px solid var(--akzent);
+  border-radius: 10px;
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.55);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* Der Dialog selbst trägt den ersten Fokus; ein Rahmen um den ganzen Kasten wäre nur Unruhe, der Knopf zeigt seinen Fokus. */
+.wall:focus {
+  outline: none;
+}
+
+.wall::backdrop {
+  background: rgba(6, 9, 14, 0.78);
+}
+
+.wall-titel {
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+
+.wall-text {
+  margin: 0 0 1.25rem;
+}
+
+.wall .knopf {
+  width: 100%;
+}
+
+.wall-satz {
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+  color: var(--text-leise);
+}
+
+.wall-satz a {
+  color: var(--text);
+}
+
+/* Zwei Knöpfe je Ebene: untereinander, ab 30rem nebeneinander gleich breit. */
+.wall-knoepfe {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 30rem) {
+  .wall-knoepfe {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Die Überschrift der zweiten Ebene trägt den Fokus nur als Leseanker, ohne Rahmen. */
+.wall-titel:focus {
+  outline: none;
+}
+
+/* Kategorie der zweiten Ebene: Name und Schalter in einer Zeile, Beschreibung darunter. */
+.wall-kategorie {
+  display: grid;
+  /* minmax(0, 1fr): der Name darf schmaler werden als sein längstes Wort (320 px bei 24 px Grundschrift). */
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1rem;
+  padding: 0.5rem 0 0.75rem;
+  border-top: 1px solid var(--linie);
+}
+
+.wall-kategorie h3 {
+  margin: 0;
+  font-family: var(--schrift-titel);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.wall-kategorie p {
+  grid-column: 1 / -1;
+  margin: 0.125rem 0 0;
+  font-size: 0.875rem;
+  color: var(--text-leise);
+}
+
+.wall-immer {
+  font-family: var(--schrift-text);
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--text-leise);
+}
+
+.wall-kategorie + .wall-knoepfe {
+  margin-top: 1rem;
+}
+
+/* Schalter: Tippfläche 56 × 44 px, Schiene mit Rand für den Kontrast, an in der Akzentfarbe. */
+.schalter {
+  position: relative;
+  width: 3.5rem;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.schalter::before,
+.schalter::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+}
+
+.schalter::before {
+  left: 0;
+  right: 0;
+  height: 1.5rem;
+  margin-top: -0.75rem;
+  border: 1px solid var(--text-leise);
+  border-radius: 0.75rem;
+  background: var(--buehne);
+}
+
+.schalter::after {
+  left: 0.25rem;
+  width: 1rem;
+  height: 1rem;
+  margin-top: -0.5rem;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.schalter[aria-checked="true"]::before {
+  background: var(--akzent);
+  border-color: var(--akzent);
+}
+
+.schalter[aria-checked="true"]::after {
+  left: auto;
+  right: 0.25rem;
+}
+
+.schalter[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.schalter:focus-visible {
+  outline: 3px solid var(--akzent-hell);
+  outline-offset: 2px;
+}
+
+/* Wall ohne Sperre auf Datenschutz und Impressum: fest über der Buchungsleiste wie das Banner, die Seite bleibt bedienbar. */
+.wall.wall-frei {
+  position: fixed;
+  inset: auto 0 calc(var(--leiste-hoehe, 0px) + 0.5rem);
+  z-index: 60;
+  margin: 0 auto;
+  max-height: calc(100% - var(--leiste-hoehe, 0px) - 1rem);
 }
 
 .fuss-einwilligung {
