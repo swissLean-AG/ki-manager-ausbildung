@@ -1205,6 +1205,30 @@ h3,
       right: 0.5rem;
     }
 
+    /* Fünfter Menüpunkt «Kostenlose Inhalte»: ohne Anpassung fehlte von 1024 bis 1440 px Platz, Marke oder Menüpunkt
+       brachen um und der Kopf wurde zu hoch. Nur mit diesem Menüpunkt: engere Punkte, der Sprung steht im waagrechten Menü
+       nicht (er bleibt in der Startkarte und im Klappmenü), und unter 75rem steht «Kostenlose Inhalte» zweizeilig
+       innerhalb der Tippfläche von 44 px. */
+    .menue-liste:has(> li > a[href='/free-content/']) .menue-link {
+      padding-left: 0.3125rem;
+      padding-right: 0.3125rem;
+    }
+
+    .menue-liste:has(> li > a[href='/free-content/']) .menue-link::before {
+      left: 0.3125rem;
+      right: 0.3125rem;
+    }
+
+    .menue-liste:has(> li > a[href='/free-content/']) > .menue-sprung {
+      display: none;
+    }
+
+    .menue-liste > li > a.menue-link[href='/free-content/'] {
+      line-height: 1.1;
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+    }
+
     /* Ohne Skript: Tafel nur, solange Zeiger oder Fokus im Untermenü sind, damit sie nichts dauerhaft verdeckt. */
     html:not(.menue-js) .menue-unter:not(:focus-within):not(:hover) > .menue-panel {
       display: none;
@@ -1216,6 +1240,15 @@ h3,
   @supports selector(::details-content) {
     .menue-sprung {
       display: block;
+    }
+  }
+}
+
+/* «Kostenlose Inhalte» zweizeilig von 64rem bis unter 75rem (siehe oben), darüber in einer Zeile. */
+@media (min-width: 64rem) and (max-width: 74.99rem) {
+  @supports selector(::details-content) {
+    .menue-liste > li > a.menue-link[href='/free-content/'] {
+      max-width: 6.5rem;
     }
   }
 }
