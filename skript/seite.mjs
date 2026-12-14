@@ -138,9 +138,11 @@ function nachDemStartbild(fn) {
   }
   // Meldet der Browser ein anderes Element als grösstes (gemessen: sporadisch bei 1.6 Mbit/s), käme sonst erst der
   // Rückfall nach 3 s. Ist das Startbild geladen, steht es nach dem nächsten gemalten Bild ohnehin auf dem Schirm.
+  // Erst dekodiert, dann zwei Bilder: Unter CPU-Last lag das Malen sonst nach den zwei Bildern (Module vor dem LCP).
   const gemalt = () => requestAnimationFrame(() => requestAnimationFrame(los));
-  if (startbild?.complete && startbild.naturalWidth > 0) gemalt();
-  else startbild?.addEventListener('load', gemalt, { once: true });
+  const dekodiert = () => (startbild.decode ? startbild.decode().then(gemalt, gemalt) : gemalt());
+  if (startbild?.complete && startbild.naturalWidth > 0) dekodiert();
+  else startbild?.addEventListener('load', dekodiert, { once: true });
   setTimeout(los, RUECKFALL_MS);
 }
 const vorgeladen = []; // hält die Bilder fest, damit die Bühne sie im selben Dokument wiederverwendet
