@@ -1,0 +1,174 @@
+/* Free Content: Übersicht der kostenlosen Unterlagen und Seite je Unterlage. Nur Klassen mit Präfix fc-. Farben aus
+   den Variablen der Grundgestaltung (dunkler Grund, heller Text); Textverweise in --akzent-hell für ausreichenden
+   Kontrast. */
+
+.fc-haupt {
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+  overflow-wrap: break-word;
+}
+
+.fc-haupt .stand {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  color: var(--text-leise);
+}
+
+.fc-brotkrumen {
+  max-width: var(--breite);
+  margin: 0 auto 1.25rem;
+  padding: 0 var(--rand);
+}
+.fc-brotkrumen a {
+  min-width: 44px;
+  justify-content: center;
+}
+
+.fc-haupt a:not(.knopf) {
+  color: var(--akzent-hell);
+  text-underline-offset: 0.15em;
+}
+.fc-haupt a:not(.knopf):hover {
+  color: var(--text);
+}
+
+.fc-h1 {
+  font-family: var(--schrift-titel);
+  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+  hyphens: manual;
+}
+
+.fc-einleitung {
+  max-width: 46rem;
+}
+
+.fc-typ {
+  display: block;
+  font-family: var(--schrift-titel);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--akzent-hell);
+  margin: 0 0 0.5rem;
+}
+
+.fc-bereich h2,
+.fc-aufruf h2 {
+  font-family: var(--schrift-titel);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem);
+  line-height: 1.25;
+  margin: 2.25rem 0 0.75rem;
+}
+.fc-bereich p {
+  line-height: 1.65;
+  margin: 0 0 1rem;
+  max-width: 46rem;
+}
+
+.fc-aufruf,
+.fc-bereich,
+.fc-kopf {
+  margin-top: 2rem;
+}
+
+/* Übersicht: Kacheln, jede ganz klickbar. */
+.fc-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+}
+.fc-haupt .fc-kachel > a {
+  display: grid;
+  grid-template-columns: minmax(6rem, 9rem) 1fr;
+  gap: 1rem 1.25rem;
+  align-items: start;
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--linie);
+  border-radius: 0.5rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.fc-haupt .fc-kachel > a:hover,
+.fc-haupt .fc-kachel > a:focus-visible {
+  border-color: var(--akzent-hell);
+}
+.fc-kachel-bild img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.45);
+}
+.fc-kachel-titel {
+  font-family: var(--schrift-titel);
+  font-size: 1.2rem;
+  line-height: 1.3;
+  margin: 0 0 0.5rem;
+}
+.fc-kachel-kurz {
+  display: block;
+  line-height: 1.5;
+  margin: 0 0 0.5rem;
+}
+.fc-seiten {
+  display: block;
+  color: var(--text-leise);
+  font-size: 0.9rem;
+}
+
+.fc-nutzen {
+  margin: 0 0 0.75rem;
+  padding-left: 1.2rem;
+  line-height: 1.5;
+}
+.fc-nutzen li + li {
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 26rem) {
+  .fc-haupt .fc-kachel > a {
+    grid-template-columns: 1fr;
+  }
+  .fc-kachel-bild {
+    max-width: 10rem;
+  }
+}
+
+/* Seite je Unterlage: Text und Knopf links, Cover rechts; schmal untereinander. */
+.fc-raster {
+  display: grid;
+  gap: 1.5rem 3rem;
+  align-items: start;
+}
+@media (min-width: 48rem) {
+  .fc-raster {
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem);
+  }
+}
+.fc-cover {
+  margin: 0;
+}
+.fc-cover img {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  border-radius: 0.375rem;
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.5);
+}
+.fc-raster .fc-nutzen {
+  font-size: 1.05rem;
+}
+.fc-knopf-zeile {
+  margin: 1.5rem 0 0.75rem;
+}
+.fc-hinweis {
+  margin: 0 0 1rem;
+}

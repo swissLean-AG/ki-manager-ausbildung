@@ -96,7 +96,7 @@ export function klickCookie(paare, zeit, host, stamm = STAMM) {
   return wert ? cookieZeile('kima_klick', wert, NEUNZIG_TAGE, host, stamm) : null;
 }
 
-// Löschzeilen für die Messcookies der genannten Kategorien, je ohne Domain, auf dem Host und der Stammdomain.
+// Löschzeilen für die Messcookies der Kategorien, ohne Domain, auf Host und Stammdomain.
 export function loeschZeilen(cookieText, host, stamm = STAMM, arten = ['statistik', 'werbung']) {
   const namen = new Set(String(cookieText).split(';').map((t) => t.split('=')[0].trim()).filter((n) => arten.some((a) => MESSCOOKIE[a].test(n))));
   const d = cookieDomain(host, stamm);
@@ -104,7 +104,7 @@ export function loeschZeilen(cookieText, host, stamm = STAMM, arten = ['statisti
   return [...namen].flatMap((n) => domains.map((x) => `${n}=; Max-Age=0; Path=/${x}`));
 }
 
-// Einwilligungsstatus: mit Wahl opt_in, wenn Werbung an ist, sonst abgelehnt; ohne Wahl ch_ohne_widerspruch oder offen.
+// Status: mit Wahl opt_in bei Werbung an, sonst abgelehnt; ohne Wahl ch_ohne_widerspruch oder offen.
 export function status(wahl, zone, modell) {
   if (wahl) return KATEGORIEN[wahl]?.[1] ? 'opt_in' : 'abgelehnt';
   return HINWEIS_MODELLE.includes(modell) && istSchweiz(zone) ? 'ch_ohne_widerspruch' : 'offen';
@@ -128,7 +128,7 @@ export function ohneKennungen(href) {
   return u.toString();
 }
 
-// Paare an einen Link auf die Anmeldeseite anhängen; vorhandene Parameter und Anker bleiben, gleichnamige nicht doppelt.
+// Paare an Anmelde-Links hängen; vorhandene Parameter und Anker bleiben, keine doppelten Namen.
 export function mitParametern(href, paare) {
   if (!String(href).startsWith(`https://${ANMELDUNG}/`)) return href;
   const u = new URL(href);
@@ -151,6 +151,8 @@ export function klickAufrufe(href, basis, pfad, ads = ADS) {
   let art;
   if (a.hostname === ANMELDUNG) {
     if (a.pathname.startsWith('/erfahrungsbericht/')) return [['event', 'erfahrungsbericht_klick', { send_to: MESS_ID, von: a.searchParams.get('von') ?? '' }]];
+    // Magnet-Links misst die Anmeldeseite.
+    if (a.searchParams.has('magnet')) return [];
     art = { lead_art: 'Anmeldung-Klick', aktion: 'anmeldung_klick' };
   } else if (a.hostname === BOOKINGS) art = { lead_art: 'Infogespräch-Klick', aktion: 'infogespraech_klick' };
   else return [];
@@ -367,7 +369,7 @@ function seite() {
   const kasten = feld?.querySelector('[data-messen]');
   const einstellen = banner?.querySelector('[data-einstellungen]');
   const wurzel = document.documentElement;
-  // Doppeltipp und jeder Wechsel, der Knöpfe unter den Finger bringt: 400 ms ohne Zeiger, erneut von vorn; zu hält sie.
+  // Doppeltipp und jeder Wechsel unter dem Finger: 400 ms ohne Zeiger, erneut von vorn; zu hält sie.
   const zu = new Set();
   const sperre = (e) => {
     clearTimeout(e.uhr);
@@ -583,7 +585,7 @@ function seite() {
   }
   document.addEventListener('visibilitychange', nachlesen);
 
-  // Klicks auf Infogespräch, Anmeldung, Telefon, Erfahrungsbericht: Ereignis nur über messung.sende, synchron vorher.
+  // Klicks auf Infogespräch, Anmeldung, Telefon, Erfahrungsbericht: Ereignis nur über messung.sende.
   document.addEventListener(
     'click',
     (ereignis) => {

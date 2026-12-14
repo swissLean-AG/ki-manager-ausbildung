@@ -57,6 +57,11 @@ Stand: 14.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sin
 - [KI-Weiterbildung neben dem Vollzeitjob: worauf es ankommt](https://ki-manager-ausbildung.ch/praxis/ki-weiterbildung-neben-dem-vollzeitjob/): KI-Weiterbildung neben dem Job: wie du die Zeit im Schweizer Arbeitsalltag planst, welches Format passt und wie du deine Chefin oder deinen Chef überzeugst.
 - [Stefan Bischof](https://ki-manager-ausbildung.ch/ueber/stefan-bischof/): Stefan Bischof ist stellvertretender Geschäftsführer der swissLean AG und verantwortet die Inhalte der KI-Manager-Ausbildung und die Artikel unter Praxis.
 
+## Kostenlose Unterlagen
+
+- [Kostenlose Unterlagen zu KI im Betrieb](https://ki-manager-ausbildung.ch/free-content/): Kostenlose Unterlagen der swissLean AG zu KI im Betrieb: Playbooks als PDF, mit denen du sofort im eigenen Alltag startest, ohne Vorwissen.
+- [KI-Agenten-Playbook](https://ki-manager-ausbildung.ch/free-content/ki-agenten-playbook/): Das KI-Agenten-Playbook der swissLean AG als kostenloses PDF: Bauplan in vier Schritten, Spickzettel und zehn Agenten-Rezepte für deinen Alltag.
+
 ## Rechtliches
 
 - [Datenschutz](https://ki-manager-ausbildung.ch/datenschutz/): Welche Daten beim Besuch und bei der Buchung anfallen.
