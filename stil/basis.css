@@ -75,6 +75,9 @@
   --schrift-text: 'KIMA Text', 'KIMA Text Ersatz', system-ui, sans-serif;
   --breite: 72rem;
   --rand: clamp(1.125rem, 4vw, 2.5rem);
+  /* Karten im Magazinstil (Ausbildung und Praxis): Fläche mit leichtem Verlauf und Tiefe */
+  --karte-grund: #131c2b linear-gradient(170deg, #18243a, #111a29);
+  --karte-tiefe: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 22px 44px -30px rgba(0, 0, 0, 0.87);
   color-scheme: dark;
 }
 
@@ -303,6 +306,81 @@ strong {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin: 1.5rem 0;
+}
+
+/* Zwei kleine Schritte neben dem Hauptknopf: Infogespräch und Playbook. Kleiner und ruhiger als die Knöpfe, Tippfläche
+   44 px. Schmal stehen sie als eigene Zeile nebeneinander, der Text darf dort zweizeilig werden. */
+.einstieg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.einstieg li {
+  display: flex;
+}
+
+.einstieg-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.3rem 0.875rem;
+  border: 1px solid var(--linie);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: var(--schrift-titel);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.einstieg-link:hover {
+  background: var(--buehne-2);
+  border-color: var(--akzent-hell);
+  color: var(--text);
+}
+
+.einstieg-zeichen {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: var(--akzent-hell);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 47.99rem) {
+  .knopfreihe > .einstieg {
+    display: grid;
+    flex-basis: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  }
+
+  .einstieg-link {
+    width: 100%;
+  }
+}
+
+/* Sehr schmal (bis 384 px bei Grundschrift 16): engerer Innenabstand und etwas kleinere Schrift, damit jeder Schritt
+   höchstens zweizeilig bleibt und die Startkarte über der festen Leiste endet. */
+@media (max-width: 24rem) {
+  .einstieg-link {
+    gap: 0.375rem;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .einstieg-zeichen {
+    width: 1rem;
+    height: 1rem;
+  }
 }
 
 .dachzeile {
@@ -619,6 +697,111 @@ strong {
 .zielgruppe p {
   margin: 0;
   color: var(--text-leise);
+}
+
+/* Seite Ausbildung im Magazinstil: Faktenkasten mit Reiter und Tiefe, Stufen mit grossen Ziffern, Sessions als
+   Bandzeilen ohne Ziffern, Zielgruppen als Karten, Stimmen als grosse Zitate. Abstände der Abschnitte bleiben wie auf
+   allen Seiten, damit der Weg zur Anmeldung nicht länger wird. */
+.seite-ausbildung .eckdaten {
+  gap: 1.25rem;
+}
+
+.seite-ausbildung .eckdaten div {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.4rem;
+  background: var(--karte-grund);
+  border-radius: 4px;
+  box-shadow: var(--karte-tiefe);
+}
+
+.seite-ausbildung .eckdaten div::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 3rem;
+  height: 4px;
+  background: var(--akzent);
+}
+
+.seite-ausbildung .eckdaten dd {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.seite-ausbildung :is(#stufen, #sessions) ol {
+  list-style: none;
+  padding: 0;
+  max-width: 52rem;
+}
+
+.seite-ausbildung :is(#stufen, #sessions) strong {
+  display: block;
+  font: 600 1.2rem/1.3 var(--schrift-titel);
+}
+
+.seite-ausbildung #stufen ol {
+  counter-reset: stufe;
+}
+
+.seite-ausbildung #stufen li {
+  counter-increment: stufe;
+  position: relative;
+  margin: 0;
+  padding: 1.6rem 0 1.6rem clamp(4.25rem, 3rem + 4vw, 6.5rem);
+  border-top: 1px solid var(--linie);
+}
+
+.seite-ausbildung #stufen li::before {
+  content: counter(stufe, decimal-leading-zero) / '';
+  position: absolute;
+  left: 0;
+  top: 1.2rem;
+  font: 800 clamp(2.5rem, 2rem + 2vw, 3.5rem)/1 var(--schrift-titel);
+  letter-spacing: -0.04em;
+  color: var(--akzent-hell);
+}
+
+.seite-ausbildung #sessions li {
+  margin: 0 0 0.75rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--karte-grund);
+  border-left: 4px solid var(--akzent);
+  border-radius: 0 4px 4px 0;
+  box-shadow: var(--karte-tiefe);
+}
+
+.seite-ausbildung .zielgruppe {
+  padding: 1.75rem 1.6rem;
+  background: var(--karte-grund);
+  border: 0;
+  border-top: 4px solid var(--akzent);
+  border-radius: 4px;
+  box-shadow: var(--karte-tiefe);
+}
+
+.seite-ausbildung .zielgruppe h3 {
+  font-size: 1.35rem;
+}
+
+.seite-ausbildung .abschnitt .stimme {
+  margin-top: 2rem;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  border-left-width: 4px;
+  background: none;
+  border-radius: 0;
+}
+
+.seite-ausbildung .stimme blockquote p {
+  font: 600 clamp(1.25rem, 1rem + 1vw, 1.65rem)/1.35 var(--schrift-titel);
+}
+
+/* Handy: die Fensterreihe rückt näher an die Dachzeile, damit Anmelden, Infogespräch und Playbook im ersten Bildschirm
+   über der festen Leiste stehen. */
+@media (max-width: 30em) {
+  .seite-ausbildung .unterseite-kopf .fenster {
+    margin-bottom: 0.75rem;
+  }
 }
 
 /* Fragen und Antworten */
@@ -967,6 +1150,12 @@ h3,
   cursor: pointer;
 }
 
+/* Der Abstand der Aufklapper bei den Fragen (summary, gap 1rem) gilt im Menü nicht: Der Pfeil steht direkt neben
+   «Leistungen», sonst klafft am Desktop eine Lücke und dem waagrechten Menü fehlt Platz. */
+.menue-unter > summary {
+  gap: 0;
+}
+
 .menue-klapp > summary::-webkit-details-marker,
 .menue-unter > summary::-webkit-details-marker {
   display: none;
@@ -1205,10 +1394,9 @@ h3,
       right: 0.5rem;
     }
 
-    /* Fünfter Menüpunkt «Kostenlose Inhalte»: ohne Anpassung fehlte von 1024 bis 1440 px Platz, Marke oder Menüpunkt
-       brachen um und der Kopf wurde zu hoch. Nur mit diesem Menüpunkt: engere Punkte, der Sprung steht im waagrechten Menü
-       nicht (er bleibt in der Startkarte und im Klappmenü), und unter 75rem steht «Kostenlose Inhalte» zweizeilig
-       innerhalb der Tippfläche von 44 px. */
+    /* Fünfter Menüpunkt «Kostenlos»: ohne Anpassung fehlte von 1024 bis 1440 px Platz, Marke oder Menüpunkt brachen um
+       und der Kopf wurde zu hoch. Nur mit diesem Menüpunkt: engere Punkte, der Sprung steht im waagrechten Menü nicht (er
+       bleibt in der Startkarte und im Klappmenü), der Menüpunkt steht immer einzeilig. */
     .menue-liste:has(> li > a[href='/free-content/']) .menue-link {
       padding-left: 0.3125rem;
       padding-right: 0.3125rem;
@@ -1224,9 +1412,7 @@ h3,
     }
 
     .menue-liste > li > a.menue-link[href='/free-content/'] {
-      line-height: 1.1;
-      padding-top: 0.25rem;
-      padding-bottom: 0.25rem;
+      white-space: nowrap;
     }
 
     /* Ohne Skript: Tafel nur, solange Zeiger oder Fokus im Untermenü sind, damit sie nichts dauerhaft verdeckt. */
@@ -1244,14 +1430,6 @@ h3,
   }
 }
 
-/* «Kostenlose Inhalte» zweizeilig von 64rem bis unter 75rem (siehe oben), darüber in einer Zeile. */
-@media (min-width: 64rem) and (max-width: 74.99rem) {
-  @supports selector(::details-content) {
-    .menue-liste > li > a.menue-link[href='/free-content/'] {
-      max-width: 6.5rem;
-    }
-  }
-}
 
 /* ---------- Feste Leiste unten: Infogespräch und Anmelden ----------
    Auf jeder Seite immer sichtbar. Links die zwei Buchungslinks fürs Infogespräch, rechts der
@@ -1700,6 +1878,12 @@ main[data-fahrt] #ausbildung {
 
 .einwilligung[hidden] {
   display: none;
+}
+
+/* Während der kurzen Sperre nach einem Wechsel (der Kasten ist dann für Zeiger gesperrt) fängt der Bereich den Tipp
+   selbst ab. Sonst fiele er durch auf die Seite darunter und könnte dort einen Link auslösen. */
+.einwilligung:has(> .einwilligung-kasten[style*='pointer-events: none']) {
+  pointer-events: auto;
 }
 
 /* Fokus auf der Region (nach "Cookie-Einstellungen"): Rahmen um den Kasten statt um die ganze Bildschirmbreite. */

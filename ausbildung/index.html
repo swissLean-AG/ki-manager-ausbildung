@@ -91,7 +91,7 @@
       "name": "KI-Ausbildung für KMU: Ablauf der KI-Manager-Ausbildung",
       "description": "Sechs Sessions in rund drei Monaten, online in einer Kleingruppe: So ist die KI-Manager-Ausbildung aufgebaut, das lernst du, und diese Leute begleiten dich.",
       "inLanguage": "de-CH",
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-15",
       "publisher": {
         "@type": "Organization",
         "@id": "https://ki-manager-ausbildung.ch/#organisation",
@@ -208,7 +208,7 @@
 <script type="module" src="/skript/menue.mjs"></script>
 <script type="module" src="/skript/startmonate.mjs"></script>
 </head>
-<body>
+<body class="seite-ausbildung">
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
 <header class="kopf">
@@ -237,7 +237,7 @@
           </details>
         </li>
         <li><a class="menue-link" href="/praxis/">Praxis</a></li>
-        <li><a class="menue-link" href="/free-content/">Kostenlose Inhalte</a></li>
+        <li><a class="menue-link" href="/free-content/">Kostenlos</a></li>
         <li><a class="menue-link" href="/fragen/">Fragen</a></li>
         <li class="menue-buchen-handy"><a class="knopf" href="https://anmeldung.ki-manager-ausbildung.ch/">Jetzt anmelden</a></li>
       </ul>
@@ -263,9 +263,15 @@
       <p class="einleitung">Rund drei Monate, sechs Sessions, eine Kleingruppe aus Schweizer KMU. Du arbeitest an deinem eigenen Betrieb, und am Schluss läuft dort ein Umsetzungsprojekt, das du selbst gebaut hast.</p>
       <div class="knopfreihe">
         <a class="knopf" href="https://anmeldung.ki-manager-ausbildung.ch/">Jetzt anmelden</a>
+        <!-- einstieg -->
+        <ul class="einstieg" role="list" aria-label="Unverbindlich zuerst">
+          <li><a class="einstieg-link" href="https://bookings.cloud.microsoft/book/Grobanalyse@swiss-lean.ch/s/bb764048-fe34-4ce4-ada8-b9b99915b2b5/" target="_blank" rel="noopener noreferrer"><svg class="einstieg-zeichen" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5h11v9H3z M14 10.5l6-3.5v10l-6-3.5"/></svg><span>Infogespräch per Teams</span></a></li>
+          <li><a class="einstieg-link" href="/free-content/ki-agenten-playbook/"><svg class="einstieg-zeichen" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h8.5l3.5 3.5v13.5H6z M14 3.5V7h4 M9 11.5h6 M9 15h6"/></svg><span>KI-Agenten-Playbook</span></a></li>
+        </ul>
+        <!-- /einstieg -->
         <a class="knopf knopf-leise" href="/fragen/">Alle Fragen und Antworten</a>
       </div>
-      <p class="stand-text">Stand: <time datetime="2026-12-14">14.12.2026</time></p>
+      <p class="stand-text">Stand: <time datetime="2026-12-15">15.12.2026</time></p>
     </div>
   </div>
 
@@ -325,12 +331,12 @@
     <div class="rahmen">
       <h2 id="sessions-titel">Was entsteht in den sechs Sessions?</h2>
       <p>Die Sessions bauen aufeinander auf. Zuerst steht das Fundament, dann kommen eigene Agenten, Schnittstellen und das Team dazu.</p>
-      <ol class="stufen">
-        <li><strong>Sessions eins und zwei: das Fundament.</strong> Du richtest dein eigenes KI-System ein, legst eine geordnete Ablage für dein Firmenwissen an und baust einen ersten Wissens-Agenten. Danach bindest du eine erste Datenquelle aus deinem Betrieb an, die das System nur liest und nicht verändert.</li>
-        <li><strong>Session drei: eigene Agenten und erste Werkzeuge.</strong> Nach einem festen Ablauf mit Tests baust du eigene Agenten und Fähigkeiten. Die Bausteine arbeiten zusammen, und deine ersten Werkzeuge entstehen.</li>
-        <li><strong>Session vier: Schnittstellen.</strong> Dein System verbindet sich mit Diensten, die du ohnehin nutzt, und deine Werkzeuge greifen darauf zu.</li>
-        <li><strong>Session fünf: das Team.</strong> Deine Mitarbeitenden nutzen die Werkzeuge in einem sicheren Rahmen.</li>
-        <li><strong>Session sechs: Dein System steht auf eigenen Beinen.</strong> Du stellst der Gruppe vor, was du gebaut hast.</li>
+      <ol class="stufen" role="list">
+        <li value="1"><strong>Sessions eins und zwei: das Fundament.</strong> Du richtest dein eigenes KI-System ein, legst eine geordnete Ablage für dein Firmenwissen an und baust einen ersten Wissens-Agenten. Danach bindest du eine erste Datenquelle aus deinem Betrieb an, die das System nur liest und nicht verändert.</li>
+        <li value="3"><strong>Session drei: eigene Agenten und erste Werkzeuge.</strong> Nach einem festen Ablauf mit Tests baust du eigene Agenten und Fähigkeiten. Die Bausteine arbeiten zusammen, und deine ersten Werkzeuge entstehen.</li>
+        <li value="4"><strong>Session vier: Schnittstellen.</strong> Dein System verbindet sich mit Diensten, die du ohnehin nutzt, und deine Werkzeuge greifen darauf zu.</li>
+        <li value="5"><strong>Session fünf: das Team.</strong> Deine Mitarbeitenden nutzen die Werkzeuge in einem sicheren Rahmen.</li>
+        <li value="6"><strong>Session sechs: Dein System steht auf eigenen Beinen.</strong> Du stellst der Gruppe vor, was du gebaut hast.</li>
       </ol>
       <p class="hinweis">Die Themen der einzelnen Sessions entwickeln wir von Gruppe zu Gruppe weiter. Der Weg vom Fundament bis zum eigenen Werkzeug bleibt.</p>
     </div>
@@ -339,7 +345,7 @@
   <section id="stufen" class="abschnitt" aria-labelledby="stufen-titel">
     <div class="rahmen">
       <h2 id="stufen-titel">Welche drei Stufen durchläufst du?</h2>
-      <ol class="stufen">
+      <ol class="stufen" role="list">
         <li><strong>KI-Anwender.</strong> Du baust deine eigene KI-Umgebung auf, arbeitest datenschutzkonform mit KI-Systemen und baust erste eigene Assistenten, die du sicher einsetzt.</li>
         <li><strong>Agent-Manager.</strong> Du baust KI-Agenten, lässt mehrere davon als Team zusammenarbeiten und bildest eigene Abläufe mit ihnen ab.</li>
         <li><strong>Feinschliff.</strong> Du schliesst mit einem KI-Betriebssystem im eigenen Betrieb ab, begleitet bis zum Schluss.</li>
@@ -465,7 +471,7 @@
       <li><a href="/ausbildung/" aria-current="page">Ausbildung</a></li>
       <li><a href="/fragen/">Fragen und Antworten</a></li>
       <li><a href="/praxis/">Praxis</a></li>
-      <li><a href="/free-content/">Kostenlose Inhalte</a></li>
+      <li><a href="/free-content/">Kostenlos</a></li>
       <li><a href="https://swiss-lean.ch/" target="_blank" rel="noopener noreferrer">swiss-lean.ch</a></li>
       <li><a href="/datenschutz/">Datenschutz</a></li>
       <li><a href="/impressum/">Impressum</a></li>

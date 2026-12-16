@@ -100,6 +100,22 @@
   color: var(--auf-akzent);
 }
 
+/* Kleine Schritte neben dem Hauptknopf auf hellem Grund */
+.hell .einstieg-link {
+  color: var(--hell-text);
+  border-color: #b9b9b4;
+}
+
+.hell .einstieg-link:hover {
+  background: var(--hell-weiss);
+  border-color: var(--akzent-text);
+  color: var(--hell-text);
+}
+
+.hell .einstieg-zeichen {
+  stroke: var(--akzent-text);
+}
+
 .rahmen-breit {
   max-width: 90rem;
 }
@@ -477,6 +493,25 @@
 
 .leistung-kopf-text {
   grid-area: text;
+}
+
+/* Schmal und mittel steht die Knopfreihe direkt unter dem Titel, damit Infogespräch und Playbook im ersten Bildschirm
+   liegen. Im Quelltext folgt die Antwort weiter direkt auf die H1 (Vorlesereihenfolge); sie enthält keinen Link, die
+   Reihenfolge beim Tabben bleibt gleich. Breit steht die Reihe wie bisher nach der Antwort. */
+@media (max-width: 63.99rem) {
+  .leistung-kopf-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .leistung-kopf-text > .antwort,
+  .leistung-kopf-text > .stand {
+    order: 1;
+  }
+
+  .leistung-kopf-text > .knopfreihe {
+    margin: 0.25rem 0 1.5rem;
+  }
 }
 
 /* Breit: Text links, Objekt rechts bis an den Bildschirmrand. Bild- und Seitengrund sind dieselbe Farbe. */
