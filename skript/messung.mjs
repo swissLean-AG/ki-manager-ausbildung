@@ -5,7 +5,10 @@
 // im localStorage: nein bleibt nein. Statistik ist GA4, Werbung Conversion, Klick-ID und UTM. Abschalten: update
 // denied, Cookies gelöscht, Sendesperre, beim nächsten Laden kein config. Oben reine Funktionen, unten die Seite.
 // Wall ("wall" Schweiz, "wall_alle" alle): ohne Wahl modaler Dialog, zweite Ebene mit Schaltern; Datenschutz und
-// Impressum sperren nie.
+// Impressum sperren nie. Microsoft Clarity (clarity.mjs, Feature ADS-clarity) lädt nur mit gespeicherter Wahl messen oder
+// statistik im obersten Fenster; Widerruf hält es an, raeume() löscht _clck und _clsk mit.
+import { alarmAnmelden, beobachteAngebot, darfLaden, ladeClarity, meldeKlick, merkeIntern, tagsBeimLaden, widerrufe } from './clarity.mjs';
+
 export const MESS_ID = 'G-RG1ER1HSRR';
 export const TAG = 'https://www.googletagmanager.com/gtag/js?id=G-RG1ER1HSRR';
 export const STAMM = 'ki-manager-ausbildung.ch';
@@ -27,7 +30,7 @@ export const KATEGORIEN = { messen: [true, true], statistik: [true, false], werb
 export const ADS = {"tag_id":"AW-708044476","labels":{"anmeldung_selbst":"-p-vCOiSkskdELzNz9EC","anmeldung_fuer_andere":"sDD_COuSkskdELzNz9EC","anfrage_unterlagen":"QkGsCNbMl8kdELzNz9EC","anfrage_rueckruf":"pXYRCNnMl8kdELzNz9EC","frage":"osX2CNzMl8kdELzNz9EC","infogespraech_klick":"Gn6SCN_Ml8kdELzNz9EC","anmeldung_klick":"jd-oCOLMl8kdELzNz9EC"},"einwilligung_modell":"wall","aktiv":true};
 // </ads>
 
-const MESSCOOKIE = { statistik: /^_ga(_.+)?$/, werbung: /^(_gcl_(au|aw|gb|dc)|kima_klick)$/ };
+const MESSCOOKIE = { statistik: /^(_ga(_.+)?|_clck|_clsk)$/, werbung: /^(_gcl_(au|aw|gb|dc)|kima_klick)$/ };
 // Formate der Kennungen aus der Adresse, gleich wie auf der Anmeldeseite.
 const FORM = {
   gclid: /^[A-Za-z0-9_-]{10,250}$/,
@@ -282,7 +285,7 @@ export function erstelleMessung({ zone = '', host = '', suche = '', pfad = '', c
 // Wortlaut der Wall, nur mit Rechtsprüfung ändern. Links absolut, damit sie überall gleich sind.
 export const WALL = {
   titel: 'Kurz zu Cookies',
-  text: 'Wir nutzen Google Analytics und Google Ads, um zu messen, wie du auf diese Seite kommst und welche Inhalte zu Anfragen führen. Dafür setzt Google Cookies auf deinem Gerät. Personalisierte Werbung setzen wir nicht ein.',
+  text: 'Wir nutzen Google Analytics, Google Ads und Microsoft Clarity, um zu messen, wie du auf diese Seite kommst und wie du sie nutzt. Microsoft nutzt die Clarity-Daten auch für eigene Zwecke, einschliesslich Werbung. Google und Microsoft setzen dafür Cookies.',
   zusatz: 'Unter «Mehr Informationen» kannst du Statistik und Werbung einzeln abschalten.',
   knopf: 'Akzeptieren',
   mehr: 'Mehr Informationen',
@@ -293,7 +296,7 @@ export const WALL = {
   einleitung: 'Notwendige Cookies brauchen wir für den Betrieb der Seite. Statistik und Werbung kannst du hier abschalten. Deine Wahl gilt zwölf Monate und lässt sich unten auf jeder Seite unter «Cookie-Einstellungen» ändern.',
   kategorien: [
     ['notwendig', 'Notwendig', 'Speichert deine Wahl, damit wir dich nicht bei jedem Aufruf neu fragen. Cookie kima_wahl, von uns gesetzt, zwölf Monate.'],
-    ['statistik', 'Statistik', 'Google Analytics 4 zählt, welche Seiten aufgerufen werden und woher die Besuche kommen, ohne Google Signals. Cookies _ga und _ga_<Kennung>, Anbieter Google, bis 2 Jahre.'],
+    ['statistik', 'Statistik', 'Google Analytics 4 zählt Aufrufe und Herkunft, Microsoft Clarity Klicks und Scrollen ohne Eingaben; Microsoft nutzt die Clarity-Daten auch für eigene Zwecke, einschliesslich Werbung. Cookies _ga, _ga_<Kennung> 2 Jahre, _clck 1 Jahr, _clsk 1 Tag.'],
     ['werbung', 'Werbung', 'Google Ads misst, ob eine Anzeige zu einer Anmeldung oder Anfrage führt; personalisierte Werbung setzen wir nicht ein. Cookies _gcl_au und _gcl_aw, Anbieter Google, 90 Tage, dazu unser Cookie kima_klick mit der Klickkennung der Anzeige, 90 Tage.'],
   ],
   immer: 'immer aktiv',
@@ -334,6 +337,9 @@ function seite() {
   } catch {
     speicher = null;
   }
+  // Clarity: Merker intern aus der Adresse, Produktionsalarm einmal anmelden (sendet nur bei aktivem Clarity).
+  const intern = merkeIntern(document.location.search, speicher);
+  alarmAnmelden(fenster, document);
   const messung = erstelleMessung({
     zone,
     host: document.location.hostname,
@@ -347,7 +353,11 @@ function seite() {
   // Im fremden Rahmen fehlt kima_wahl (SameSite=Lax): dort keine Messung.
   const oben = fenster.top === fenster.self;
   if (oben) messung.start();
+  // Clarity nur mit gespeicherter Wahl mit Statistik, im obersten Fenster, synchron vor allem anderen.
+  const clarityTags = (wahl) => tagsBeimLaden(wahl, kennungen(document.location.search), intern);
+  if (darfLaden(messung.wahl, oben)) ladeClarity(fenster, document, clarityTags(messung.wahl));
   messung.raeume();
+  beobachteAngebot(fenster, document, document.location.pathname);
   // Sendesperre für GA4: der Abschalter hält einen geladenen Tag ab.
   const abschalten = () => {
     fenster[`ga-disable-${MESS_ID}`] = !messung.statistik;
@@ -551,6 +561,9 @@ function seite() {
   function entscheide(wert) {
     fenster[`ga-disable-${MESS_ID}`] = !KATEGORIEN[wert][0];
     messung.waehle(wert);
+    // Clarity nach der neuen Wahl: laden (auch erneut ohne Neuladen) oder widerrufen; danach Cookies noch einmal räumen.
+    if (darfLaden(messung.wahl, oben)) ladeClarity(fenster, document, clarityTags(messung.wahl));
+    else if (widerrufe(fenster, document)) messung.raeume();
     abschalten();
     alleNachfuehren();
     schliesseWall();
@@ -592,7 +605,10 @@ function seite() {
       const ziel = ereignis.target instanceof Element ? ereignis.target.closest('a[href]') : null;
       if (!ziel) return;
       nachlesen();
-      for (const a of klickAufrufe(nachfuehren(ziel), document.baseURI, document.location.pathname)) messung.sende(...a);
+      const href = nachfuehren(ziel);
+      for (const a of klickAufrufe(href, document.baseURI, document.location.pathname)) messung.sende(...a);
+      // Clarity: cta_ort oder magnet, dann haupt_klick_* (nur bei aktivem Clarity).
+      meldeKlick(fenster, document, href, ziel);
     },
     { capture: true },
   );

@@ -804,6 +804,36 @@ strong {
   }
 }
 
+/* Kurze Handyhöhen: ohne Fensterreihe, Titel etwas kleiner, die Knopfreihe rückt vor die Einleitung wie auf den
+   Leistungsseiten. Die Einleitung hat keinen Link; Vorlese- und Tabreihenfolge bleiben wie im Quelltext. */
+@media (max-width: 47.99rem) and (max-height: 52rem) {
+  .seite-ausbildung .unterseite-kopf > .rahmen {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .seite-ausbildung .unterseite-kopf .fenster {
+    display: none;
+  }
+
+  .seite-ausbildung .unterseite-kopf h1 {
+    font-size: 1.75rem;
+  }
+
+  .seite-ausbildung .unterseite-kopf .einleitung,
+  .seite-ausbildung .unterseite-kopf .stand-text {
+    order: 1;
+  }
+
+  .seite-ausbildung .unterseite-kopf .einleitung {
+    margin-bottom: 0;
+  }
+
+  .seite-ausbildung .unterseite-kopf .knopfreihe {
+    margin: 0.25rem 0 1.25rem;
+  }
+}
+
 /* Fragen und Antworten */
 details {
   border-bottom: 1px solid var(--linie);
@@ -2054,13 +2084,14 @@ html.wall-offen {
 }
 
 /* Kategorie der zweiten Ebene: Name und Schalter in einer Zeile, Beschreibung darunter. */
+/* ADS-clarity: Abstände knapper, damit die längeren Texte der zweiten Ebene die Knöpfe nicht aus dem Bild schieben. */
 .wall-kategorie {
   display: grid;
   /* minmax(0, 1fr): der Name darf schmaler werden als sein längstes Wort (320 px bei 24 px Grundschrift). */
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   column-gap: 1rem;
-  padding: 0.5rem 0 0.75rem;
+  padding: 0.25rem 0 0.5rem;
   border-top: 1px solid var(--linie);
 }
 
@@ -2087,7 +2118,7 @@ html.wall-offen {
 }
 
 .wall-kategorie + .wall-knoepfe {
-  margin-top: 1rem;
+  margin-top: 0.75rem;
 }
 
 /* Schalter: Tippfläche 56 × 44 px, Schiene mit Rand für den Kontrast, an in der Akzentfarbe. */

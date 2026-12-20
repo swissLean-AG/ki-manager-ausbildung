@@ -585,6 +585,35 @@
   height: auto;
 }
 
+/* Kurze Handyhöhen: kleineres Kopfbild auf den Leistungsseiten, auf der Übersicht rückt die Knopfreihe vor die Antwort
+   wie auf den Leistungsseiten. So stehen Infogespräch und Playbook über der festen Leiste. Ab 727 px Höhe liegen sie
+   schon ohne diese Regel darüber.
+   Das Kopfbild bekommt eine feste Höhe, nicht nur eine Obergrenze: Mit width und height auf auto hatte es vor dem Laden
+   0 x 0 px und schob beim Laden den Hauptknopf um 120 px (CLS 0.12 bis 0.14). Mit fester Höhe
+   ergibt sich die Breite schon vor dem Laden aus width und height im HTML (16:9, 213 x 120 px). */
+@media (max-width: 47.99rem) and (max-height: 45.375rem) {
+  .leistung-bild img {
+    width: auto;
+    max-width: 100%;
+    height: 7.5rem;
+    margin-inline: auto;
+  }
+
+  .uebersicht-kopf > .rahmen {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .uebersicht-kopf .antwort,
+  .uebersicht-kopf .stand {
+    order: 1;
+  }
+
+  .uebersicht-kopf .knopfreihe {
+    margin: 0.25rem 0 1.5rem;
+  }
+}
+
 
 /* ---------- Abschnitte der Leistungsseite ---------- */
 

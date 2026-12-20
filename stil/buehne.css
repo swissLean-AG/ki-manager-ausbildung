@@ -1279,3 +1279,22 @@ main[data-fahrt] #start {
     grid-row: 2;
   }
 }
+
+/* Kurze Handyhöhen: Die Knopfreihe rückt vor die Einleitung, damit Anmelden, Infogespräch und Playbook über der festen
+   Leiste stehen. Die Einleitung hat keinen Link; Vorlese- und Tabreihenfolge bleiben wie im Quelltext. Ab 727 px Höhe
+   liegen die Schritte schon ohne diese Regel über der Leiste. */
+@media (max-width: 47.99rem) and (max-height: 45.375rem) {
+  .hero .hero-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero .hero-text > .einleitung {
+    order: 1;
+    margin: 1rem 0 0;
+  }
+
+  .hero .hero-text > .knopfreihe {
+    margin-top: 0.25rem;
+  }
+}
