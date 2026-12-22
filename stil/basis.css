@@ -1989,6 +1989,42 @@ html.einwilligung-offen .fuss {
   }
 }
 
+/* Kasten länger als der Platz auf einem hohen Bildschirm (ab 26em Höhe, in Schriftgrössen gemessen): Mit dem längeren
+   Hinweis lag «Einverstanden» etwa bei 390 × 760 und 24 px Grundschrift unter dem sichtbaren Rand des Kastens. Die Knöpfe
+   bleiben deshalb unten im Kasten stehen, Text und Einstellungen laufen darüber durch. Rand und Innenabstand gleichen
+   sich aus, passt der Kasten, steht alles an derselben Stelle wie vorher. bottom: -1rem, weil Chromium die Haftkante um
+   den Innenabstand des Kastens nach innen setzt; so deckt der Hintergrund den Text bis an den Rand. scroll-padding hält
+   einen Link im Text, der den Fokus bekommt, über den Knöpfen. Flache Formate bleiben wie bisher, dort geht die
+   Lesbarkeit des Hinweises vor. */
+@media (min-height: 26em) {
+  .einwilligung-kasten {
+    scroll-padding-bottom: 9rem;
+  }
+
+  .einwilligung-knoepfe {
+    position: sticky;
+    bottom: -1rem;
+    margin: -0.75rem -1.25rem -1rem;
+    padding: 0.75rem 1.25rem 1rem;
+    background: var(--buehne-2);
+  }
+}
+
+@media (min-height: 26em) and (min-width: 40rem) {
+  .einwilligung-kasten {
+    scroll-padding-bottom: 5rem;
+  }
+}
+
+/* Sehr schmal wie bei der Leiste (unter 21.5rem: kleines Handy oder sehr grosse Schrift): Einverstanden und Ablehnen
+   stehen zuunterst, direkt über der Leiste, Einstellungen darüber. Tastatur und Vorlesegeräte behalten die Reihenfolge
+   Einverstanden, Ablehnen, Einstellungen. */
+@media (min-height: 26em) and (max-width: 21.49rem) {
+  .einwilligung-knoepfe [data-einstellungen] {
+    order: -1;
+  }
+}
+
 .einwilligung-einstellungen {
   margin-top: 1rem;
   padding-top: 0.75rem;
