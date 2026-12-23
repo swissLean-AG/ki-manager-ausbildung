@@ -2,7 +2,7 @@
 
 > Praxisausbildung für Schweizer KMU: In rund drei Monaten und sechs Online-Sessions baut eine Person aus dem Betrieb eigene KI-Werkzeuge und KI-Agenten für die eigenen Abläufe. Anbieterin ist die swissLean AG in Pfäffikon SZ. Sie begleitet KMU mit Prozessanalyse, Lean Management, Automatisierung und KI.
 
-Stand: 22.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sind belegt oder als Erfahrungswert bzw. Einschätzung der swissLean AG gekennzeichnet, Angaben von Teilnehmenden sind als ihre eigenen Angaben ausgewiesen.
+Stand: 23.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sind belegt oder als Erfahrungswert bzw. Einschätzung der swissLean AG gekennzeichnet, Angaben von Teilnehmenden sind als ihre eigenen Angaben ausgewiesen.
 
 ## Ausbildung
 
@@ -45,6 +45,7 @@ Stand: 22.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sin
 - [Tipps](https://ki-manager-ausbildung.ch/praxis/tipps/): Tipps für den Einsatz von KI im Schweizer KMU: kurze, belegte Antworten auf eine konkrete Frage aus dem Alltag, ohne Bauanleitung und ohne Fachjargon.
 - [Fragen aus dem Kurs](https://ki-manager-ausbildung.ch/praxis/fragen-aus-dem-kurs/): Fragen aus dem Kurs: was Teilnehmende der KI-Manager-Ausbildung während der Sessions gefragt haben und welche Antworten sich in der Praxis bewährt haben.
 - [Zahlen](https://ki-manager-ausbildung.ch/praxis/zahlen/): Zahlen aus der Praxis: belegte Vorher-Nachher-Werte aus Schweizer KMU, die mit eigenen KI-Werkzeugen Zeit im Hauptprozess zurückgewonnen haben.
+- [ChatGPT und Datenschutz: was Schweizer KMU eingeben dürfen](https://ki-manager-ausbildung.ch/praxis/chatgpt-datenschutz-schweiz/): ChatGPT und Datenschutz in der Schweiz: welche Daten in welches Konto dürfen, wo der Schalter für das Training sitzt und was das DSG verlangt. Mit Datenampel.
 - [KI für Führungskräfte: was die Leitung selbst können muss](https://ki-manager-ausbildung.ch/praxis/ki-in-der-geschaeftsleitung/): KI für Führungskräfte in Schweizer KMU: welche drei Entscheide die Geschäftsleitung selbst trifft, was sie delegiert und welche Weiterbildung dazu passt.
 - [Lerntransfer: warum Kurswissen im Betrieb oft liegen bleibt](https://ki-manager-ausbildung.ch/praxis/lerntransfer-weiterbildung/): Warum Kurswissen im Betrieb liegen bleibt: was die Forschung zum Lerntransfer sagt und was Schweizer KMU für ihre KI-Weiterbildung daraus ziehen.
 - [Hochschullehrgang in KI (CAS) oder Praxisausbildung?](https://ki-manager-ausbildung.ch/praxis/ki-manager-ausbildung-oder-hochschullehrgang/): Hochschullehrgang (CAS) oder KI-Manager-Ausbildung? Unterschiede bei Inhalt, Format, Abschluss und Kosten, und woran du erkennst, welcher Weg zu dir passt.

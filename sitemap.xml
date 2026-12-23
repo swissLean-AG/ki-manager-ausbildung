@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/impressum/</loc>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/ueber/stefan-bischof/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/claude-ki-im-kmu/</loc>
@@ -65,7 +65,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/fragen-aus-dem-kurs/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/leistungen/ki-betriebssystem/</loc>
@@ -114,6 +114,13 @@
   <url>
     <loc>https://ki-manager-ausbildung.ch/leistungen/digitale-transformation/</loc>
     <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://ki-manager-ausbildung.ch/praxis/chatgpt-datenschutz-schweiz/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image>
+      <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/chatgpt-datenschutz-schweiz-1600.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/ki-in-der-geschaeftsleitung/</loc>
