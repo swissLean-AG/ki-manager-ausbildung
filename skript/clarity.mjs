@@ -16,7 +16,7 @@ const KLICK_ARTEN = ['gclid', 'gbraid', 'wbraid'];
 // Wert des Tags ads_klick, einzige erlaubte Stelle dieses Worts im Modul (Veröffentlichungs-Gate, Ausnahme wörtlich).
 export const ADS_KLICK_WERT = 'google';
 // Aktive Lead-Magnete, gleich wie im Inhaltsverzeichnis der kostenlosen Unterlagen (ein Test hält beide gleich).
-export const MAGNETE = Object.freeze(['ki-agenten-playbook']);
+export const MAGNETE = Object.freeze(['ki-agenten-playbook', 'ki-trend-report-2027', 'ki-manager-playbook', 'ki-strategie-fuer-kmu']);
 export const EREIGNISSE = Object.freeze(['haupt_klick_anmeldung', 'haupt_klick_infogespraech', 'haupt_klick_magnet', 'haupt_angebot_gesehen']);
 export const TAGS = Object.freeze({
   wahl: ['messen', 'statistik'],

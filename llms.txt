@@ -2,7 +2,7 @@
 
 > Praxisausbildung für Schweizer KMU: In rund drei Monaten und sechs Online-Sessions baut eine Person aus dem Betrieb eigene KI-Werkzeuge und KI-Agenten für die eigenen Abläufe. Anbieterin ist die swissLean AG in Pfäffikon SZ. Sie begleitet KMU mit Prozessanalyse, Lean Management, Automatisierung und KI.
 
-Stand: 23.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sind belegt oder als Erfahrungswert bzw. Einschätzung der swissLean AG gekennzeichnet, Angaben von Teilnehmenden sind als ihre eigenen Angaben ausgewiesen.
+Stand: 24.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sind belegt oder als Erfahrungswert bzw. Einschätzung der swissLean AG gekennzeichnet, Angaben von Teilnehmenden sind als ihre eigenen Angaben ausgewiesen.
 
 ## Ausbildung
 
@@ -65,6 +65,9 @@ Stand: 23.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sin
 
 - [Kostenlose Unterlagen zu KI im Betrieb](https://ki-manager-ausbildung.ch/free-content/): Kostenlose Unterlagen der swissLean AG zu KI im Betrieb: Playbooks als PDF, mit denen du sofort im eigenen Alltag startest, ohne Vorwissen.
 - [KI-Agenten-Playbook](https://ki-manager-ausbildung.ch/free-content/ki-agenten-playbook/): Das KI-Agenten-Playbook der swissLean AG als kostenloses PDF: Bauplan in vier Schritten, Spickzettel und zehn Agenten-Rezepte für deinen Alltag.
+- [KI-Trend-Report 2027](https://ki-manager-ausbildung.ch/free-content/ki-trend-report-2027/): Der KI-Trend-Report 2027 der swissLean AG als kostenloses PDF: zehn Trends, 14 Beispiele aus Schweizer KMU und 30 Vorlagen zum Kopieren.
+- [KI-Manager-Playbook](https://ki-manager-ausbildung.ch/free-content/ki-manager-playbook/): Das KI-Manager-Playbook der swissLean AG als kostenloses PDF: Reifegrad-Modell mit Selbsttest, sechs Prinzipien und ein 90-Tage-Fahrplan für KI im Betrieb.
+- [KI-Strategie für KMU](https://ki-manager-ausbildung.ch/free-content/ki-strategie-fuer-kmu/): KI-Strategie für KMU als kostenloses PDF: Zielbild, neun Schritte zum eigenen KI-System und fünf Schritte für den Einstieg, jede Zahl mit Quelle.
 
 ## Rechtliches
 

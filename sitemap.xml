@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ki-manager-ausbildung.ch/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/fragen/</loc>
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/free-content/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/tipps/</loc>
@@ -84,7 +84,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/ki-weiterbildung-schweiz/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image>
       <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/ki-weiterbildung-schweiz-1600.webp</image:loc>
     </image:image>
@@ -94,15 +94,23 @@
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
+    <loc>https://ki-manager-ausbildung.ch/free-content/ki-manager-playbook/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://ki-manager-ausbildung.ch/leistungen/strategische-beratung/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/ki-manager-werden-schweiz/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image>
       <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/ki-manager-werden-schweiz-1600.webp</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://ki-manager-ausbildung.ch/free-content/ki-trend-report-2027/</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/lerntransfer-weiterbildung/</loc>
@@ -110,6 +118,10 @@
     <image:image>
       <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/lerntransfer-weiterbildung-1600.webp</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://ki-manager-ausbildung.ch/free-content/ki-strategie-fuer-kmu/</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/leistungen/digitale-transformation/</loc>
@@ -131,7 +143,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/ki-beauftragter-pflicht-schweiz/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image>
       <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/ki-beauftragter-pflicht-schweiz-1600.webp</image:loc>
     </image:image>
@@ -145,7 +157,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/ki-verantwortlicher-im-unternehmen/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image>
       <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/ki-verantwortlicher-im-unternehmen-1600.webp</image:loc>
     </image:image>
