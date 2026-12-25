@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/zahlen/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/ueber/stefan-bischof/</loc>
@@ -120,6 +120,13 @@
     <lastmod>2026-12-25</lastmod>
     <image:image>
       <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/ki-richtlinie-unternehmen-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ki-manager-ausbildung.ch/praxis/microsoft-365-copilot-kmu/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image>
+      <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/microsoft-365-copilot-kmu-1600.webp</image:loc>
     </image:image>
   </url>
   <url>
