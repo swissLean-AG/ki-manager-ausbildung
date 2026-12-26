@@ -2,7 +2,7 @@
 
 > Praxisausbildung für Schweizer KMU: In rund drei Monaten und sechs Online-Sessions baut eine Person aus dem Betrieb eigene KI-Werkzeuge und KI-Agenten für die eigenen Abläufe. Anbieterin ist die swissLean AG in Pfäffikon SZ. Sie begleitet KMU mit Prozessanalyse, Lean Management, Automatisierung und KI.
 
-Stand: 25.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sind belegt oder als Erfahrungswert bzw. Einschätzung der swissLean AG gekennzeichnet, Angaben von Teilnehmenden sind als ihre eigenen Angaben ausgewiesen.
+Stand: 26.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sind belegt oder als Erfahrungswert bzw. Einschätzung der swissLean AG gekennzeichnet, Angaben von Teilnehmenden sind als ihre eigenen Angaben ausgewiesen.
 
 ## Ausbildung
 
@@ -45,6 +45,7 @@ Stand: 25.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sin
 - [Tipps](https://ki-manager-ausbildung.ch/praxis/tipps/): Tipps für den Einsatz von KI im Schweizer KMU: kurze, belegte Antworten auf eine konkrete Frage aus dem Alltag, ohne Bauanleitung und ohne Fachjargon.
 - [Fragen aus dem Kurs](https://ki-manager-ausbildung.ch/praxis/fragen-aus-dem-kurs/): Fragen aus dem Kurs: was Teilnehmende der KI-Manager-Ausbildung während der Sessions gefragt haben und welche Antworten sich in der Praxis bewährt haben.
 - [Zahlen](https://ki-manager-ausbildung.ch/praxis/zahlen/): Zahlen aus der Praxis: belegte Vorher-Nachher-Werte aus Schweizer KMU, die mit eigenen KI-Werkzeugen Zeit im Hauptprozess zurückgewonnen haben.
+- [Was ist ein KI-Agent im Unterschied zum Chatbot?](https://ki-manager-ausbildung.ch/praxis/was-ist-ein-ki-agent/): Was ein KI-Agent ist, wie er sich von Chatbot und Automatisierung unterscheidet und was er im Schweizer KMU kann. Mit Beispielen, Stand Dezember 2026.
 - [Angst vor KI im Team: so sprichst du darüber](https://ki-manager-ausbildung.ch/praxis/angst-vor-ki-im-team/): Angst vor KI im Team? Vier Sorgen, die dahinterstecken, was du in einem Schweizer KMU ehrlich darauf antwortest und womit du diese Woche anfängst.
 - [KI-Richtlinie im Unternehmen: was hineingehört](https://ki-manager-ausbildung.ch/praxis/ki-richtlinie-unternehmen/): KI-Richtlinie im Unternehmen: welche acht Themenfelder hineingehören, was in der Schweiz gilt und warum klare Regeln mehr schützen als ein Verbot.
 - [Microsoft 365 Copilot im KMU: Lizenz, Nutzen, Grenzen](https://ki-manager-ausbildung.ch/praxis/microsoft-365-copilot-kmu/): Microsoft 365 Copilot im Schweizer KMU: welche Variante ihr schon habt, was die Zusatzlizenz bringt, wo Grenzen liegen, was vor dem Kauf zu klären ist.

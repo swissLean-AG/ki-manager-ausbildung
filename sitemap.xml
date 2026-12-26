@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/impressum/</loc>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/ueber/stefan-bischof/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/claude-ki-im-kmu/</loc>
@@ -65,13 +65,20 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/fragen-aus-dem-kurs/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/angst-vor-ki-im-team/</loc>
     <lastmod>2026-12-25</lastmod>
     <image:image>
       <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/angst-vor-ki-im-team-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ki-manager-ausbildung.ch/praxis/was-ist-ein-ki-agent/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image>
+      <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/was-ist-ein-ki-agent-1600.webp</image:loc>
     </image:image>
   </url>
   <url>
