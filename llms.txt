@@ -42,9 +42,11 @@ Stand: 26.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sin
 ## Praxis
 
 - [Praxis](https://ki-manager-ausbildung.ch/praxis/): Erfahrungen, Tipps, Fragen aus dem Kurs und Zahlen: wie Schweizer KMU KI im eigenen Betrieb einsetzen, belegt aus der KI-Manager-Ausbildung.
+- [Erfahrungen](https://ki-manager-ausbildung.ch/praxis/erfahrungen/): Erfahrungen aus der KI-Manager-Ausbildung: was Teilnehmende in ihrem Betrieb mit eigenen KI-Werkzeugen erreicht haben, anonymisiert und belegt.
 - [Tipps](https://ki-manager-ausbildung.ch/praxis/tipps/): Tipps für den Einsatz von KI im Schweizer KMU: kurze, belegte Antworten auf eine konkrete Frage aus dem Alltag, ohne Bauanleitung und ohne Fachjargon.
 - [Fragen aus dem Kurs](https://ki-manager-ausbildung.ch/praxis/fragen-aus-dem-kurs/): Fragen aus dem Kurs: was Teilnehmende der KI-Manager-Ausbildung während der Sessions gefragt haben und welche Antworten sich in der Praxis bewährt haben.
 - [Zahlen](https://ki-manager-ausbildung.ch/praxis/zahlen/): Zahlen aus der Praxis: belegte Vorher-Nachher-Werte aus Schweizer KMU, die mit eigenen KI-Werkzeugen Zeit im Hauptprozess zurückgewonnen haben.
+- [KI im KMU: Beispiele aus Schweizer Betrieben](https://ki-manager-ausbildung.ch/praxis/ki-im-kmu-beispiele/): Beispiele für KI im KMU aus acht Schweizer Betrieben: Offerte, Planung, Rechnung, Datenzugriff. Was gebaut wurde, was es brachte und was vorher geklärt war.
 - [Was ist ein KI-Agent im Unterschied zum Chatbot?](https://ki-manager-ausbildung.ch/praxis/was-ist-ein-ki-agent/): Was ein KI-Agent ist, wie er sich von Chatbot und Automatisierung unterscheidet und was er im Schweizer KMU kann. Mit Beispielen, Stand Dezember 2026.
 - [Was kostet KI im KMU? Die fünf Kostenblöcke](https://ki-manager-ausbildung.ch/praxis/was-kostet-ki-im-kmu/): Was kostet KI im Schweizer KMU? Die fünf Kostenblöcke von der Lizenz bis zur Pflege, die Preismodelle und wie du den Nutzen in Stunden gegenrechnest.
 - [Angst vor KI im Team: so sprichst du darüber](https://ki-manager-ausbildung.ch/praxis/angst-vor-ki-im-team/): Angst vor KI im Team? Vier Sorgen, die dahinterstecken, was du in einem Schweizer KMU ehrlich darauf antwortest und womit du diese Woche anfängst.
