@@ -25,10 +25,11 @@ const ladeModule = () =>
     ([buehne, einblendungen, halt, finale]) => ({ ...buehne, ...einblendungen, ...halt, ...finale }),
   ));
 
-// Menü und Leistungs-Abschnitt: Beide funktionieren ohne Skript (details, Endlage des Objekts). Ihre Module kommen
-// wie die Bühne erst nach dem Startbild oder bei der ersten Eingabe, damit sie dem grössten Bild keine Leitung nehmen.
+// Menü, Leistungs-Abschnitt und Zeile «Nächster Start»: Alle funktionieren ohne Skript (details, Endlage des Objekts, Satz
+// ohne Datum). Ihre Module kommen wie die Bühne erst nach dem Startbild oder bei der ersten Eingabe, damit sie dem
+// grössten Bild keine Leitung nehmen.
 let zusatz = null;
-const ladeZusatz = () => (zusatz ??= Promise.all([import('./menue.mjs'), import('./leistungen.mjs')]).catch(() => {}));
+const ladeZusatz = () => (zusatz ??= Promise.all([import('./menue.mjs'), import('./leistungen.mjs'), import('./kursstarts.mjs')]).catch(() => {}));
 
 // Startet die Bühne einmal; jeder weitere Aufruf wartet auf denselben Start.
 function aktiviere() {

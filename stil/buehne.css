@@ -5,7 +5,6 @@
    Bewegung nur über transform und opacity; reduzierte Bewegung schaltet basis.css auf sofort. */
 
 :root {
-  --karte: rgba(11, 17, 27, 0.88);
   --strecke: 250vh;
   --oben-frei: 3rem;
   /* Platz der festen Leiste unten (Höhe in basis.css, wächst mit der Leiste). */
@@ -38,7 +37,15 @@ html {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(11, 17, 27, 0.35) 0%, rgba(11, 17, 27, 0) 22%, rgba(11, 17, 27, 0) 55%, var(--buehne) 100%);
+  background: var(--band-schleier);
+}
+
+/* Mit JavaScript liegt hinter dem Startbild die Zeichenfläche mit demselben Bild: gleicher Schleier, kein Auslaufen
+   nach unten, damit beim Weiterscrollen keine helle Kante durch das Bild läuft. */
+@media (scripting: enabled) {
+  .hero > .ebenen::after {
+    background: var(--start-schleier);
+  }
 }
 
 .ebenen {
@@ -71,19 +78,136 @@ html {
   margin: 0 var(--rand);
   padding: clamp(1.25rem, 3vw, 2.25rem);
   background: var(--karte);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--karte-kante);
   border-radius: 16px;
+  box-shadow: var(--karte-schatten);
+}
+
+/* Startkarte: Vorzeile, Titel, Einleitung, drei Fakten, nächster Start, Knöpfe, Weg in die Fahrt. */
+.hero .hero-text .dachzeile {
+  margin-bottom: 0.375rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hero .hero-text h1 {
+  margin-bottom: 0.75rem;
+}
+
+.hero .hero-text .einleitung {
+  margin-bottom: 0;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  line-height: 1.5;
+  /* Die Schlüsselwörter bleiben ganz (kein «Schnitt-stellen»). Zu lange Wörter bricht overflow-wrap aus basis.css. */
+  hyphens: manual;
+}
+
+.start-fakten {
+  margin: 0.875rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--linie);
+}
+
+.start-fakten li {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--linie);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.start-fakten strong {
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+}
+
+/* Nächster Start: Zeile mit fester Mindesthöhe. Den Text setzt später ein Skript, die Zeile springt dabei nicht. */
+.start-naechster {
+  min-height: 1.5em;
+  font-size: clamp(0.9375rem, 0.85rem + 0.35vw, 1.0625rem);
+  margin: 0.875rem 0 0;
+  font-family: var(--schrift-titel);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.start-naechster::before {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--akzent);
+  vertical-align: 0.1em;
 }
 
 .hero .hero-text .knopfreihe {
-  margin-bottom: 1rem;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
 }
 
-.hero .hero-text .einstiege {
-  margin-bottom: 0;
+/* Innenabstand knapp: Alle drei Wege passen auch mit der etwas breiteren Ersatzschrift in eine Zeile. Sonst spränge die
+   Karte um eine Knopfhöhe, sobald die Hausschrift geladen ist. */
+.hero .hero-text .knopfreihe > .knopf {
+  padding-inline: 1.125rem;
 }
 
-/* Vertrauensfeld der Startseite: Zeile zum Gruppenstart, Feld mit dem offiziellen Label der swissAI Association
+/* Infogespräch als zweiter Knopf, das Playbook daneben als ruhiger Link. */
+.hero .hero-text .einstieg {
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.hero .hero-text .einstieg li:first-child .einstieg-link {
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.375rem 0.75rem;
+  border: 2px solid var(--akzent);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.hero .hero-text .einstieg li:first-child .einstieg-zeichen {
+  display: none;
+}
+
+.hero .hero-text .einstieg li + li .einstieg-link {
+  gap: 0.375rem;
+  padding-inline: 0.5rem;
+  border-color: transparent;
+}
+
+.hero .hero-text .einstieg li + li .einstieg-link:hover {
+  border-color: var(--akzent-hell);
+}
+
+/* Weg in die Fahrt: der Satz zum Betrieb und die beiden Sprünge. */
+.start-fahrt {
+  margin: 0.875rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--text-leise);
+}
+
+.start-wege {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+}
+
+.start-wege a {
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Vertrauensfeld der Startseite: Feld mit dem offiziellen Label der swissAI Association
    (helle Fassung, darum auf weissem Grund) und das runde Siegel "Mit swissLean-Zertifikat" in der Leuchtfarbe. Feste Masse
    (width/height am Bild, feste Siegelgrösse), nichts lädt nach und verschiebt etwas. Weiss auf #CC3300 hat einen
    Kontrast von 5.2:1, auf #a82a00 (Hover) 7.0:1 (WCAG AA). Lage siehe Abschnitt "Lage des Startfelds" am Dateiende.
@@ -103,26 +227,9 @@ html {
   margin: 0 var(--rand);
   padding: 1rem clamp(1.25rem, 3vw, 2.25rem);
   background: var(--karte);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--karte-kante);
   border-radius: 16px;
-}
-
-.hero .hero-gruppen {
-  margin: 0 0 0.75rem;
-  font-family: var(--schrift-titel);
-  font-weight: 700;
-  color: var(--text);
-}
-
-.hero .hero-gruppen::before {
-  content: '';
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-right: 0.5rem;
-  border-radius: 50%;
-  background: var(--akzent-hell);
-  vertical-align: 0.1em;
+  box-shadow: var(--karte-schatten);
 }
 
 .hero-siegel {
@@ -197,15 +304,30 @@ html {
   opacity: 0;
 }
 
-.hero .plan-titel {
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
+/* Auftakt der Fahrt am Ende des Startabschnitts: Satz und Stationsliste auf einer Karte. */
+.auftakt {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  max-width: 46rem;
+  margin: 0 var(--rand);
+  padding: clamp(1.25rem, 3vw, 2rem);
   background: var(--karte);
-  border-radius: 6px;
+  border: 1px solid var(--karte-kante);
+  border-radius: 16px;
+  box-shadow: var(--karte-schatten);
 }
 
-.hero .plan-liste a {
-  background: var(--karte);
+.auftakt-text {
+  margin: 0 0 0.75rem;
+  font-family: var(--schrift-titel);
+  font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.auftakt .plan {
+  margin-top: 0;
 }
 
 @media (min-width: 77rem) {
@@ -236,21 +358,24 @@ html {
     --karte-rechts: calc(var(--karte-links) + min(max(46rem, 40vw - 2rem), 100% - var(--karte-links) - var(--rand)));
   }
 
-  /* Der Rand unten hält die Oberkante der Karte dort, wo sie in der Gestaltung steht: Die Karte ist seit dem
-     kürzeren Einleitungstext und ohne die beiden Einstiegslinks rund 6rem niedriger, mittig gesetzt rückte sie sonst
-     um die Hälfte davon nach unten. */
+  /* Die Karte steht mittig zwischen Kopf und fester Leiste. Reicht die Höhe nicht, wächst die Zeile und die Karte
+     beginnt direkt unter dem Kopf. */
   .hero .hero-text {
     grid-row: 1;
     grid-column: 1;
     align-self: center;
     max-width: max(46rem, 40vw - 2rem);
+    margin-top: 0.75rem;
     margin-left: var(--karte-links);
-    margin-bottom: 6rem;
+    margin-bottom: calc(var(--leiste-hoehe) + 0.75rem);
   }
 
-  .hero .plan {
+  .hero .auftakt {
     grid-row: 2;
     grid-column: 1;
+    justify-self: start;
+    max-width: max(46rem, 40vw - 2rem);
+    margin-left: var(--karte-links);
   }
 
   .hero .hero-text > * {
@@ -278,7 +403,7 @@ html {
   font-weight: 800;
   line-height: 1.15;
   text-align: center;
-  color: #fff;
+  color: var(--text);
 }
 
 .haus-dach {
@@ -289,7 +414,7 @@ html {
 }
 
 .haus-dach path {
-  fill: rgba(204, 51, 0, 0.12);
+  fill: var(--haus-dach);
   stroke: var(--akzent-hell);
   stroke-width: 5;
   stroke-linejoin: round;
@@ -313,14 +438,14 @@ html {
   padding: calc(5 * var(--e)) calc(16 * var(--e));
   font-size: calc(22 * var(--e));
   white-space: nowrap;
-  background: rgba(11, 17, 27, 0.9);
-  border: calc(2.5 * var(--e)) solid #ffb27a;
+  background: var(--haus-steuerung);
+  border: calc(2.5 * var(--e)) solid var(--haus-steuerung-rand);
   border-radius: calc(40 * var(--e));
 }
 
 /* Schild "KI-Modell frei wählbar" rechts oben neben dem Dach (bisher ein Kreis "KI tauschbar").
-   Zwei Zeilen auf deckendem Grund, damit der Kontrast auf jedem Bild gleich bleibt (#ffb27a und #fff auf #3e180e,
-   über 7:1). Schrift mindestens 10 px, sonst mit der Zeichnung; alle Masse des Schilds hängen an dieser einen Grösse. */
+   Zwei Zeilen auf deckendem Grund, damit der Kontrast auf jedem Bild gleich bleibt (hell #A82A00 und Text auf Weiss,
+   dunkel #ffb27a und #fff auf #3e180e, alle über 7:1). Schrift mindestens 10 px, sonst mit der Zeichnung; alle Masse des Schilds hängen an dieser einen Grösse. */
 .haus-abzeichen {
   position: absolute;
   top: 0;
@@ -333,7 +458,7 @@ html {
   font-size: max(calc(15 * var(--e)), 10px);
   line-height: 1.1;
   padding: 0.4em 0.65em 0.45em;
-  background: #3e180e;
+  background: var(--haus-schild);
   border: 0.12em solid var(--akzent-hell);
   border-radius: 0.45em;
   box-shadow: 0 0.2em 0.6em rgba(0, 0, 0, 0.35);
@@ -341,13 +466,13 @@ html {
 
 .haus-modell {
   font-size: 1.2em;
-  color: #ffb27a;
+  color: var(--haus-schild-text);
   white-space: nowrap;
 }
 
 .haus-wahl {
   font-weight: 650;
-  color: #fff;
+  color: var(--text);
   white-space: nowrap;
 }
 
@@ -357,7 +482,7 @@ html {
   gap: calc(18 * var(--e)) calc(20 * var(--e));
   margin: calc(-4 * var(--e)) calc(42 * var(--e)) 0;
   padding: calc(25 * var(--e));
-  background: rgba(11, 17, 27, 0.45);
+  background: var(--haus-wand);
   border: calc(5 * var(--e)) solid var(--akzent-hell);
 }
 
@@ -370,13 +495,13 @@ html {
   min-height: calc(100 * var(--e));
   padding: calc(8 * var(--e)) calc(4 * var(--e));
   font-size: calc(25 * var(--e));
-  background: rgba(30, 36, 46, 0.92);
-  border: calc(2 * var(--e)) solid rgba(255, 255, 255, 0.35);
+  background: var(--haus-raum);
+  border: calc(2 * var(--e)) solid var(--haus-raum-rand);
   border-radius: calc(10 * var(--e));
 }
 
 .haus-raum-akzent {
-  background: rgba(62, 24, 14, 0.92);
+  background: var(--haus-akzent-raum);
   border-color: var(--akzent-hell);
 }
 
@@ -388,7 +513,7 @@ html {
 .haus-zusatz {
   font-size: calc(20 * var(--e));
   font-weight: 600;
-  color: #c3cdd9;
+  color: var(--haus-zusatz);
 }
 
 .haus-fundament {
@@ -401,6 +526,7 @@ html {
   letter-spacing: 0.03em;
   text-transform: uppercase;
   background: var(--akzent);
+  color: var(--auf-akzent);
 }
 
 /* Hochformat und schmale Bildschirme: im freien Bild über der Karte. Die Karte beginnt nie höher als 34svh unter
@@ -439,7 +565,7 @@ html {
     align-self: center;
     justify-self: start;
     width: var(--haus-b);
-    margin: 0 0 0 clamp(var(--karte-rechts) + 1.5rem, 78% - var(--haus-b) / 2, 100% - var(--rand) - var(--rechts-frei) - var(--haus-b));
+    margin: 0 0 var(--leiste-hoehe) clamp(var(--karte-rechts) + 1.5rem, 78% - var(--haus-b) / 2, 100% - var(--rand) - var(--rechts-frei) - var(--haus-b));
   }
 }
 
@@ -489,19 +615,14 @@ html {
   }
 }
 
-/* Schmale Handys (bis 376 px bei normaler Schrift): Karte etwas dichter, damit sie ganz über die Leiste passt. */
+/* Schmale Handys (bis 376 px bei normaler Schrift): Karte etwas dichter, damit die Knöpfe über der Leiste stehen. */
 @media (max-width: 23.5rem) {
   .hero .hero-text {
     padding: 1rem;
   }
 
   .hero .hero-text .dachzeile {
-    margin-bottom: 0.5rem;
-  }
-
-  .hero .hero-text .knopfreihe {
-    gap: 0.5rem;
-    margin-top: 1.25rem;
+    font-size: 0.9375rem;
   }
 }
 
@@ -527,10 +648,36 @@ html {
   }
 }
 
-/* Querformat mit wenig Höhe: Die Karte steht mittig zwischen Kopf und Leiste, nicht unter der Leiste. */
-@media (min-width: 64rem) and (min-aspect-ratio: 1/1) and (max-height: 52rem) {
+/* Querformat mit wenig Höhe und kleine Tablets hoch: Die Karte wird dichter, damit sie samt Knöpfen über der Leiste
+   endet. */
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) and (max-height: 52rem), (min-width: 48rem) and (orientation: portrait) and (max-height: 68rem), (min-width: 40rem) and (max-width: 47.99rem) and (min-height: 66rem) {
   .hero .hero-text {
-    margin-bottom: var(--leiste-hoehe);
+    padding-block: 1.25rem;
+  }
+
+  .hero .hero-text h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .start-fakten li {
+    padding: 0.25rem 0;
+  }
+
+  .start-fakten,
+  .start-naechster,
+  .start-fahrt {
+    margin-top: 0.5rem;
+  }
+
+  .hero .hero-text .knopfreihe {
+    margin-top: 0.625rem;
+  }
+}
+
+/* Kleine Tablets hoch (768 x 1024): Einleitung in drei statt vier Zeilen, sonst ragt die Karte unter die Leiste. */
+@media (min-width: 48rem) and (orientation: portrait) and (max-height: 68rem) {
+  .hero .hero-text .einleitung {
+    font-size: 1rem;
   }
 }
 
@@ -568,7 +715,7 @@ html {
 }
 
 .station .stimme {
-  background: rgba(15, 22, 34, 0.94);
+  background: var(--karte);
 }
 
 .station-weiter a {
@@ -608,7 +755,7 @@ html {
   background: var(--karte);
   border: 1px solid rgba(255, 122, 69, 0.3);
   border-radius: 12px;
-  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.35);
+  box-shadow: var(--karte-schatten);
 }
 
 .einblendung.schriftzug {
@@ -679,7 +826,7 @@ html {
   display: block;
   height: 0.5rem;
   border-radius: 4px;
-  background: #8a9ab3;
+  background: var(--balken-leise);
   transform-origin: left center;
   transform: scaleX(var(--anteil, 1));
 }
@@ -885,9 +1032,34 @@ html {
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(5, 8, 14, 0.55) 100%),
-    linear-gradient(180deg, rgba(11, 17, 27, 0.35) 0%, transparent 22%, transparent 70%, rgba(11, 17, 27, 0.5) 100%);
+  background: var(--fahrt-schleier);
+}
+
+/* Zweiter Schleier über den dunklen Bildern im All, damit die Fahrt von oben bis unten gleich hell wirkt. Er blendet
+   mit dem Abschnitt der Zeichenfläche ein und aus, nur über opacity. */
+.buehne::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: var(--fahrt-schleier-all);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.buehne:has(canvas[data-abschnitt='buero-planung'])::before {
+  opacity: 0.75;
+}
+
+.buehne:has(canvas:is([data-abschnitt^='planung-'], [data-abschnitt^='werkstatt-'], [data-abschnitt^='lager-'],
+  [data-abschnitt^='baustelle-'], [data-abschnitt^='dienstleistung-'], [data-abschnitt^='chefetage-']))::before {
+  opacity: 1;
+}
+
+/* Dieselben zwei Schleier auf den Bildbändern im All: Finale, und ohne JavaScript jede Station nach dem Büro. */
+.station:where(:not(#buero)) > .ebenen::after,
+.finale > .ebenen::after {
+  background: var(--band-schleier), linear-gradient(var(--fahrt-schleier-all), var(--fahrt-schleier-all));
 }
 
 .buehne-an .hero,
@@ -920,7 +1092,7 @@ html {
   background: var(--karte);
 }
 
-/* Übergang von der Bühne in die ruhigen Kapitel: Chefetage läuft in Dunkel aus */
+/* Übergang von der Bühne in die ruhigen Kapitel: Chefetage läuft in den Grund der Kapitel aus */
 .buehne-an #chefetage {
   padding-bottom: 45vh;
 }
@@ -932,7 +1104,7 @@ html {
   right: 0;
   bottom: 0;
   height: 45vh;
-  background: linear-gradient(180deg, rgba(11, 17, 27, 0), var(--buehne));
+  background: linear-gradient(180deg, var(--fahrt-ende), var(--buehne));
   pointer-events: none;
 }
 
@@ -966,6 +1138,7 @@ html {
   padding: clamp(1.25rem, 3vw, 2.5rem);
   background: var(--karte);
   border-radius: 16px;
+  box-shadow: var(--karte-schatten);
 }
 
 /* ---------- Gebäudeplan ---------- */
@@ -978,7 +1151,7 @@ html {
   align-items: center;
   justify-content: center;
   height: 3rem;
-  background: rgba(11, 17, 27, 0.94);
+  background: var(--plan-grund);
   border-bottom: 1px solid var(--linie);
 }
 
@@ -1012,8 +1185,8 @@ html {
 }
 
 .geschoss-flaeche {
-  fill: rgba(19, 28, 43, 0.95);
-  stroke: var(--linie);
+  fill: var(--plan-feld);
+  stroke: var(--plan-rand);
   stroke-width: 1.5;
   transition: fill 0.4s ease, stroke 0.4s ease;
 }
@@ -1031,7 +1204,7 @@ html {
 }
 
 .geschoss.besucht .geschoss-flaeche {
-  fill: #3b1a0c;
+  fill: var(--plan-besucht);
   stroke: var(--akzent);
 }
 
@@ -1042,7 +1215,7 @@ html {
 .geschoss.aktiv .geschoss-flaeche {
   fill: var(--akzent);
   stroke: var(--akzent-hell);
-  filter: drop-shadow(0 0 6px var(--akzent));
+  filter: drop-shadow(0 0 6px var(--plan-schein));
 }
 
 .geschoss.aktiv .piktogramm {
@@ -1050,21 +1223,27 @@ html {
 }
 
 .geschoss:focus-visible .geschoss-flaeche {
-  stroke: #fff;
+  stroke: var(--text);
   stroke-width: 3;
 }
 
 /* Feld «Zum Start»: Ausgang zum Raketenstart, keine Station der Fahrt. Etwas grösser als die
    Stationen (Fläche 48 statt 40 px, Trefferfläche 52 px, auf dem Handy 48 px) und schon in Ruhe leicht in der
-   Akzentfarbe: getönte Fläche wie ein besuchtes Stockwerk, heller Akzentrand, weisses Piktogramm (15.7:1 zur Fläche).
+   Akzentfarbe: getönte Fläche wie ein besuchtes Stockwerk, Akzentrand, Piktogramm hell in Dunkelrot (6.0:1 zur
+   Fläche), im Dunkelmodus weiss (15.7:1).
    Am Seitenanfang aktiv wie eine Station (navigation.mjs), dann gelten die Regeln von .geschoss.aktiv. */
 .geschoss-start .geschoss-flaeche {
-  fill: #3b1a0c;
+  fill: var(--plan-besucht);
   stroke: var(--akzent-hell);
   stroke-width: 2;
 }
 
 .geschoss-start .piktogramm {
+  stroke: var(--plan-zeichen);
+}
+
+.geschoss-start.aktiv .piktogramm,
+.geschoss-start:hover .piktogramm {
   stroke: #fff;
 }
 
@@ -1209,8 +1388,8 @@ main[data-fahrt] #start {
 
 /* ---------- Lage des Startfelds ----------
    Gemessen: Die Startkarte füllt auf Handy, Tablet hoch und niedrigem Querformat den Platz zwischen
-   Kopf und Leiste schon fast ganz (Rest 0 bis 35 px). In der Karte reicht der Platz für Gruppenzeile, Feld und Siegel
-   nur im Querformat mit Raster ab 52rem Höhe; dort stehen sie in der Karte. Sonst steht dasselbe Feld als eigenes Band
+   Kopf und Leiste schon fast ganz (Rest 0 bis 35 px). In der Karte reicht der Platz für Feld und Siegel
+   nur im Querformat mit Raster ab 55rem Höhe; dort stehen sie in der Karte. Sonst steht dasselbe Feld als eigenes Band
    direkt unter der Karte, vor Hausgrafik und Stationsliste; die Karte bleibt ganz über der Leiste. Im HTML stehen beide
    Fassungen, sichtbar ist je Format genau eine. */
 @media not all and (min-width: 64rem) and (min-aspect-ratio: 1/1) {
@@ -1247,48 +1426,133 @@ main[data-fahrt] #start {
     margin: 0 0 0 var(--karte-links);
   }
 
-  .hero .plan {
+  .hero .auftakt {
     grid-row: 3;
   }
 }
 
-/* Querformat mit Raster ab 52rem Höhe: in der Startkarte, direkt unter der Knopfreihe. Das Feld macht die Karte
-   rund 9rem höher; mittig gesetzt rückte ihre Oberkante um die Hälfte davon nach oben, weg von der gestalteten Lage.
-   Der kleinere Rand unten hält die Oberkante dort und lässt die Karte nach unten wachsen, mit Abstand zur Leiste. */
-@media (min-width: 64rem) and (min-aspect-ratio: 1/1) and (min-height: 52rem) {
-  .hero .hero-text {
-    margin-bottom: -1rem;
-  }
-
+/* Querformat mit Raster ab 55rem Höhe: in der Startkarte, unter dem Weg in die Fahrt. */
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) and (min-height: 55rem) {
   .hero-vertrauen-karte {
     display: block;
-    margin-top: -0.25rem;
+    margin-top: 0.25rem;
   }
 
   .hero .hero-vertrauen-band {
     display: none;
   }
 
-  .hero .plan {
+  .hero .auftakt {
     grid-row: 2;
   }
 }
 
-/* Kurze Handyhöhen: Die Knopfreihe rückt vor die Einleitung, damit Anmelden, Infogespräch und Playbook über der festen
-   Leiste stehen. Die Einleitung hat keinen Link; Vorlese- und Tabreihenfolge bleiben wie im Quelltext. Ab 727 px Höhe
-   liegen die Schritte schon ohne diese Regel über der Leiste. */
-@media (max-width: 47.99rem) and (max-height: 45.375rem) {
+@media (max-width: 21.99rem) {
+  .start-naechster {
+    min-height: 3em;
+  }
+
+  .hero .hero-text .dachzeile {
+    font-size: clamp(0.8125rem, 4.1vw, 0.875rem);
+  }
+}
+
+/* Handy: Knöpfe und nächster Start stehen vor den Fakten, damit Ausbildung, Infogespräch und Playbook über der festen
+   Leiste liegen. Fakten und Einleitung haben keinen Link; Vorlese- und Tabreihenfolge bleiben wie im Quelltext. Die
+   Karte ist hier höher als der Bildschirm: Der Startabschnitt scrollt normal, danach beginnt die Fahrt
+   (gleitfahrt.mjs). */
+@media (max-width: 47.99rem) {
   .hero .hero-text {
     display: flex;
     flex-direction: column;
   }
 
-  .hero .hero-text > .einleitung {
+  .hero .hero-text > .knopfreihe {
     order: 1;
-    margin: 1rem 0 0;
+  }
+
+  /* Schriftgrad nach der Breite: Auch das längste Datum («Nächster Start: Donnerstag, 28.01.2027») steht ab 352 px in
+     einer Zeile. Darunter ist Platz für zwei Zeilen reserviert, das Datum verschiebt also nie etwas. */
+  .hero .hero-text > .start-naechster {
+    order: 2;
+    font-size: clamp(0.8125rem, 3.6vw, 1rem);
+  }
+
+  .hero .hero-text > .start-fakten {
+    order: 3;
+  }
+
+  .hero .hero-text > .start-fahrt {
+    order: 4;
+  }
+
+  .hero .hero-text > .start-wege {
+    order: 5;
+  }
+
+  .hero .hero-text .knopfreihe > .knopf {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .hero .hero-text .einstieg li:first-child .einstieg-link {
+    padding-inline: 0.5rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* Kurze Handyhöhen: Die Knopfreihe rückt auch vor die Einleitung, die Abstände werden enger, damit die Einleitung ab
+   360 x 640 ganz über der Leiste endet. Ab 727 px Höhe liegen die Schritte schon ohne diese Regel über der Leiste. */
+@media (max-width: 47.99rem) and (max-height: 45.375rem) {
+  .hero .hero-text h1 {
+    margin-bottom: 0.5rem;
   }
 
   .hero .hero-text > .knopfreihe {
     margin-top: 0.25rem;
+  }
+
+  .hero .hero-text > .start-naechster {
+    margin-top: 0.625rem;
+  }
+
+  .hero .hero-text > .einleitung {
+    order: 3;
+    margin: 0.5rem 0 0;
+  }
+}
+
+/* Handy quer: Karte oben dichter, damit Titel und Einleitung (bis 767 px Breite Titel und Hauptknopf) über der Leiste
+   stehen. */
+@media (max-height: 30rem) {
+  .hero .hero-text {
+    padding-block: 1rem;
+  }
+
+  /* Titel in einer Zeile ab 568 px Breite */
+  .hero .hero-text h1 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.3125rem, 3.7vw, 1.75rem);
+  }
+}
+
+/* iPad mini hoch (744 x 1133) und ähnliche: Knöpfe in einer Reihe wie auf dem grossen Tablet und Einleitung in drei
+   Zeilen, damit die ganze Karte über der Leiste steht. */
+@media (min-width: 40rem) and (max-width: 47.99rem) and (min-height: 66rem) {
+  .hero .hero-text .einleitung {
+    font-size: 1rem;
+  }
+
+  .hero .hero-text .knopfreihe > .knopf {
+    flex: 0 1 auto;
+  }
+
+  .hero .hero-text .knopfreihe > .einstieg {
+    display: flex;
+    flex-basis: auto;
+  }
+
+  .hero .hero-text .einstieg-link {
+    width: auto;
   }
 }

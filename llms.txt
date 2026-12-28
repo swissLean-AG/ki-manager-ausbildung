@@ -1,13 +1,13 @@
 # KI-Manager-Ausbildung der swissLean AG
 
-> Praxisausbildung für Schweizer KMU: In rund drei Monaten und sechs Online-Sessions baut eine Person aus dem Betrieb eigene KI-Werkzeuge und KI-Agenten für die eigenen Abläufe. Anbieterin ist die swissLean AG in Pfäffikon SZ. Sie begleitet KMU mit Prozessanalyse, Lean Management, Automatisierung und KI.
+> Praxislehrgang für Schweizer KMU: Die Firma bekommt ihr eigenes KI-Betriebssystem, das nach der ersten Session im Betrieb läuft. In rund drei Monaten und sechs Online-Sessions baut eine Person aus dem Betrieb es mit eigenen KI-Werkzeugen, KI-Agenten und Schnittstellen aus. Anbieterin ist die swissLean AG in Pfäffikon SZ. Sie begleitet KMU mit Prozessanalyse, Lean Management, Automatisierung und KI.
 
-Stand: 26.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sind belegt oder als Erfahrungswert bzw. Einschätzung der swissLean AG gekennzeichnet, Angaben von Teilnehmenden sind als ihre eigenen Angaben ausgewiesen.
+Stand: 28.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sind belegt oder als Erfahrungswert bzw. Einschätzung der swissLean AG gekennzeichnet, Angaben von Teilnehmenden sind als ihre eigenen Angaben ausgewiesen.
 
 ## Ausbildung
 
 - [Startseite](https://ki-manager-ausbildung.ch/): Von der Anfrage bis zur Schlussrechnung: wo KI im Hauptprozess eines Betriebs Zeit zurückgibt und wie du dein KI-Betriebssystem baust, mit Stimmen von Teilnehmenden, Anmeldung und Buchung des Infogesprächs.
-- [Ausbildung](https://ki-manager-ausbildung.ch/ausbildung/): Aufbau, Inhalte, Ablauf und Leitung der KI-Manager-Ausbildung.
+- [Ausbildung](https://ki-manager-ausbildung.ch/ausbildung/): Modulplan, nächste Starts, Leitung, Audit und swissLean-Zertifikat KI-Manager.
 - [Fragen und Antworten](https://ki-manager-ausbildung.ch/fragen/): Antworten für Chefs und Mitarbeitende zu Ablauf, Technik, Datenschutz und Abschluss.
 
 ## Anmeldung
@@ -23,7 +23,8 @@ Stand: 26.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sin
 - Voraussetzungen: Einen Rechner mit Windows oder macOS, ein eigenes Konto bei Claude, dem KI-Assistenten von Anthropic, mit der Desktop-App, sowie Chrome oder Edge als Browser.
 - Abschluss: Sie schliesst mit einem Umsetzungsprojekt im eigenen Betrieb und dem swissLean-Zertifikat KI-Manager ab.
 - Beginn: Neue Gruppen starten jeden Monat.
-- Kosten: Die KI-Manager-Ausbildung kostet CHF 6'490 exkl. MwSt. pro Person (CHF 7'015.70 inkl. 8.1 % MwSt.), Stand Januar 2027.
+- Ergebnis: In dieser Ausbildung bekommt deine Firma ihr eigenes KI-Betriebssystem. Wir konfigurieren es für deinen Betrieb und liefern es dir aus. Schon nach der ersten Session läuft es bei dir.
+- Kosten: Die Kosten stehen in den Kursunterlagen und offen auf der [Anmeldeseite](https://anmeldung.ki-manager-ausbildung.ch/#eckdaten) unter «Auf einen Blick», dort ohne Formular.
 - Einordnung: Die KI-Manager-Ausbildung ist eine berufsbegleitende KI-Weiterbildung in Form einer Praxisausbildung. Sie ist kein Hochschullehrgang (CAS) und kein eidgenössischer Fachausweis.
 - Abschlussfrage: Die KI-Manager-Ausbildung schliesst mit dem swissLean-Zertifikat KI-Manager ab. Eidgenössisch geregelt ist in der Schweiz der Fachausweis AI Business Specialist.
 
@@ -70,7 +71,7 @@ Stand: 26.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sin
 
 ## Kostenlose Unterlagen
 
-- [Kostenlose Unterlagen zu KI im Betrieb](https://ki-manager-ausbildung.ch/free-content/): Kostenlose Unterlagen der swissLean AG zu KI im Betrieb: Playbooks als PDF, mit denen du sofort im eigenen Alltag startest, ohne Vorwissen.
+- [Kostenlose Unterlagen zu KI im Betrieb](https://ki-manager-ausbildung.ch/free-content/): Vier kostenlose KI-Unterlagen für Schweizer KMU als PDF: Agenten-Playbook, Trend-Report 2027, Manager-Playbook und Praxishandbuch zur KI-Strategie.
 - [KI-Agenten-Playbook](https://ki-manager-ausbildung.ch/free-content/ki-agenten-playbook/): Das KI-Agenten-Playbook der swissLean AG als kostenloses PDF: Bauplan in vier Schritten, Spickzettel und zehn Agenten-Rezepte für deinen Alltag.
 - [KI-Trend-Report 2027](https://ki-manager-ausbildung.ch/free-content/ki-trend-report-2027/): Der KI-Trend-Report 2027 der swissLean AG als kostenloses PDF: zehn Trends, 14 Beispiele aus Schweizer KMU und 30 Vorlagen zum Kopieren.
 - [KI-Manager-Playbook](https://ki-manager-ausbildung.ch/free-content/ki-manager-playbook/): Das KI-Manager-Playbook der swissLean AG als kostenloses PDF: Reifegrad-Modell mit Selbsttest, sechs Prinzipien und ein 90-Tage-Fahrplan für KI im Betrieb.

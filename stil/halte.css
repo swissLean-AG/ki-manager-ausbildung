@@ -1,8 +1,9 @@
 /* Halte der Kamerafahrt und Stimmen nach der Fahrt.
    Ohne Skript und bei reduzierter Bewegung: je Station eine Karte im Fluss der Seite, alles untereinander.
-   Mit Gleitfahrt (html.halte-an): Der Halt liegt als dunkle Tafel fest über dem Bild und erscheint nur am Halt
-   (Klasse an). Ein weicher Verlauf oben und das Dunkel der Tafel halten den Text auf jedem Bild lesbar, rundherum
-   bleibt das Motiv frei. Zwischen den Halten ist das Bild leer, ausser Gebäudeplan und Buchen-Leiste.
+   Mit Gleitfahrt (html.halte-an): Der Halt liegt als Tafel fest über dem Bild und erscheint nur am Halt (Klasse an).
+   Hell ist die Tafel eine weisse Karte mit dunkler Schrift; im Modus «dunkel» bleibt es die dunkle Tafel
+   mit weichem Verlauf oben. Lage und Innenmasse sind in beiden Modi gleich, die Karte beginnt nur unterhalb der
+   Verlaufszone. Rundherum bleibt das Motiv frei. Zwischen den Halten ist das Bild leer, ausser Gebäudeplan und Leiste.
    Lage der Tafel nach der Gestaltung im Gestaltungsbogen, je Format eine Regel:
    - Hochformat und schmale Bildschirme: voll breit, mittig zwischen Plan (oben) und Buchen-Leiste (unten).
    - Querformat ab 64rem: schwebend, rund 77 % breit (höchstens 84rem), mittig, auf sehr breiten Bildschirmen links
@@ -32,6 +33,7 @@
   padding: clamp(1.25rem, 3vw, 2.25rem);
   background: var(--karte);
   border-radius: 16px;
+  box-shadow: var(--karte-schatten);
 }
 
 @media (min-width: 77rem) {
@@ -168,7 +170,7 @@
   margin-top: 0.6rem;
   overflow: hidden;
   border-radius: 3px;
-  background: rgba(169, 184, 204, 0.3);
+  background: var(--balken-grund);
 }
 
 .kennzahl-balken::before {
@@ -176,7 +178,7 @@
   position: absolute;
   inset: 0;
   background: var(--akzent);
-  box-shadow: 0 0 10px rgba(204, 51, 0, 0.8);
+  box-shadow: var(--balken-schein);
   transform-origin: left center;
   transform: scaleX(var(--anteil, 1));
 }
@@ -224,18 +226,52 @@
   height: fit-content;
   max-height: calc(100vh - var(--tafel-oben) - var(--unten-frei));
   margin: auto 0;
-  padding: var(--halt-verlauf) calc(var(--rand) + var(--rechts-frei)) max(1.25rem, var(--halt-verlauf) * 0.6) var(--rand);
+  --halt-innen: calc(var(--rand) + 0.375rem);
+  padding: var(--halt-verlauf) calc(var(--halt-innen) + var(--rechts-frei)) max(1.25rem, var(--halt-verlauf) * 0.6) var(--halt-innen);
   align-content: end;
-  background: linear-gradient(180deg, rgba(var(--halt-grund), 0) 0, rgba(var(--halt-grund), 0.86) var(--halt-verlauf), rgba(var(--halt-grund), 0.92) 100%);
+  background: none;
   border-radius: 0;
+  box-shadow: none;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease;
 }
 
+/* Weisse Karte der Tafel: hinter dem Text, beginnt 1.5rem über der ersten Zeile, seitlich schmaler Rand zum Bild. */
+.halte-an .halt::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: max(0rem, var(--halt-verlauf) - 1.5rem) calc(var(--rechts-frei) + 0.5rem) 0.5rem 0.5rem;
+  background: var(--karte);
+  border: 1px solid var(--karte-kante);
+  border-radius: 16px;
+  box-shadow: var(--karte-schatten);
+}
+
+@media (min-width: 40rem) {
+  .halte-an .halt {
+    --halt-innen: calc(var(--rand) + 1rem);
+  }
+}
+
+html[data-farbmodus="dunkel"].halte-an .halt {
+  padding-top: var(--halt-verlauf);
+  background: linear-gradient(180deg, rgba(var(--halt-grund), 0) 0, rgba(var(--halt-grund), 0.86) var(--halt-verlauf), rgba(var(--halt-grund), 0.92) 100%);
+}
+
+html[data-farbmodus="dunkel"].halte-an .halt::before {
+  content: none;
+}
+
 .halte-an .halt.an {
   opacity: 1;
   transition: opacity 0.6s ease 0.05s;
+}
+
+/* Nur im Augenblick des Einschaltens (halte.mjs): Die Halte springen in ihren Zustand, ohne aufzublitzen. */
+:root.halte-still.halte-an .halt {
+  transition: none;
 }
 
 .halte-an .halt > * {
@@ -332,7 +368,13 @@
     width: var(--tafel-breite);
     max-height: calc(100vh - var(--tafel-oben) - var(--tafel-boden));
     margin: auto 0 0;
-    padding-right: var(--rand);
+    /* Die weisse Karte braucht über dem Text nur ihren Innenabstand, kein Auslaufen ins Bild. */
+    padding-top: 2rem;
+    padding-right: var(--halt-innen);
+  }
+
+  .halte-an .halt::before {
+    inset: 0;
   }
 }
 
@@ -353,6 +395,12 @@
     column-gap: 1.5rem;
     row-gap: 0.4rem;
     padding-bottom: calc(var(--unten-frei) + 0.5rem);
+  }
+
+  /* Band am unteren Rand: die Karte reicht bis unter die Leiste, oben gerundet. */
+  .halte-an .halt::before {
+    inset: 0 var(--rechts-frei) 0 0;
+    border-radius: 16px 16px 0 0;
   }
 
   .halte-an .halt-titel {

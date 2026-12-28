@@ -44,7 +44,7 @@
 .menue-leistungen a:hover,
 .menue-leistungen a[aria-current='page'] {
   color: var(--akzent-hell);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--flaeche-3);
 }
 
 .menue-alle {
@@ -92,7 +92,8 @@
       background: var(--menue-grund);
       color: var(--menue-text);
       border-radius: 14px;
-      box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.45);
+      /* Feiner Ring: die Tafel steht im hellen Modus weiss auf dem weissen Kopf. */
+      box-shadow: 0 1.5rem 3rem var(--schatten-weich), 0 0 0 1px var(--kachel-rand);
       animation: tafel-ein 0.3s var(--kurve);
     }
 
@@ -122,7 +123,7 @@
     .menue-leistungen a:focus-visible,
     .menue-leistungen a[aria-current='page'] {
       color: var(--menue-akzent);
-      background: rgba(255, 255, 255, 0.7);
+      background: var(--flaeche-3);
     }
 
     .menue-leistungen a:hover img,

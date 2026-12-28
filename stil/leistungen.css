@@ -1,25 +1,18 @@
 /* Leistungen: heller Grund nach der Nachtfahrt ("das Licht ist an"). Kacheln, Objekt-Auftritt und Abschlussband der
    Startseite, Übersicht und Leistungsseiten. Eine Leuchtfarbe #CC3300; Text in der Leuchtfarbe auf hellem Grund in
    der dunkleren Abstufung, damit der Kontrast mindestens 4.5:1 erreicht.
-   --kachel-grund ist die gemessene Randfarbe der Objektbilder: Kachel und Bild gehen nahtlos ineinander. */
+   Die Farben (--kachel-grund, --hell-*, --akzent-text) stehen im Tokenblock von basis.css, hell und dunkel. */
 
 :root {
-  --kachel-grund: #EEEEED;
-  --hell-1: #F7F7F5;
-  --hell-weiss: #FFFFFF;
-  --hell-text: #161b24;
-  --hell-leise: #4a5262;
-  --hell-linie: #d9d9d4;
-  --akzent-text: #a82a00;
   --kurve: cubic-bezier(0.2, 0, 0.2, 1);
 }
 
 /* ---------- Heller Grund ---------- */
 
+/* Das Farbschema folgt dem Modus der Seite (basis.css); im Dunkelmodus sind diese Flächen dunkel. */
 .hell,
 .hell-abschnitt {
   color: var(--hell-text);
-  color-scheme: light;
 }
 
 .hell {
@@ -85,9 +78,9 @@
 }
 
 .knopf-hell {
-  background: transparent;
+  background: var(--hell-weiss);
   color: var(--hell-text) !important;
-  border-color: #b9b9b4;
+  border-color: var(--knopf-hell-rand);
   box-shadow: none;
 }
 
@@ -103,7 +96,7 @@
 /* Kleine Schritte neben dem Hauptknopf auf hellem Grund */
 .hell .einstieg-link {
   color: var(--hell-text);
-  border-color: #b9b9b4;
+  border-color: var(--knopf-hell-rand);
 }
 
 .hell .einstieg-link:hover {
@@ -120,22 +113,21 @@
   max-width: 90rem;
 }
 
-/* ---------- Kacheln ---------- */
+/* ---------- Kacheln ----------
+   Einzeln erhaben statt Raster mit Haarlinien: Fläche, feiner Rand, Lichtkante, gestufter Schatten; beim Zeigen und
+   beim Tastaturfokus heben sie sich (ohne Bewegung bei reduzierter Bewegung). */
 
 .kacheln {
   list-style: none;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1px;
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
-  background: var(--hell-linie);
-  border: 1px solid var(--hell-linie);
 }
 
 .kacheln > li {
   display: flex;
-  background: var(--kachel-grund);
 }
 
 @media (min-width: 40rem) {
@@ -162,10 +154,27 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  background: var(--kachel-grund);
+  background: var(--kachel-flaeche);
+  border: 1px solid var(--kachel-rand);
+  border-radius: var(--kachel-radius);
+  box-shadow: var(--lichtkante), var(--hebung-1);
   color: var(--hell-text) !important;
   text-decoration: none;
   overflow: hidden;
+  transform: translateY(var(--y, 0));
+  transition: transform 0.3s var(--kurve), box-shadow 0.3s var(--kurve), border-color 0.3s var(--kurve);
+}
+
+.kachel:hover,
+.kachel:focus-visible {
+  border-color: var(--karte-hover-rand);
+  box-shadow: var(--karte-tiefe-hoch);
+}
+
+@media (hover: hover) {
+  .kachel:hover {
+    --y: -4px;
+  }
 }
 
 .kachel-bild {
@@ -278,9 +287,10 @@
 
 .kachel:focus-visible {
   z-index: 1;
-  outline: 3px solid var(--hell-text);
-  outline-offset: -3px;
-  border-radius: 0;
+  outline: 3px solid var(--akzent-hell);
+  outline-offset: 3px;
+  border-radius: var(--kachel-radius);
+  --y: -4px;
 }
 
 .alle-link {
@@ -304,17 +314,17 @@
 
 /* ---------- Startseite: Licht an, Objekt-Auftritt ---------- */
 
+/* Der Objekt-Auftritt steht auf dem Grund der Objektbilder: Bild und Fläche gehen nahtlos ineinander. */
 .leistungen-start {
   position: relative;
   padding-bottom: clamp(3rem, 10vh, 6rem);
+  background: var(--objekt-grund);
 }
 
 /* Weicher Übergang von der Nacht in den hellen Grund, mit einem Hauch Leuchtfarbe dort, wo das Licht angeht */
 .licht-an {
   height: clamp(7rem, 24svh, 15rem);
-  background:
-    radial-gradient(55% 45% at 50% 62%, rgba(204, 51, 0, 0.14), transparent 100%),
-    linear-gradient(180deg, var(--buehne) 0%, #3b3f46 30%, #9d9e9d 62%, var(--kachel-grund) 100%);
+  background: var(--licht-an-verlauf);
 }
 
 .auftritt-buehne {
@@ -451,17 +461,18 @@
   outline-color: #ffffff;
 }
 
+/* Weisser Knopf auf dem roten Band: Schrift in allen Modi dunkel (die Tokens wären im Dunkelmodus hell auf Weiss). */
 .knopf-weiss {
   margin-top: 0.75rem;
   background: #ffffff;
   border-color: #ffffff;
-  color: var(--akzent-text);
+  color: #A82A00;
   box-shadow: none;
 }
 
 .knopf-weiss:hover {
   background: #fff1eb;
-  color: var(--hell-text);
+  color: #1A2332;
 }
 
 /* ---------- Kopf der Leistungsseite und der Übersicht ---------- */
@@ -473,6 +484,7 @@
 
 .leistung-kopf {
   overflow: clip;
+  background: var(--objekt-grund);
 }
 
 .leistung-kopf-raster {
@@ -629,9 +641,10 @@
 .karte {
   position: relative;
   padding: 1.5rem 1.5rem 1.375rem;
-  background: var(--hell-weiss);
-  border: 1px solid var(--hell-linie);
-  border-radius: 12px;
+  background: var(--kachel-flaeche);
+  border: 1px solid var(--kachel-rand);
+  border-radius: var(--kachel-radius);
+  box-shadow: var(--lichtkante), var(--hebung-1);
 }
 
 .karte::before {
@@ -772,10 +785,11 @@
 .wegweiser-hinweis {
   margin-top: 2rem;
   padding: 1.5rem 1.5rem 1rem;
-  background: var(--hell-weiss);
-  border: 1px solid var(--hell-linie);
+  background: var(--kachel-flaeche);
+  border: 1px solid var(--kachel-rand);
   border-left: 4px solid #CC3300;
-  border-radius: 0 12px 12px 0;
+  border-radius: 0 var(--kachel-radius) var(--kachel-radius) 0;
+  box-shadow: var(--lichtkante), var(--hebung-1);
   max-width: 52rem;
 }
 
@@ -850,9 +864,11 @@
 .selbst-bauen {
   margin: 1.5rem 0 0;
   padding: 1rem 1.25rem;
-  background: var(--hell-weiss);
-  border-left: 3px solid #CC3300;
-  border-radius: 0 10px 10px 0;
+  background: var(--kachel-flaeche);
+  border: 1px solid var(--kachel-rand);
+  border-left: 4px solid #CC3300;
+  border-radius: 0 var(--kachel-radius) var(--kachel-radius) 0;
+  box-shadow: var(--lichtkante), var(--hebung-1);
   color: var(--hell-text);
 }
 
@@ -870,11 +886,14 @@
   display: flex;
   flex-direction: column;
   padding: 1.5rem;
-  background: var(--hell-weiss);
-  border: 1px solid var(--hell-linie);
-  border-radius: 12px;
+  background: var(--kachel-flaeche);
+  border: 1px solid var(--kachel-rand);
+  border-top: 4px solid var(--akzent);
+  border-radius: var(--kachel-radius);
+  box-shadow: var(--lichtkante), var(--hebung-1);
 }
 
+/* Kennzahl in der dunkleren Leuchtfarbe des Modus: #CC3300 hielt auf dem dunklen Grund nur 2.25:1. */
 .beleg-wert {
   margin: 0 0 0.5rem;
   font-family: var(--schrift-titel);
@@ -882,7 +901,7 @@
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.02em;
-  color: #CC3300;
+  color: var(--akzent-text);
 }
 
 .beleg-text {
@@ -970,6 +989,11 @@
   .kachel-bild::after {
     transition: none;
   }
+
+  /* Kein Anheben; Farbe, Rand und Schatten bleiben. */
+  .kachel {
+    --y: 0 !important;
+  }
 }
 
 @media (forced-colors: active) {
@@ -991,7 +1015,7 @@
 
 .kacheln-flaeche {
   padding: clamp(2rem, 6vh, 4rem) 0 clamp(3rem, 10vh, 6rem);
-  background: linear-gradient(180deg, var(--kachel-grund) 0, var(--hell-weiss) clamp(6rem, 18vh, 12rem));
+  background: linear-gradient(180deg, var(--objekt-grund) 0, var(--hell-weiss) clamp(6rem, 18vh, 12rem));
 }
 
 /* Rechts bleibt Platz für den Gebäudeplan, solange er am Rand steht */

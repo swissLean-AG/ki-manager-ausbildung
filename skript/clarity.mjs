@@ -16,7 +16,7 @@ const KLICK_ARTEN = ['gclid', 'gbraid', 'wbraid'];
 // Wert des Tags ads_klick, einzige erlaubte Stelle dieses Worts im Modul (Veröffentlichungs-Gate, Ausnahme wörtlich).
 export const ADS_KLICK_WERT = 'google';
 // Aktive Lead-Magnete, gleich wie im Inhaltsverzeichnis der kostenlosen Unterlagen (ein Test hält beide gleich).
-export const MAGNETE = Object.freeze(['ki-agenten-playbook', 'ki-trend-report-2027', 'ki-manager-playbook', 'ki-strategie-fuer-kmu']);
+export const MAGNETE = Object.freeze(['ki-agenten-playbook', 'ki-trend-report-2027', 'ki-manager-playbook', 'ki-strategie-fuer-kmu', 'kursunterlagen']);
 export const EREIGNISSE = Object.freeze(['haupt_klick_anmeldung', 'haupt_klick_infogespraech', 'haupt_klick_magnet', 'haupt_angebot_gesehen']);
 export const TAGS = Object.freeze({
   wahl: ['messen', 'statistik'],
@@ -131,7 +131,7 @@ export function tagsBeimLaden(wahl, paare, intern) {
 export const CTA_ORTE = Object.freeze([
   ['menue', ['.menue-buchen', '.menue-panel']],
   ['kopf', ['header']],
-  ['einstieg', ['.hero', '.unterseite-kopf']],
+  ['einstieg', ['.hero', '.unterseite-kopf', '.kurs .titel']],
   ['leiste', ['.anmelde-knopf', '.leiste-buchung']],
   ['fuss', ['footer']],
 ]);
@@ -140,7 +140,8 @@ export function ctaOrt(a) {
   return 'inhalt';
 }
 
-// Klickziel: Ereignisname und Tags davor, sonst null. Erfahrungsbericht und fremde Ziele zählen nicht.
+// Klickziel: Ereignisname und Tags davor, sonst null. Erfahrungsbericht, der Link zu den Kosten (#eckdaten) und fremde
+// Ziele zählen nicht.
 export function klickZiel(href, basis, a) {
   let u;
   try {
@@ -153,7 +154,7 @@ export function klickZiel(href, basis, a) {
       const slug = u.searchParams.get('magnet');
       return { name: 'haupt_klick_magnet', tags: MAGNETE.includes(slug) ? [['magnet', slug]] : [] };
     }
-    if (u.pathname.startsWith('/erfahrungsbericht/')) return null;
+    if (u.pathname.startsWith('/erfahrungsbericht/') || u.hash === '#eckdaten') return null;
     return { name: 'haupt_klick_anmeldung', tags: [['cta_ort', ctaOrt(a)]] };
   }
   if (u.hostname === BOOKINGS) return { name: 'haupt_klick_infogespraech', tags: [['cta_ort', ctaOrt(a)]] };

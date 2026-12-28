@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /free-content/kursunterlagen/
 
 Sitemap: https://ki-manager-ausbildung.ch/sitemap.xml

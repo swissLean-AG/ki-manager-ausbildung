@@ -37,7 +37,7 @@
   border-radius: 50%;
   background: var(--akzent, #CC3300);
   cursor: pointer;
-  box-shadow: 0 0 0 0.5rem rgba(11, 17, 27, 0.35);
+  box-shadow: 0 0 0 0.5rem var(--schatten-weich, rgba(11, 17, 27, 0.35));
 }
 
 .stimme-play::before {

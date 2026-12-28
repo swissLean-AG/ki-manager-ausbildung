@@ -44,7 +44,8 @@ export const FINALE_VORLAUF = 0.2;
 const RAND = 0.06; // Anteil am Anfang und Ende einer Fahrt, in dem Schlüsselbild und Fahrt ineinander übergehen
 const WENDE = 0.05; // Gegenbewegung in Bildschirmhöhen, ab der die Fahrtrichtung als gewechselt gilt
 export const NACHLAUF = 0.1; // Anteil der Strecke zur Scrolllage, den die gezeichnete Lage je Bild aufholt
-const GRUND = '#0b111b';
+// Grund der Zeichenfläche, bis das erste Bild da ist: hell wie die Seite, im Modus «dunkel» die Nacht.
+const GRUND = { hell: '#fbf7f2', dunkel: '#0b111b' };
 
 // Ruhiger Modus nur bei Save-Data, 2g und slow-2g. 3g meldet Chrome schon bei zeitweise langsamer Leitung,
 // dort läuft die Fahrt weiter, aber mit der kleineren Bildstufe (knappesNetz, waehleVariante).
@@ -546,7 +547,7 @@ export function starteBuehne(wurzel, optionen = {}) {
     // Im Startrahmen bleibt Fläche frei: dort Grund, aber nur wenn danach wirklich ein Bild gezeichnet wird
     // (der Rahmen besteht nur am Anfang der ersten Fahrt, gezeichnet wird dann das Fahrtbild oder das Startbild).
     if (rahmen && (haupt || bereit.has(a))) {
-      ctx.fillStyle = GRUND;
+      ctx.fillStyle = document.documentElement.dataset.farbmodus === 'dunkel' ? GRUND.dunkel : GRUND.hell;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
     let gezeichnet = false;

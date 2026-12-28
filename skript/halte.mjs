@@ -31,6 +31,8 @@ function zaehle(halt) {
 // Platz hinaus, ragte er oben aus dem Bild. Dann wird die Schrift dieses Halts (--halt-skala in halte.css) kleiner, bis
 // der ganze Text zwischen Plan und Buchen-Leiste steht, mit etwas Luft im oberen Verlauf. Bei normaler Schrift passt
 // alles und die Stufe bleibt 1. Die Höhe des Textes wächst etwa mit dem Quadrat der Schrift, daher die Wurzel.
+// Hell steht der Text auf einer weissen Karte (.halt::before): Er darf ihren oberen Innenabstand höchstens
+// zur Hälfte brauchen, sonst stünde er über ihrem Rand auf dem Bild.
 export const SKALA_MIN = 0.5;
 
 export function naechsteSkala(skala, bedarf, grenze, ziel) {
@@ -41,8 +43,12 @@ export function naechsteSkala(skala, bedarf, grenze, ziel) {
 function platzBedarf(halt) {
   const cs = getComputedStyle(halt);
   const max = parseFloat(cs.maxHeight);
-  const grenze = (Number.isFinite(max) ? max : window.innerHeight) - parseFloat(cs.paddingBottom);
-  const ziel = grenze - parseFloat(cs.paddingTop) / 2;
+  const hoehe = (Number.isFinite(max) ? max : window.innerHeight) - parseFloat(cs.paddingBottom);
+  const innen = parseFloat(cs.paddingTop);
+  const vor = getComputedStyle(halt, '::before');
+  const karte = vor.content === 'none' ? NaN : parseFloat(vor.top);
+  const grenze = Number.isFinite(karte) ? hoehe - (karte + innen) / 2 : hoehe;
+  const ziel = Number.isFinite(karte) ? hoehe - innen : hoehe - innen / 2;
   let oben = Infinity;
   let unten = -Infinity;
   for (const kind of halt.children) {
@@ -111,8 +117,12 @@ export function starteHalte({ anker, gleitet = () => false }) {
     textfassungen.push([wert, text]);
   }
 
-  html.classList.add('halte-an');
+  // Ohne Übergang einschalten: Zwischen buehne-an und halte-an hat der Browser die Halte schon einmal sichtbar gerechnet.
+  // Der Übergang auf unsichtbar liesse sonst alle Halte 250 ms lang über der Startkarte aufblitzen.
+  html.classList.add('halte-an', 'halte-still');
   pruefe();
+  for (const b of bloecke) getComputedStyle(b).getPropertyValue('opacity'); // Endzustand jetzt rechnen
+  html.classList.remove('halte-still');
   const plan = beiBewegung(pruefe);
 
   // Schriftstufe im nächsten Bild (dort steht das Layout ohnehin an), wieder nach dem Laden der Schriften und nach

@@ -154,8 +154,8 @@ export function klickAufrufe(href, basis, pfad, ads = ADS) {
   let art;
   if (a.hostname === ANMELDUNG) {
     if (a.pathname.startsWith('/erfahrungsbericht/')) return [['event', 'erfahrungsbericht_klick', { send_to: MESS_ID, von: a.searchParams.get('von') ?? '' }]];
-    // Magnet-Links misst die Anmeldeseite.
-    if (a.searchParams.has('magnet')) return [];
+    // Magnet-Links misst die Anmeldeseite. Wer nur die Kosten nachschlägt (#eckdaten), meldet sich noch nicht an.
+    if (a.searchParams.has('magnet') || a.hash === '#eckdaten') return [];
     art = { lead_art: 'Anmeldung-Klick', aktion: 'anmeldung_klick' };
   } else if (a.hostname === BOOKINGS) art = { lead_art: 'Infogespräch-Klick', aktion: 'infogespraech_klick' };
   else return [];

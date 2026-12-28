@@ -8,13 +8,13 @@
 <meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#CC3300">
 <title>KI-Ausbildung für KMU: Ablauf der KI-Manager-Ausbildung</title>
-<meta name="description" content="Sechs Sessions in rund drei Monaten, online in einer Kleingruppe: So ist die KI-Manager-Ausbildung aufgebaut, das lernst du, und diese Leute begleiten dich.">
+<meta name="description" content="Praxislehrgang für Schweizer KMU: Deine Firma bekommt ihr eigenes KI-Betriebssystem, das nach der ersten Session läuft. Modulplan, nächste Starts, Leitung.">
 <link rel="canonical" href="https://ki-manager-ausbildung.ch/ausbildung/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KI-Manager-Ausbildung">
 <meta property="og:locale" content="de_CH">
 <meta property="og:title" content="KI-Ausbildung für KMU: Ablauf der KI-Manager-Ausbildung">
-<meta property="og:description" content="Sechs Sessions in rund drei Monaten, online in einer Kleingruppe: So ist die KI-Manager-Ausbildung aufgebaut, das lernst du, und diese Leute begleiten dich.">
+<meta property="og:description" content="Praxislehrgang für Schweizer KMU: Deine Firma bekommt ihr eigenes KI-Betriebssystem, das nach der ersten Session läuft. Modulplan, nächste Starts, Leitung.">
 <meta property="og:url" content="https://ki-manager-ausbildung.ch/ausbildung/">
 <meta property="og:image" content="https://ki-manager-ausbildung.ch/bilder/leistungen/og-ki-ausbildung-2.jpg">
 <meta property="og:image:width" content="1200">
@@ -28,6 +28,8 @@
 <link rel="preload" href="/schrift/montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/schrift/sourcesans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/stil/basis.css">
+<link rel="stylesheet" href="/stil/stimme.css">
+<link rel="stylesheet" href="/stil/kurs.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,9 +91,9 @@
       "@id": "https://ki-manager-ausbildung.ch/ausbildung/#seite",
       "url": "https://ki-manager-ausbildung.ch/ausbildung/",
       "name": "KI-Ausbildung für KMU: Ablauf der KI-Manager-Ausbildung",
-      "description": "Sechs Sessions in rund drei Monaten, online in einer Kleingruppe: So ist die KI-Manager-Ausbildung aufgebaut, das lernst du, und diese Leute begleiten dich.",
+      "description": "Praxislehrgang für Schweizer KMU: Deine Firma bekommt ihr eigenes KI-Betriebssystem, das nach der ersten Session läuft. Modulplan, nächste Starts, Leitung.",
       "inLanguage": "de-CH",
-      "dateModified": "2026-12-15",
+      "dateModified": "2026-12-28",
       "publisher": {
         "@type": "Organization",
         "@id": "https://ki-manager-ausbildung.ch/#organisation",
@@ -102,7 +104,7 @@
       "@type": "Course",
       "@id": "https://ki-manager-ausbildung.ch/ausbildung/#kurs",
       "name": "KI-Manager-Ausbildung",
-      "description": "Praxisausbildung der swissLean AG für Schweizer KMU: In rund drei Monaten und sechs Online-Sessions baust du eigene KI-Werkzeuge und KI-Agenten für die Abläufe deines Betriebs und setzt sie sicher ein.",
+      "description": "Praxislehrgang der swissLean AG für Schweizer KMU: Deine Firma bekommt ihr eigenes KI-Betriebssystem. Nach der ersten Session läuft es in deinem Betrieb, in rund drei Monaten und sechs Online-Sessions bauen wir es gemeinsam aus, mit KI-Agenten, Werkzeugen und Schnittstellen.",
       "url": "https://ki-manager-ausbildung.ch/ausbildung/",
       "provider": {
         "@type": "Organization",
@@ -121,24 +123,6 @@
       "potentialAction": {
         "@type": "RegisterAction",
         "target": "https://anmeldung.ki-manager-ausbildung.ch/"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": 6490,
-        "priceCurrency": "CHF",
-        "validFrom": "2027-01-01",
-        "url": "https://ki-manager-ausbildung.ch/ausbildung/#kosten",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": 6490,
-          "priceCurrency": "CHF",
-          "valueAddedTaxIncluded": false,
-          "referenceQuantity": {
-            "@type": "QuantitativeValue",
-            "value": 1,
-            "unitText": "Person"
-          }
-        }
       },
       "educationalCredentialAwarded": "swissLean-Zertifikat KI-Manager"
     },
@@ -206,13 +190,15 @@
 </script>
 <script type="module" src="/skript/rahmen.mjs"></script>
 <script type="module" src="/skript/menue.mjs"></script>
-<script type="module" src="/skript/startmonate.mjs"></script>
+<script type="module" src="/skript/kursstarts.mjs"></script>
+<script type="module" src="/skript/stimme.mjs"></script>
+<script type="module" src="/skript/kurs.mjs"></script>
 </head>
 <body class="seite-ausbildung">
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
 <header class="kopf">
-  <a class="marke" href="/"><picture class="marke-logo"><source media="(max-width: 30em)" srcset="/bilder/marke/swisslean-bildmarke-weiss-25.webp 1x, /bilder/marke/swisslean-bildmarke-weiss-50.webp 2x, /bilder/marke/swisslean-bildmarke-weiss-75.webp 3x" width="25" height="28"><img src="/bilder/marke/swisslean-logo-weiss-137.webp" srcset="/bilder/marke/swisslean-logo-weiss-137.webp 1x, /bilder/marke/swisslean-logo-weiss-274.webp 2x, /bilder/marke/swisslean-logo-weiss-411.webp 3x" width="137" height="28" alt="swissLean" decoding="async"></picture><span class="marke-text">KI-Manager-<span>Ausbildung</span></span></a>
+  <a class="marke" href="/"><picture class="marke-logo"><source media="(max-width: 30em)" srcset="/bilder/marke/swisslean-bildmarke-schwarz-24.webp 1x, /bilder/marke/swisslean-bildmarke-schwarz-48.webp 2x, /bilder/marke/swisslean-bildmarke-schwarz-72.webp 3x" width="24" height="28"><img src="/bilder/marke/swisslean-logo-schwarz-137.webp" srcset="/bilder/marke/swisslean-logo-schwarz-137.webp 1x, /bilder/marke/swisslean-logo-schwarz-274.webp 2x, /bilder/marke/swisslean-logo-schwarz-411.webp 3x" width="137" height="28" alt="swissLean" decoding="async"></picture><span class="marke-text">KI-Manager-<span>Ausbildung</span></span></a>
   <nav class="menue" aria-label="Hauptmenü">
     <details class="menue-klapp">
       <summary class="menue-knopf"><span class="menue-symbol" aria-hidden="true"></span><span class="menue-text">Menü</span></summary>
@@ -246,201 +232,578 @@
   <a class="knopf knopf-klein menue-buchen" href="https://anmeldung.ki-manager-ausbildung.ch/">Jetzt anmelden</a>
 </header>
 
-<main id="inhalt">
+<main id="inhalt" class="kurs">
 
-  <div class="unterseite-kopf">
-    <div class="rahmen">
+  <div class="titel">
+    <div class="titel-wort">
       <nav class="brotkrumen" aria-label="Brotkrumen">
         <ol>
           <li><a href="/">Startseite</a></li>
           <li><span aria-current="page">Ausbildung</span></li>
         </ol>
       </nav>
-      <div class="fenster" aria-hidden="true"><span class="an"></span><span></span><span class="an"></span><span class="an"></span><span></span><span class="an"></span><span></span></div>
-      <p class="dachzeile">KI-Manager-Ausbildung</p>
-      <h1>So läuft die <span class="ganz">KI-Manager-</span>Ausbildung.</h1>
-      <p class="unterzeile">Die berufsbegleitende KI-Weiterbildung für Schweizer KMU. Starte damit, KI zu erleben und produktiv einzusetzen.</p>
-      <p class="einleitung">Rund drei Monate, sechs Sessions, eine Kleingruppe aus Schweizer KMU. Du arbeitest an deinem eigenen Betrieb, und am Schluss läuft dort ein Umsetzungsprojekt, das du selbst gebaut hast.</p>
-      <div class="knopfreihe">
-        <a class="knopf" href="https://anmeldung.ki-manager-ausbildung.ch/">Jetzt anmelden</a>
-        <!-- einstieg -->
-        <ul class="einstieg" role="list" aria-label="Unverbindlich zuerst">
-          <li><a class="einstieg-link" href="https://bookings.cloud.microsoft/book/Grobanalyse@swiss-lean.ch/s/bb764048-fe34-4ce4-ada8-b9b99915b2b5/" target="_blank" rel="noopener noreferrer" aria-describedby="hinweis-neuer-tab"><svg class="einstieg-zeichen" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5h11v9H3z M14 10.5l6-3.5v10l-6-3.5"/></svg><span>Infogespräch per Teams</span></a></li>
-          <li><a class="einstieg-link" href="/free-content/ki-agenten-playbook/"><svg class="einstieg-zeichen" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h8.5l3.5 3.5v13.5H6z M14 3.5V7h4 M9 11.5h6 M9 15h6"/></svg><span>KI-Agenten-Playbook</span></a></li>
-        </ul>
-        <!-- /einstieg -->
-        <a class="knopf knopf-leise" href="/fragen/">Alle Fragen und Antworten</a>
+      <h1><span class="ganz">KI-Manager-</span>Ausbildung</h1>
+      <p class="vorspann">Der Praxislehrgang, in dem deine Firma ihr eigenes <span class="ganz">KI-Betriebssystem</span> bekommt. Nach der ersten Session läuft es in deinem Betrieb, in drei Monaten bauen wir es gemeinsam aus.</p>
+      <!-- kursstarts:kurz -->
+      <p class="start" data-kursstarts="2027-01-19 2027-02-04 2027-03-17"><span data-teil="erster">Start: Dienstag, 19.01.2027</span> <span class="danach"><span data-teil="danach">Danach am 04.02. und 17.03.2027.</span> <a class="verweis" href="#daten">Alle Daten</a></span></p>
+      <!-- /kursstarts:kurz -->
+      <div class="wege">
+        <a class="knopf" href="https://anmeldung.ki-manager-ausbildung.ch/?magnet=kursunterlagen" target="_blank" rel="noopener noreferrer">Kursunterlagen holen</a>
+        <a class="knopf knopf-leise" href="https://bookings.cloud.microsoft/book/Grobanalyse@swiss-lean.ch/s/bb764048-fe34-4ce4-ada8-b9b99915b2b5/" target="_blank" rel="noopener noreferrer" aria-describedby="hinweis-neuer-tab">Infogespräch per Teams</a>
       </div>
-      <p class="stand-text">Stand: <time datetime="2026-12-15">15.12.2026</time></p>
     </div>
+    <figure class="titelbild">
+      <img src="/bilder/leistungen/ki-betriebssystem-800.avif" srcset="/bilder/leistungen/ki-betriebssystem-480.avif 480w, /bilder/leistungen/ki-betriebssystem-800.avif 800w, /bilder/leistungen/ki-betriebssystem-1200.avif 1200w" sizes="(min-width: 80rem) 22rem, 92vw" width="800" height="450" alt="Modell eines Betriebs im Schnitt: drei Stockwerke mit Arbeitsplätzen, verbunden durch einen leuchtenden Kern in der Mitte">
+      <figcaption>Modellbild: Das <span class="ganz">KI-Betriebssystem</span> verbindet die Bereiche deines Betriebs.</figcaption>
+    </figure>
   </div>
 
-  <section id="auf-einen-blick" class="abschnitt" aria-labelledby="blick-titel">
-    <div class="rahmen">
-      <h2 id="blick-titel">Auf einen Blick</h2>
-      <dl class="eckdaten eckdaten-blick" data-clarity-unmask="true">
-        <div><dt>Dauer</dt><dd>Rund drei Monate mit sechs Sessions. Neue Gruppen starten jeden Monat.</dd></div>
-        <div><dt>Format</dt><dd>Online, jede Session zwei bis drei Stunden</dd></div>
-        <div><dt>Gruppe</dt><dd>Kleingruppe mit höchstens zehn Teilnehmenden</dd></div>
-        <div><dt>Voraussetzungen</dt><dd>Keine Informatikkenntnisse nötig. Ein Rechner mit Windows oder macOS, ein eigenes Konto bei Claude mit der Desktop-App, Chrome oder Edge.</dd></div>
-        <div id="abschluss"><dt>Abschluss</dt><dd>swissLean-Zertifikat KI-Manager nach deinem Umsetzungsprojekt im eigenen Betrieb.</dd></div>
-        <div><dt>Kosten</dt><dd>CHF 6'490 exkl. MwSt. pro Person (CHF 7'015.70 inkl. 8.1 % MwSt.), Stand Januar 2027</dd></div>
-      </dl>
+  <aside class="steckbrief" aria-labelledby="steckbrief-titel">
+    <h2 id="steckbrief-titel">Steckbrief</h2>
+    <dl data-clarity-unmask="true">
+      <div><dt>Ergebnis</dt><dd>Eigenes <span class="ganz">KI-Betriebssystem</span>, für deine Firma konfiguriert</dd></div>
+      <div><dt>Abschluss</dt><dd>Audit und swissLean-Zertifikat <span class="ganz">KI-Manager</span></dd></div>
+      <div><dt>Umfang</dt><dd>Sechs Sessions in rund drei Monaten, je zwei bis drei Stunden</dd></div>
+      <div><dt>Format</dt><dd>Online, höchstens zehn Teilnehmende, persönliche Betreuung</dd></div>
+      <div><dt>Starts</dt>
+      <!-- kursstarts:reihe -->
+      <dd class="reihe" data-start-reihe><span>Di, 19.01.2027</span><span>Do, 04.02.2027</span><span>Mi, 17.03.2027</span></dd>
+      <!-- /kursstarts:reihe -->
+      </div>
+      <div><dt>Vorwissen</dt><dd>Keine Informatikkenntnisse nötig</dd></div>
+      <div><dt>Kosten</dt><dd>In den <a class="verweis" href="#unterlagen">Kursunterlagen</a> und auf der <a class="verweis" href="https://anmeldung.ki-manager-ausbildung.ch/#eckdaten" target="_blank" rel="noopener noreferrer">Anmeldeseite</a></dd></div>
+      <div><dt>Anbieter</dt><dd>swissLean AG, Mitglied der swissAI Association</dd></div>
+    </dl>
+    <div class="steckbrief-wege">
+      <a class="knopf knopf-leise" href="https://anmeldung.ki-manager-ausbildung.ch/?magnet=kursunterlagen" target="_blank" rel="noopener noreferrer">Kursunterlagen holen</a>
+      <button class="drucken" type="button" data-drucken hidden>Seite drucken</button>
     </div>
-  </section>
+  </aside>
 
-  <section id="was" class="abschnitt" aria-labelledby="was-titel">
-    <div class="rahmen">
-      <h2 id="was-titel">Was ist die <span class="ganz">KI-Manager-</span>Ausbildung?</h2>
-      <p>Die KI-Manager-Ausbildung ist eine Praxisausbildung der swissLean AG für Schweizer KMU. Du lernst, eigene KI-Werkzeuge und KI-Agenten für die Abläufe deines Betriebs zu bauen und sicher zu betreiben.</p>
-      <p>Es ist kein Theoriekurs. Von der ersten Session an arbeitest du mit den Unterlagen deines eigenen Betriebs an deinem eigenen KI-System. Was du baust, nimmst du nicht als Übung mit nach Hause, es läuft danach in deinem Alltag.</p>
-      <figure class="stimme" data-vimeo-id="1236470859">
-        <blockquote><p>«Obwohl ich nicht aus der Informatik komme, haben wir jetzt natürlich die Möglichkeiten, dass wir unsere Tools selber bauen.»</p></blockquote>
-        <figcaption>Trewag, im Video bei 04:01</figcaption>
-      </figure>
-      <figure class="stimme" data-vimeo-id="1236497420">
-        <blockquote><p>«Mein Aha-Moment in der KI-Ausbildung war, dass eigentlich nichts unmöglich ist.»</p></blockquote>
-        <figcaption>Tschabold AG, im Video bei 01:59</figcaption>
-      </figure>
-    </div>
-  </section>
+  <nav class="inhalt" aria-label="Abschnitte dieser Seite">
+    <ol>
+      <li><a href="#ueberblick">Überblick</a></li>
+      <li><a href="#zielgruppe">Zielgruppe</a></li>
+      <li><a href="#modulplan">Modulplan</a></li>
+      <li><a href="#leitung">Leitung</a></li>
+      <li><a href="#daten">Daten und Ablauf</a></li>
+      <li><a href="#zulassung">Zulassung, Technik</a></li>
+      <li><a href="#abschluss">Audit, Zertifikat</a></li>
+      <li><a href="#projekte">Projekte</a></li>
+      <li><a href="#fragen">Fragen</a></li>
+      <li><a href="#kosten">Leistungen, Kosten</a></li>
+      <li><a href="#unterlagen">Kursunterlagen</a></li>
+    </ol>
+  </nav>
 
-  <section id="einordnung" class="abschnitt" aria-labelledby="einordnung-titel">
-    <div class="rahmen">
-      <h2 id="einordnung-titel">Ist das eine <span class="ganz">KI-Weiterbildung,</span> ein Kurs oder ein Lehrgang?</h2>
-      <p>Die KI-Manager-Ausbildung ist eine <a href="/praxis/ki-weiterbildung-neben-dem-vollzeitjob/">berufsbegleitende KI-Weiterbildung</a> in Form einer Praxisausbildung. Sie ist kein Hochschullehrgang (CAS) und kein eidgenössischer Fachausweis. Vom Umfang her ist sie ein Kurs über rund drei Monate mit sechs Online-Sessions, in dem du Künstliche Intelligenz an den Abläufen deines eigenen Betriebs einsetzt.</p>
-      <p>Die KI-Manager-Ausbildung schliesst mit dem swissLean-Zertifikat KI-Manager ab. Eidgenössisch geregelt ist in der Schweiz der Fachausweis AI Business Specialist. Wer ECTS-Punkte oder einen eidgenössischen Titel braucht, ist mit einem Hochschullehrgang oder dem Fachausweis besser bedient. Wer ein KI-System will, das danach im eigenen Betrieb läuft, ist hier richtig.</p>
-    </div>
-  </section>
+  <div class="text" id="text">
 
-  <section id="aufbau" class="abschnitt" aria-labelledby="aufbau-titel">
-    <div class="rahmen">
-      <h2 id="aufbau-titel">Wie ist die Ausbildung aufgebaut?</h2>
-      <p>Sechs Sessions online über rund drei Monate. Jede Session dauert zwei bis drei Stunden. Zwischen den Sessions arbeitest du an Aufgaben für deinen eigenen Betrieb.</p>
-      <dl class="eckdaten" data-clarity-unmask="true">
-        <div><dt>Dauer</dt><dd>Rund drei Monate mit sechs Sessions</dd></div>
-        <div><dt>Format</dt><dd>Online, jede Session zwei bis drei Stunden</dd></div>
-        <div><dt>Gruppe</dt><dd>Kleingruppe mit höchstens zehn Teilnehmenden</dd></div>
-        <div><dt>Dazwischen</dt><dd>Aufgaben am eigenen Betrieb und persönlicher Support während der ganzen Ausbildung</dd></div>
-        <div><dt>Beginn</dt><dd><p data-startmonate="1">Start jeden Monat möglich. Die Termine der nächsten Gruppen nennen wir dir im Infogespräch.</p><p>Gruppe auf 10 Teilnehmende begrenzt.</p></dd></div>
-      </dl>
-    </div>
-  </section>
+    <section id="ueberblick" aria-labelledby="t1">
+      <h2 id="t1">Überblick</h2>
+      <div class="satz">
+        <p class="gross">In dieser Ausbildung bekommt deine Firma ihr eigenes <span class="ganz">KI-Betriebssystem</span>. Wir konfigurieren es für deinen Betrieb und liefern es dir aus. Schon nach der ersten Session läuft es bei dir. In rund drei Monaten bauen wir es gemeinsam aus.</p>
 
-  <section id="sessions" class="abschnitt" aria-labelledby="sessions-titel">
-    <div class="rahmen">
-      <h2 id="sessions-titel">Was entsteht in den sechs Sessions?</h2>
-      <p>Die Sessions bauen aufeinander auf. Zuerst steht das Fundament, dann kommen eigene Agenten, Schnittstellen und das Team dazu.</p>
-      <ol class="stufen" role="list">
-        <li value="1"><strong>Sessions eins und zwei: das Fundament.</strong> Du richtest dein eigenes KI-System ein, legst eine geordnete Ablage für dein Firmenwissen an und baust einen ersten Wissens-Agenten. Danach bindest du eine erste Datenquelle aus deinem Betrieb an, die das System nur liest und nicht verändert.</li>
-        <li value="3"><strong>Session drei: eigene Agenten und erste Werkzeuge.</strong> Nach einem festen Ablauf mit Tests baust du eigene Agenten und Fähigkeiten. Die Bausteine arbeiten zusammen, und deine ersten Werkzeuge entstehen.</li>
-        <li value="4"><strong>Session vier: Schnittstellen.</strong> Dein System verbindet sich mit Diensten, die du ohnehin nutzt, und deine Werkzeuge greifen darauf zu.</li>
-        <li value="5"><strong>Session fünf: das Team.</strong> Deine Mitarbeitenden nutzen die Werkzeuge in einem sicheren Rahmen.</li>
-        <li value="6"><strong>Session sechs: Dein System steht auf eigenen Beinen.</strong> Du stellst der Gruppe vor, was du gebaut hast.</li>
-      </ol>
-      <p class="hinweis">Die Themen der einzelnen Sessions entwickeln wir von Gruppe zu Gruppe weiter. Der Weg vom Fundament bis zum eigenen Werkzeug bleibt.</p>
-    </div>
-  </section>
+        <ol class="weg" role="list">
+          <li><p class="wann">Vor dem Start</p><h3>Konfiguriert</h3><p>Wir bereiten dein <span class="ganz">KI-Betriebssystem</span> für deine Firma vor.</p></li>
+          <li class="laeuft"><p class="wann">Nach Session 1</p><h3>Lauffähig</h3><p>Es ist in deinem Betrieb installiert, und du arbeitest damit.</p></li>
+          <li class="laeuft"><p class="wann">Während drei Monaten</p><h3>Ausgebaut</h3><p>Wissen, Werkzeuge, Schnittstellen und dein Team kommen dazu.</p></li>
+          <li class="laeuft"><p class="wann">Zum Schluss</p><h3>Geprüft</h3><p>Audit, Abschlussgespräch und swissLean-Zertifikat <span class="ganz">KI-Manager</span>.</p></li>
+        </ol>
 
-  <section id="stufen" class="abschnitt" aria-labelledby="stufen-titel">
-    <div class="rahmen">
-      <h2 id="stufen-titel">Welche drei Stufen durchläufst du?</h2>
-      <ol class="stufen" role="list">
-        <li><strong>KI-Anwender.</strong> Du baust deine eigene KI-Umgebung auf, arbeitest datenschutzkonform mit KI-Systemen und baust erste eigene Assistenten, die du sicher einsetzt.</li>
-        <li><strong>Agent-Manager.</strong> Du baust KI-Agenten, lässt mehrere davon als Team zusammenarbeiten und bildest eigene Abläufe mit ihnen ab.</li>
-        <li><strong>Feinschliff.</strong> Du schliesst mit einem KI-Betriebssystem im eigenen Betrieb ab, begleitet bis zum Schluss.</li>
-      </ol>
-    </div>
-  </section>
+        <h3>Was ein <span class="ganz">KI-Betriebssystem</span> ist</h3>
+        <p>Ein KI-System in deiner eigenen IT-Umgebung, das dein Firmenwissen, deine Abläufe und deine Regeln kennt. <span class="ganz">KI-Agenten</span> erledigen darin wiederkehrende Aufgaben nach deinen Vorgaben. Heikle Schritte gibst du selbst frei.</p>
 
-  <section id="koennen" class="abschnitt" aria-labelledby="koennen-titel">
-    <div class="rahmen">
-      <h2 id="koennen-titel">Was kannst du am Ende?</h2>
-      <ul class="liste">
-        <li>KI-Werkzeuge für deine eigenen Abläufe bauen, anpassen und weiterentwickeln</li>
-        <li>KI sicher und datenschutzkonform im Betrieb einsetzen</li>
-        <li>Aufgaben an KI-Agenten übergeben, statt jeden Schritt von Hand zu steuern</li>
-        <li>Deine eigene KI-Umgebung aufsetzen und betreiben</li>
-      </ul>
-      <p>Die Ausbildung schliesst mit dem swissLean-Zertifikat KI-Manager ab, nach deinem Umsetzungsprojekt im eigenen Betrieb. Das Werkzeug, das du dafür baust, läuft danach in deinem Betrieb.</p>
-    </div>
-  </section>
+        <h3>Ein Praxisprojekt, kein Theoriekurs</h3>
+        <ul class="ziele" role="list">
+          <li><strong>Dein Betrieb ist das Projekt.</strong> Du arbeitest von der ersten Session an mit deinen eigenen Unterlagen und Abläufen.</li>
+          <li><strong>Du startest mit einem lauffähigen System.</strong> Es ist auf deine Firma eingerichtet, und du baust darauf auf.</li>
+          <li><strong>Wir betreuen dich persönlich,</strong> vom Technik-Check bis zum Abschlussgespräch.</li>
+          <li><strong>Am Schluss stehen Audit und Zertifizierung.</strong> Geprüft wird, was in deinem Betrieb läuft.</li>
+        </ul>
 
-  <section id="leitung" class="abschnitt" aria-labelledby="leitung-titel">
-    <div class="rahmen">
-      <h2 id="leitung-titel">Wer leitet die Ausbildung?</h2>
-      <p>Durch die Sessions führt ein Dozent der Ausbildung. Sandro Bischof leitet mit und kümmert sich um Technik und Einrichtung. Stefan Bischof verantwortet die Inhalte. Beide führen auch die Infogespräche.</p>
-      <div class="personen">
-        <div class="person">
-          <picture class="portrait-rahmen"><source type="image/avif" srcset="/bilder/personen/stefan-bischof-80.avif 1x, /bilder/personen/stefan-bischof-160.avif 2x, /bilder/personen/stefan-bischof-240.avif 3x"><img class="portrait" src="/bilder/personen/stefan-bischof-80.webp" srcset="/bilder/personen/stefan-bischof-80.webp 1x, /bilder/personen/stefan-bischof-160.webp 2x, /bilder/personen/stefan-bischof-240.webp 3x" width="80" height="80" alt="Porträt von Stefan Bischof" loading="lazy" decoding="async"></picture>
-          <p><strong>Stefan Bischof</strong><br>Stellvertretender Geschäftsführer der swissLean AG, verantwortlich für die Inhalte der Ausbildung</p>
+        <h3>Was du danach kannst</h3>
+        <ul class="ziele" role="list">
+          <li>Dein <span class="ganz">KI-Betriebssystem</span> selbst betreiben und weiterentwickeln</li>
+          <li>KI-Werkzeuge für deine Abläufe bauen und anpassen</li>
+          <li>Aufgaben an <span class="ganz">KI-Agenten</span> übergeben</li>
+          <li>KI sicher, datenschutzkonform und mit klaren Rechten im Team einsetzen</li>
+        </ul>
+        <p class="ergebnissatz">Am Schluss läuft mindestens ein Umsetzungsprojekt in deinem Betrieb.</p>
+      </div>
+    </section>
+
+    <section id="zielgruppe" aria-labelledby="t2">
+      <h2 id="t2">Zielgruppe</h2>
+      <div class="satz">
+        <div class="gegenueber">
+          <div>
+            <h3>Die Ausbildung passt zu dir</h3>
+            <p>Du führst ein Schweizer KMU oder arbeitest dort mit und willst wiederkehrende Arbeit mit eigenen KI-Werkzeugen abgeben.</p>
+            <p>Ob du selbst kommst oder jemanden schickst: Die Person muss die Abläufe im Betrieb kennen.</p>
+          </div>
+          <div>
+            <h3>Sie passt nicht zu dir</h3>
+            <p>Du brauchst ECTS-Punkte oder einen eidgenössischen Titel. Dann bist du mit einem Hochschullehrgang oder dem Fachausweis besser bedient.</p>
+            <p>Du kannst zwischen den Sessions keine Zeit einplanen. Dann kommst du nicht zum eigenen Werkzeug.</p>
+          </div>
         </div>
-        <div class="person">
-          <picture class="portrait-rahmen"><source type="image/avif" srcset="/bilder/personen/sandro-bischof-80.avif 1x, /bilder/personen/sandro-bischof-160.avif 2x, /bilder/personen/sandro-bischof-240.avif 3x"><img class="portrait" src="/bilder/personen/sandro-bischof-80.webp" srcset="/bilder/personen/sandro-bischof-80.webp 1x, /bilder/personen/sandro-bischof-160.webp 2x, /bilder/personen/sandro-bischof-240.webp 3x" width="80" height="80" alt="Porträt von Sandro Bischof" loading="lazy" decoding="async"></picture>
-          <p><strong>Sandro Bischof</strong><br>Unternehmensberater bei der swissLean AG, Co-Leitung der Sessions, begleitet die Teilnehmenden bei Technik und Einrichtung</p>
+        <h3 id="branchen">Für alle Branchen</h3>
+        <p>Dein <span class="ganz">KI-Betriebssystem</span> richtet sich nach deinem Betrieb, nicht nach einer Branche. <strong>Fett</strong> gesetzt sind Branchen, aus denen schon Teilnehmende dabei waren oder angemeldet sind, vom Innendienst bis zur Geschäftsleitung.</p>
+        <dl class="branchen">
+          <div><dt>Bau</dt><dd><strong>Hochbau</strong>, <strong>Tiefbau</strong>, Strassenbau, <strong>Holzbau</strong>, <strong>Zimmerei</strong>, <strong>Stahlbau</strong>, <strong>Metallbau</strong>, <strong>Fassadenbau</strong>, <strong>Fensterbau</strong>, <strong>Spenglerei</strong>, Bedachungen, Gerüstbau</dd></div>
+          <div><dt>Ausbau und Einrichtung</dt><dd><strong>Schreinerei</strong>, <strong>Küchenbau</strong>, <strong>Innenausbau</strong>, <strong>Ofenbau</strong>, <strong>Plattenbeläge</strong>, <strong>Naturstein</strong>, <strong>Badsanierung</strong>, Bodenbeläge, Malerei, Gipserei</dd></div>
+          <div><dt>Gebäudetechnik und Energie</dt><dd><strong>Sanitär</strong>, <strong>Heizung</strong>, <strong>Lüftung und Klima</strong>, <strong>Elektroinstallation</strong>, <strong>Photovoltaik</strong>, <strong>Schaltanlagenbau</strong>, Energieversorgung, Hauswartung</dd></div>
+          <div><dt>Garten, Land und Umwelt</dt><dd><strong>Gartenbau</strong>, <strong>Landschaftsbau</strong>, <strong>Bewässerung und Poolbau</strong>, Landwirtschaft, Forstwirtschaft, Entsorgung und Recycling</dd></div>
+          <div><dt>Industrie und Produktion</dt><dd><strong>Maschinenbau</strong>, <strong>Anlagen- und Apparatebau</strong>, <strong>Blechbearbeitung</strong>, <strong>Automation</strong>, Elektronik, Kunststofftechnik, Medizintechnik, Chemie und Pharma, Uhren</dd></div>
+          <div><dt>Lebensmittel und Gewerbe</dt><dd>Bäckerei, Metzgerei, Käserei, Getränke, Textil, Druck, Verpackung</dd></div>
+          <div><dt>Fahrzeuge und Maschinen</dt><dd><strong>Autogewerbe</strong>, <strong>Carrosserie und Spritzwerk</strong>, <strong>Nutzfahrzeuge</strong>, <strong>Landtechnik</strong>, <strong>Baumaschinen</strong>, Zweirad</dd></div>
+          <div><dt>Handel und Logistik</dt><dd><strong>Fachhandel</strong>, <strong>Transport</strong>, <strong>Logistik</strong>, <strong>Lager</strong>, Grosshandel, Detailhandel, Onlinehandel, Kurierdienste, Personenverkehr</dd></div>
+          <div><dt>Planung und Immobilien</dt><dd><strong>Architektur</strong>, <strong>Bauleitung</strong>, <strong>Immobilien</strong>, Ingenieurwesen, Vermessung</dd></div>
+          <div><dt>Treuhand, Recht und Finanzen</dt><dd><strong>Treuhand</strong>, <strong>Wirtschaftsprüfung</strong>, <strong>Steuerberatung</strong>, <strong>Versicherungen</strong>, Banken, Anwaltskanzleien</dd></div>
+          <div><dt>Informatik und Medien</dt><dd><strong>Veranstaltungstechnik</strong>, Informatik, Telekommunikation, Werbung, Grafik, Verlage</dd></div>
+          <div><dt>Gesundheit und Soziales</dt><dd><strong>Gesundheitsförderung</strong>, <strong>Therapie</strong>, Arztpraxen, Zahnarztpraxen, Apotheken, Spitex, Pflegeheime, Kinderbetreuung</dd></div>
+          <div><dt>Gastgewerbe und Tourismus</dt><dd>Restaurants, Hotels, Catering, Reisebüros, Bergbahnen</dd></div>
+          <div><dt>Bildung, Sport und Kultur</dt><dd><strong>Sport- und Kursangebote</strong>, Schulen, Weiterbildung, Kultur, Vereine und Verbände</dd></div>
+          <div><dt>Dienstleistungen</dt><dd><strong>Sicherheitsdienste</strong>, Reinigung, Personalvermittlung, Beratung, Coiffeur, Kosmetik</dd></div>
+          <div><dt>Öffentliche Dienste</dt><dd><strong>Feuerwehr</strong>, Gemeinden, Werkhöfe, Rettungsdienste</dd></div>
+        </dl>
+        <p class="fussnote">Deine Branche steht nicht in der Liste? Im Infogespräch schauen wir an, was in deinem Betrieb möglich ist. <a class="verweis" href="https://bookings.cloud.microsoft/book/Grobanalyse@swiss-lean.ch/s/bb764048-fe34-4ce4-ada8-b9b99915b2b5/" target="_blank" rel="noopener noreferrer" aria-describedby="hinweis-neuer-tab">Infogespräch per Teams</a></p>
+      </div>
+    </section>
+
+    <section id="modulplan" aria-labelledby="t3">
+      <h2 id="t3">Modulplan</h2>
+      <div class="satz">
+        <p>Sechs Sessions, ein durchgehendes Projekt: dein <span class="ganz">KI-Betriebssystem</span>. Nach jeder Session kann es mehr, und du arbeitest im Tagesgeschäft damit weiter.</p>
+        <table class="stufen">
+          <caption>Drei Stufen</caption>
+          <thead><tr><th scope="col">Stufe</th><th scope="col">Was du erreichst</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">KI-Anwender</th><td>Dein <span class="ganz">KI-Betriebssystem</span> läuft, und du arbeitest täglich und datenschutzkonform damit</td></tr>
+            <tr><th scope="row">Agent-Manager</th><td>Du baust eigene Werkzeuge und lässt mehrere <span class="ganz">KI-Agenten</span> zusammenarbeiten</td></tr>
+            <tr><th scope="row">Feinschliff</th><td>Dein Team ist eingebunden, dein System geprüft und bereit für das <span class="ganz">swissLean-Zertifikat</span></td></tr>
+          </tbody>
+        </table>
+
+        <ol class="plan" role="list">
+          <li id="session-1">
+            <h3><span>Session 1</span> <span>Dein <span class="ganz">KI-Betriebssystem</span> läuft</span></h3>
+            <dl>
+              <div><dt>Darum geht es</dt><dd>Wir richten dein <span class="ganz">KI-Betriebssystem</span> in deiner eigenen IT-Umgebung ein, mit <span class="ganz">KI-Agenten</span> und ohne Lizenzkosten für das System.</dd></div>
+              <div><dt>Deine Aufgabe danach</dt><dd>Schliess die geführte Einrichtung ab und arbeite direkt nach der Session im Tagesgeschäft damit.</dd></div>
+              <div class="steht"><dt>Was dann steht</dt><dd><p>Dein <span class="ganz">KI-Betriebssystem</span> ist in deinem Betrieb installiert und lauffähig.</p><p class="nutzen">Ab jetzt nutzt du den <span class="ganz">KI-Hebel</span> in deinen täglichen Aufgaben.</p></dd></div>
+            </dl>
+          </li>
+          <li id="session-2">
+            <h3><span>Session 2</span> <span>Deine <span class="ganz">KI-Wissensdatenbank</span></span></h3>
+            <dl>
+              <div><dt>Darum geht es</dt><dd>Du baust deine <span class="ganz">KI-Wissensdatenbank</span> auf und bindest sie an dein <span class="ganz">KI-Betriebssystem</span> an.</dd></div>
+              <div><dt>Deine Aufgabe danach</dt><dd>Ergänze das Wissen, das dein Betrieb täglich braucht, und stell deinem System eigene Fragen.</dd></div>
+              <div class="steht"><dt>Was dann steht</dt><dd><p>Dein <span class="ganz">KI-Betriebssystem</span> kennt das Wissen deines Betriebs.</p><p class="nutzen">Du fragst dein System, statt in Ordnern und Mails zu suchen.</p></dd></div>
+            </dl>
+          </li>
+          <li id="session-3">
+            <h3><span>Session 3</span> <span>Deine eigenen Werkzeuge</span></h3>
+            <dl>
+              <div><dt>Darum geht es</dt><dd>Du lernst, wie du mit deinem <span class="ganz">KI-Betriebssystem</span> lauffähige und sichere Werkzeuge baust. Die Mechanik dafür ist schon eingebaut und führt dich Schritt für Schritt durch einen sauberen Aufbau.</dd></div>
+              <div><dt>Deine Aufgabe danach</dt><dd>Bau dein erstes Werkzeug fertig und nutze es im Alltag.</dd></div>
+              <div class="steht"><dt>Was dann steht</dt><dd><p>Dein erstes eigenes Werkzeug ist im Einsatz.</p><p class="nutzen">Es nimmt dir wiederkehrende Arbeit ab und passt zu deinem Ablauf. Programmieren musst du dafür nicht können.</p></dd></div>
+            </dl>
+          </li>
+          <li id="session-4">
+            <h3><span>Session 4</span> <span>Alles arbeitet vernetzt</span></h3>
+            <dl>
+              <div><dt>Darum geht es</dt><dd>Du baust Schnittstellen (API) auf und verbindest dein <span class="ganz">KI-Betriebssystem</span> mit Programmen, die du schon nutzt.</dd></div>
+              <div><dt>Deine Aufgabe danach</dt><dd>Nutze deine erste Schnittstelle im Alltag und plane die nächste.</dd></div>
+              <div class="steht"><dt>Was dann steht</dt><dd><p>Deine Agenten und Werkzeuge arbeiten vernetzt zusammen.</p><p class="nutzen">Sie übernehmen Aufgaben und Abläufe über mehrere Prozesse hinweg, und du überträgst weniger von Hand.</p></dd></div>
+            </dl>
+          </li>
+          <li id="session-5">
+            <h3><span>Session 5</span> <span>Dein Team arbeitet mit</span></h3>
+            <dl>
+              <div><dt>Darum geht es</dt><dd>Du baust dein <span class="ganz">KI-Betriebssystem</span> weiter aus und bindest deine Mitarbeitenden an. Du lernst, KI strategisch im Betrieb einzuführen, und verfeinerst dein System mit der swissLean Super-Vision.</dd></div>
+              <div><dt>Deine Aufgabe danach</dt><dd>Leg fest, welches Werkzeug deinem Team zuerst nützt und wer welche Rechte bekommt.</dd></div>
+              <div class="steht"><dt>Was dann steht</dt><dd><p>Deine Mitarbeitenden können die Werkzeuge sicher nutzen, jede Person mit den richtigen Rechten.</p><p class="nutzen">Jetzt arbeitest nicht mehr nur du mit KI, sondern auch dein Team.</p></dd></div>
+            </dl>
+          </li>
+          <li id="session-6">
+            <h3><span>Session 6</span> <span>Feinschliff, Audit und Zertifizierung</span></h3>
+            <dl>
+              <div><dt>Darum geht es</dt><dd>Dein System arbeitet im Betrieb. Jetzt kommen der Feinschliff und das Audit. Danach bereiten wir dein <span class="ganz">swissLean-Zertifikat</span> vor.</dd></div>
+              <div><dt>Deine Aufgabe zum Abschluss</dt><dd>Reich deinen Prüfbericht ein und führe mit uns das Abschlussgespräch.</dd></div>
+              <div class="steht"><dt>Was dann steht</dt><dd><p>Dein <span class="ganz">KI-Betriebssystem</span> ist geprüft, und du erhältst das swissLean-Zertifikat <span class="ganz">KI-Manager</span>.</p><p class="nutzen">Du betreibst dein System selbstständig und entwickelst es nach der Ausbildung weiter.</p></dd></div>
+            </dl>
+          </li>
+        </ol>
+        <p class="fussnote">Die Themen der einzelnen Sessions entwickeln wir von Gruppe zu Gruppe weiter. Der Weg vom Fundament bis zum geprüften <span class="ganz">KI-Betriebssystem</span> bleibt.</p>
+        <p class="zwischenweg"><a class="knopf" href="https://anmeldung.ki-manager-ausbildung.ch/?magnet=kursunterlagen" target="_blank" rel="noopener noreferrer">Kursunterlagen holen</a></p>
+      </div>
+    </section>
+
+    <section id="leitung" aria-labelledby="t4">
+      <h2 id="t4">Leitung</h2>
+      <div class="satz">
+        <p>Durch die Sessions führt ein Dozent der Ausbildung. Für Technik und Inhalte sind Sandro und Stefan Bischof zuständig. Sie sind auch zwischen den Sessions für dich da, und einer von beiden führt das Infogespräch mit dir.</p>
+        <ul class="personen" role="list">
+          <li>
+            <picture><source type="image/avif" srcset="/bilder/personen/sandro-bischof-160.avif 160w, /bilder/personen/sandro-bischof-240.avif 240w" sizes="6rem"><img src="/bilder/personen/sandro-bischof-160.webp" srcset="/bilder/personen/sandro-bischof-160.webp 160w, /bilder/personen/sandro-bischof-240.webp 240w" sizes="6rem" width="160" height="160" alt="Sandro Bischof" loading="lazy" decoding="async"></picture>
+            <div>
+              <h3>Sandro Bischof</h3>
+              <p>Unternehmensberater, swissLean AG</p>
+              <p>Co-Leitung der Sessions, Technik und Einrichtung</p>
+            </div>
+          </li>
+          <li>
+            <picture><source type="image/avif" srcset="/bilder/personen/stefan-bischof-160.avif 160w, /bilder/personen/stefan-bischof-240.avif 240w" sizes="6rem"><img src="/bilder/personen/stefan-bischof-160.webp" srcset="/bilder/personen/stefan-bischof-160.webp 160w, /bilder/personen/stefan-bischof-240.webp 240w" sizes="6rem" width="160" height="160" alt="Stefan Bischof" loading="lazy" decoding="async"></picture>
+            <div>
+              <h3>Stefan Bischof</h3>
+              <p>Stellvertretender Geschäftsführer, swissLean AG</p>
+              <p>Verantwortlich für die Inhalte</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="daten" aria-labelledby="t5" data-clarity-unmask="true">
+      <h2 id="t5">Daten und Ablauf</h2>
+      <div class="satz">
+        <p>Neue Gruppen starten jeden Monat, mit höchstens zehn Teilnehmenden. Die nächsten Starts:</p>
+        <!-- kursstarts:daten -->
+        <ol class="starts" role="list" data-kursstart-liste>
+          <li data-start="2027-01-19" class="zuerst">
+            <p class="start-marke">Start</p>
+            <p class="datum"><span>Dienstag</span> 19.01.2027</p>
+            <p>Dienstags alle zwei Wochen,<br>14:30 bis 17:00 Uhr</p>
+            <p class="bis">Sechste Session am 30.03.2027</p>
+          </li>
+          <li data-start="2027-02-04">
+            <p class="start-marke">Start</p>
+            <p class="datum"><span>Donnerstag</span> 04.02.2027</p>
+            <p>Donnerstags alle zwei Wochen,<br>14:30 bis 17:00 Uhr</p>
+            <p class="bis">Sechste Session am 15.04.2027</p>
+          </li>
+          <li data-start="2027-03-17">
+            <p class="start-marke">Start</p>
+            <p class="datum"><span>Mittwoch</span> 17.03.2027</p>
+            <p>Mittwochs alle zwei Wochen,<br>14:30 bis 17:00 Uhr</p>
+            <p class="bis">Sechste Session am 26.05.2027</p>
+          </li>
+        </ol>
+        <div class="start-detail satz-teil" data-start-detail="2027-01-19">
+          <h3>Start vom 19.01.2027 im Detail</h3>
+          <p>Diese Gruppe trifft sich sechs Mal online, jeweils am Dienstag von 14:30 bis 17:00 Uhr.</p>
+          <figure class="wochenband">
+            <ol aria-hidden="true">
+              <li class="session"><b>1</b><i>3</i></li>
+              <li><b></b><i>4</i></li>
+              <li class="session"><b>2</b><i>5</i></li>
+              <li><b></b><i>6</i></li>
+              <li class="session"><b>3</b><i>7</i></li>
+              <li><b></b><i>8</i></li>
+              <li class="session"><b>4</b><i>9</i></li>
+              <li><b></b><i>10</i></li>
+              <li class="session"><b>5</b><i>11</i></li>
+              <li><b></b><i>12</i></li>
+              <li class="session"><b>6</b><i>13</i></li>
+            </ol>
+            <figcaption>Kalenderwochen 3 bis 13. Hoch gezeichnet sind die sechs Sessions, die erste in Rot.</figcaption>
+          </figure>
+          <table class="termine">
+            <caption>Sessiondaten ab Dienstag, 19.01.2027</caption>
+            <thead><tr><th scope="col">Session</th><th scope="col">Thema</th><th scope="col">Datum</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Dein KI-Betriebssystem läuft</td><td>19.01.2027</td></tr>
+              <tr><td>2</td><td>Deine KI-Wissensdatenbank</td><td>02.02.2027</td></tr>
+              <tr><td>3</td><td>Deine eigenen Werkzeuge</td><td>16.02.2027</td></tr>
+              <tr><td>4</td><td>Alles arbeitet vernetzt</td><td>02.03.2027</td></tr>
+              <tr><td>5</td><td>Dein Team arbeitet mit</td><td>16.03.2027</td></tr>
+              <tr><td>6</td><td>Feinschliff, Audit und Zertifizierung</td><td>30.03.2027</td></tr>
+            </tbody>
+          </table>
         </div>
+        <div class="start-detail satz-teil" data-start-detail="2027-02-04" hidden>
+          <h3>Start vom 04.02.2027 im Detail</h3>
+          <p>Diese Gruppe trifft sich sechs Mal online, jeweils am Donnerstag von 14:30 bis 17:00 Uhr.</p>
+          <figure class="wochenband">
+            <ol aria-hidden="true">
+              <li class="session"><b>1</b><i>5</i></li>
+              <li><b></b><i>6</i></li>
+              <li class="session"><b>2</b><i>7</i></li>
+              <li><b></b><i>8</i></li>
+              <li class="session"><b>3</b><i>9</i></li>
+              <li><b></b><i>10</i></li>
+              <li class="session"><b>4</b><i>11</i></li>
+              <li><b></b><i>12</i></li>
+              <li class="session"><b>5</b><i>13</i></li>
+              <li><b></b><i>14</i></li>
+              <li class="session"><b>6</b><i>15</i></li>
+            </ol>
+            <figcaption>Kalenderwochen 5 bis 15. Hoch gezeichnet sind die sechs Sessions, die erste in Rot.</figcaption>
+          </figure>
+          <table class="termine">
+            <caption>Sessiondaten ab Donnerstag, 04.02.2027</caption>
+            <thead><tr><th scope="col">Session</th><th scope="col">Thema</th><th scope="col">Datum</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Dein KI-Betriebssystem läuft</td><td>04.02.2027</td></tr>
+              <tr><td>2</td><td>Deine KI-Wissensdatenbank</td><td>18.02.2027</td></tr>
+              <tr><td>3</td><td>Deine eigenen Werkzeuge</td><td>04.03.2027</td></tr>
+              <tr><td>4</td><td>Alles arbeitet vernetzt</td><td>18.03.2027</td></tr>
+              <tr><td>5</td><td>Dein Team arbeitet mit</td><td>01.04.2027</td></tr>
+              <tr><td>6</td><td>Feinschliff, Audit und Zertifizierung</td><td>15.04.2027</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="start-detail satz-teil" data-start-detail="2027-03-17" hidden>
+          <h3>Start vom 17.03.2027 im Detail</h3>
+          <p>Diese Gruppe trifft sich sechs Mal online, jeweils am Mittwoch von 14:30 bis 17:00 Uhr.</p>
+          <figure class="wochenband">
+            <ol aria-hidden="true">
+              <li class="session"><b>1</b><i>11</i></li>
+              <li><b></b><i>12</i></li>
+              <li class="session"><b>2</b><i>13</i></li>
+              <li><b></b><i>14</i></li>
+              <li class="session"><b>3</b><i>15</i></li>
+              <li><b></b><i>16</i></li>
+              <li class="session"><b>4</b><i>17</i></li>
+              <li><b></b><i>18</i></li>
+              <li class="session"><b>5</b><i>19</i></li>
+              <li><b></b><i>20</i></li>
+              <li class="session"><b>6</b><i>21</i></li>
+            </ol>
+            <figcaption>Kalenderwochen 11 bis 21. Hoch gezeichnet sind die sechs Sessions, die erste in Rot.</figcaption>
+          </figure>
+          <table class="termine">
+            <caption>Sessiondaten ab Mittwoch, 17.03.2027</caption>
+            <thead><tr><th scope="col">Session</th><th scope="col">Thema</th><th scope="col">Datum</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Dein KI-Betriebssystem läuft</td><td>17.03.2027</td></tr>
+              <tr><td>2</td><td>Deine KI-Wissensdatenbank</td><td>31.03.2027</td></tr>
+              <tr><td>3</td><td>Deine eigenen Werkzeuge</td><td>14.04.2027</td></tr>
+              <tr><td>4</td><td>Alles arbeitet vernetzt</td><td>28.04.2027</td></tr>
+              <tr><td>5</td><td>Dein Team arbeitet mit</td><td>12.05.2027</td></tr>
+              <tr><td>6</td><td>Feinschliff, Audit und Zertifizierung</td><td>26.05.2027</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-start-offen hidden>Die genauen Daten der nächsten Gruppen nennen wir dir im Infogespräch.</p>
+        <!-- /kursstarts:daten -->
+
+        <h3>So läuft es ab</h3>
+        <dl class="zeilen">
+          <div><dt>Vor dem Start</dt><dd>Wir konfigurieren dein <span class="ganz">KI-Betriebssystem</span> und machen mit dir einen Technik-Check online.</dd></div>
+          <div><dt>In den Sessions</dt><dd>Zwei bis drei Stunden online in der Kleingruppe. Du arbeitest an deinem eigenen System.</dd></div>
+          <div><dt>Dazwischen</dt><dd>Aufgaben für deinen eigenen Betrieb, mit persönlichem Support. Plane zwischen den Sessions feste Zeitfenster ein. Wie viel Zeit du brauchst, hängt von deinem Projekt ab.</dd></div>
+          <div><dt>Am Schluss</dt><dd>Audit, Abschlussgespräch und Zertifikat<br><a class="verweis" href="#abschluss">Siehe Abschnitt 7</a></dd></div>
+        </dl>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="passt" class="abschnitt" aria-labelledby="passt-titel">
-    <div class="rahmen">
-      <h2 id="passt-titel">Für wen passt die Ausbildung?</h2>
-      <p>Für Inhaberinnen, Geschäftsführer und Mitarbeitende aus Schweizer KMU, die wiederkehrende Arbeit mit eigenen KI-Werkzeugen abgeben wollen. In den bisherigen Gruppen sassen Leute aus Metallbau, Holz- und Fensterbau, Ofenbau, Gartenbau, Autogewerbe, Landtechnik und Sanitär-Vorfertigung, vom Innendienst bis zur Geschäftsleitung.</p>
-      <div class="zielgruppen">
-        <article class="zielgruppe" aria-labelledby="passt-chefs">
-          <h3 id="passt-chefs">Du führst den Betrieb</h3>
-          <p>Du willst wissen, wo KI in deinem Betrieb Zeit zurückgibt, und jemanden im Team, der es umsetzt. <a href="/fragen/#chefs">Fragen von Chefs</a></p>
-        </article>
-        <article class="zielgruppe" aria-labelledby="passt-mitarbeitende">
-          <h3 id="passt-mitarbeitende">Du arbeitest im Betrieb</h3>
-          <p>Du siehst jeden Tag, wo Zeit verloren geht, und willst selbst etwas bauen. Informatikkenntnisse brauchst du dafür nicht. <a href="/fragen/#mitarbeitende">Fragen von Mitarbeitenden</a></p>
-        </article>
+    <section id="zulassung" aria-labelledby="t6">
+      <h2 id="t6">Zulassung und Technik</h2>
+      <div class="satz">
+        <p>Informatikkenntnisse brauchst du keine. Dein <span class="ganz">KI-Betriebssystem</span> bringen wir mit, dafür zahlst du keine Lizenz. Das hier solltest du zum Start bereit haben:</p>
+        <dl class="zeilen">
+          <div><dt>Rechner</dt><dd>Windows oder macOS</dd></div>
+          <div><dt>KI-Konto</dt><dd>Ein eigenes Konto bei Claude mit der Desktop-App. Das Abo läuft direkt über dich und gehört nicht zu den Kurskosten.</dd></div>
+          <div><dt>Browser</dt><dd>Chrome oder Edge</dd></div>
+          <div><dt>Technik-Check</dt><dd>Vor dem Start gehen wir alles online gemeinsam durch</dd></div>
+        </dl>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="teams" class="abschnitt" aria-labelledby="teams-titel">
-    <div class="rahmen">
-      <h2 id="teams-titel">Können mehrere aus einem Betrieb teilnehmen?</h2>
-      <p>Ja. Mehrere Personen aus demselben Betrieb können gemeinsam teilnehmen und an verschiedenen Abläufen arbeiten. So wird aus der Weiterbildung einer Person eine KI-Schulung für das Team: In Session fünf nutzen deine Mitarbeitenden die Werkzeuge in einem sicheren Rahmen. Die Einzelheiten besprechen wir im Informationsgespräch.</p>
-    </div>
-  </section>
-
-  <section id="geschaeftsleitung" class="abschnitt" aria-labelledby="geschaeftsleitung-titel">
-    <div class="rahmen">
-      <h2 id="geschaeftsleitung-titel">Ist die Ausbildung auch für die Geschäftsleitung?</h2>
-      <p>Ja. In den bisherigen Gruppen sassen Geschäftsleiter neben Leuten aus dem Innendienst. Wer den Betrieb führt, sieht in der Ausbildung selbst, wo Künstliche Intelligenz im eigenen Hauptprozess Zeit zurückgibt, und entscheidet danach aus eigener Erfahrung über den nächsten Schritt. Ob du selbst teilnimmst oder jemanden aus dem Team schickst, klären wir im Infogespräch.</p>
-    </div>
-  </section>
-
-  <section id="technik" class="abschnitt" aria-labelledby="technik-titel">
-    <div class="rahmen">
-      <h2 id="technik-titel">Was brauchst du technisch?</h2>
-      <p>Einen Rechner mit Windows oder macOS, ein eigenes Konto bei Claude, dem KI-Assistenten von Anthropic, mit der Desktop-App, sowie Chrome oder Edge als Browser. Vor dem Start richten wir in einem kurzen Technik-Check online gemeinsam alles ein.</p>
-    </div>
-  </section>
-
-  <section id="kosten" class="abschnitt" aria-labelledby="kosten-titel" data-clarity-unmask="true">
-    <div class="rahmen">
-      <h2 id="kosten-titel">Was kostet die Ausbildung?</h2>
-      <p>Die KI-Manager-Ausbildung kostet CHF 6'490 exkl. MwSt. pro Person (CHF 7'015.70 inkl. 8.1 % MwSt.), Stand Januar 2027.</p>
-      <p>Enthalten sind die sechs Online-Sessions in der Kleingruppe, die Aufgaben für deinen eigenen Betrieb mit persönlichem Support während der ganzen Ausbildung und die Begleitung bis zum KI-Betriebssystem im eigenen Betrieb. Nehmen mehrere Personen aus deinem Betrieb teil, klären wir im Informationsgespräch, was das für die Konditionen bedeutet.</p>
-    </div>
-  </section>
-
-  <section id="gespraech" class="kapitel finale" aria-labelledby="gespraech-titel">
-    <div class="rahmen">
-      <h2 id="gespraech-titel">Finde im Infogespräch heraus, ob die Ausbildung zu deinem Betrieb passt.</h2>
-      <p class="einleitung">Du erzählst, wo in deinem Betrieb Zeit verloren geht. Wir zeigen dir, was andere Betriebe in der Ausbildung dafür gebaut haben, und beantworten deine Fragen. Du buchst direkt im Kalender, bei Stefan oder bei Sandro.</p>
-      <div class="knopfreihe">
-        <a class="knopf" href="https://anmeldung.ki-manager-ausbildung.ch/">Jetzt anmelden</a>
-        <a class="knopf knopf-leise" href="https://bookings.cloud.microsoft/book/Grobanalyse@swiss-lean.ch/s/bb764048-fe34-4ce4-ada8-b9b99915b2b5/" target="_blank" rel="noopener noreferrer" aria-describedby="hinweis-neuer-tab">Infogespräch per Teams buchen</a>
-        <a class="knopf knopf-leise" href="tel:+41554153333">Telefon 055 415 33 33</a>
+    <section id="abschluss" aria-labelledby="t7">
+      <h2 id="t7">Audit und Zertifizierung</h2>
+      <div class="satz">
+        <p class="gross">Du schliesst mit dem <strong>swissLean-Zertifikat KI-Manager</strong> ab. Grundlage ist dein <span class="ganz">KI-Betriebssystem</span>, das im eigenen Betrieb läuft und ein Audit durchlaufen hat.</p>
+        <ol class="schritte" role="list">
+          <li>Dein Umsetzungsprojekt läuft in deinem Betrieb.</li>
+          <li>Du stellst der Gruppe vor, was du gebaut hast.</li>
+          <li>Im Audit prüfst du dein System nach unserer Vorgabe und reichst den Prüfbericht ein.</li>
+          <li>Wir führen mit dir das Abschlussgespräch.</li>
+          <li>Du erhältst dein Zertifikat.</li>
+        </ol>
       </div>
-      <p class="hinweis">"Jetzt anmelden" führt auf die Anmeldeseite. Der Teams-Knopf öffnet den Buchungskalender von Microsoft Bookings in einem neuen Tab. Was dabei mit deinen Angaben geschieht, steht unter <a href="/datenschutz/">Datenschutz</a>.</p>
-    </div>
-  </section>
+    </section>
+
+    <section id="projekte" aria-labelledby="t8">
+      <h2 id="t8">Projekte aus den Betrieben</h2>
+      <div class="satz">
+        <p>Diese Werkzeuge haben Teilnehmende für ihren Betrieb gebaut. Die Zeitangaben sind einzelne Erfahrungen, keine Zusage.</p>
+
+        <div class="projekte">
+          <article>
+            <div class="stimme-clip" data-vimeo-id="1236470859" data-beleg="Trewag" data-clip="planung-trewag"><div class="stimme-video" data-mp4="/videos/planung-trewag.mp4" data-vtt="/videos/planung-trewag.vtt" data-titel="Büro mit KI: Offerte auf eine Ausschreibung in einer Stunde statt in fünf bis sechs"><div class="stimme-bild"><img class="stimme-poster" src="/videos/planung-trewag.avif" width="1280" height="720" alt="Standbild aus dem Videoausschnitt: Ein Mann mit Bart im schwarzen Poloshirt sitzt vor einer Werkstatt und blickt in die Kamera." loading="lazy" decoding="async"></div></div></div>
+            <div>
+              <h3>Ausschreibungen prüfen</h3>
+              <p class="wer">Trewag, Trennwände</p>
+              <p>Das Werkzeug liest Dokumente, vergleicht sie mit AGB und Normen und erstellt das Leistungsverzeichnis.</p>
+              <p class="zeit"><span>Vorher fünf bis sechs Stunden je Ausschreibung</span> <strong>Jetzt etwa eine Stunde, sagt Trewag</strong></p>
+              <blockquote>«Wir haben ein Ausschreibungstool generieren lassen, das uns die ganzen Ausschreibungen lest.»</blockquote>
+            </div>
+          </article>
+
+          <article>
+            <div class="stimme-clip" data-vimeo-id="1226947697" data-beleg="PE Fabrikation" data-clip="werkstatt-pe-fabrikation"><div class="stimme-video" data-mp4="/videos/werkstatt-pe-fabrikation.mp4" data-vtt="/videos/werkstatt-pe-fabrikation.vtt" data-titel="Planung mit KI: Wochenplanung der Teams in 20 Minuten"><div class="stimme-bild"><img class="stimme-poster" src="/videos/werkstatt-pe-fabrikation.avif" width="1280" height="720" alt="Standbild aus dem Videoausschnitt zur Wochenplanung: Ein Mann mit Brille und blauem T-Shirt sitzt in einer Lagerhalle vor einem Stapler und erklärt mit beiden Händen." loading="lazy" decoding="async"></div></div></div>
+            <div>
+              <h3>Wochen planen</h3>
+              <p class="wer">PE Fabrikation</p>
+              <p>Ein Auslastungsprogramm für die Wochenplanung der Teams.</p>
+              <p class="zeit"><span>Vorher fünf bis sechs Stunden</span> <strong>Jetzt 20 Minuten, sagt PE Fabrikation</strong></p>
+              <blockquote>«Die KI-Manager-Ausbildung bei der swissLean würde ich absolut weiterempfehlen.»</blockquote>
+            </div>
+          </article>
+
+          <article>
+            <div class="stimme-clip" data-vimeo-id="1230943689" data-beleg="Freuler AG" data-clip="buero-freuler"><div class="stimme-video" data-mp4="/videos/buero-freuler.mp4" data-vtt="/videos/buero-freuler.vtt" data-titel="Service mit KI: Buchhaltung von zwei Tagen auf einen"><div class="stimme-bild"><img class="stimme-poster" src="/videos/buero-freuler.avif" width="1280" height="720" alt="Standbild aus dem Videoausschnitt: Ein Mann im grauen Poloshirt sitzt in einem Büroraum und erzählt, hinter ihm steht ein Motorrad." loading="lazy" decoding="async"></div></div></div>
+            <div>
+              <h3>Belege und Planung</h3>
+              <p class="wer">Freuler AG, Fahrzeugbau, Carrosserie und Spritzwerk</p>
+              <p>Das Werkzeug sortiert Belege ein und wertet Rechnungen auftragsbezogen aus.</p>
+              <p class="zeit"><span>Planung vorher ein Tag</span> <strong>Heute etwa ein halber Tag, sagt Freuler</strong></p>
+              <blockquote>«Es sind auch Fehler immer passiert und mit der KI habe ich einen super Mittelweg gefunden»</blockquote>
+            </div>
+          </article>
+        </div>
+
+        <details class="weitere">
+          <summary>Drei weitere Projekte: Lager, Baustelle, Projektleitung</summary>
+          <div class="projekte">
+            <article>
+              <div class="stimme-clip" data-vimeo-id="1236497420" data-beleg="Tschabold AG" data-clip="lager-tschabold"><div class="stimme-video" data-mp4="/videos/lager-tschabold.mp4" data-vtt="/videos/lager-tschabold.vtt" data-titel="Lager mit KI: Produktionsplan und Versandliste mit einem Klick"><div class="stimme-bild"><img class="stimme-poster" src="/videos/lager-tschabold.avif" width="1280" height="720" alt="Standbild aus dem Videoausschnitt: Ein Mann in einem blauen Firmenshirt sitzt an einem Holztisch in einem Besprechungsraum." loading="lazy" decoding="async"></div></div></div>
+              <div>
+                <h3>Lager führen</h3>
+                <p class="wer">Tschabold AG</p>
+                <p>Ein Lagerwerkzeug mit Bestellung, Produktionsplan und Versandliste.</p>
+                <p class="zeit"><span>Vorher ein paar Stunden</span> <strong>Jetzt ein Klick, sagt Tschabold</strong></p>
+                <blockquote>«Mein Aha-Moment in der KI-Ausbildung war, dass eigentlich nichts unmöglich ist.»</blockquote>
+              </div>
+            </article>
+            <article>
+              <div class="stimme-clip" data-vimeo-id="1230961402" data-beleg="Tschenett Ofenplatten" data-clip="baustelle-tschenett"><div class="stimme-video" data-mp4="/videos/baustelle-tschenett.mp4" data-vtt="/videos/baustelle-tschenett.vtt" data-titel="Baustelle mit KI: Baustellenblatt vor dem Einsatz auf Knopfdruck"><div class="stimme-bild"><img class="stimme-poster" src="/videos/baustelle-tschenett.avif" width="1280" height="720" alt="Standbild aus dem Videoausschnitt: Ein Mann in einem hellblauen Firmenshirt sitzt vor einem Kaminofen mit Feuer." loading="lazy" decoding="async"></div></div></div>
+              <div>
+                <h3>Baustellenblatt erstellen</h3>
+                <p class="wer">Tschenett</p>
+                <p>Das Baustellenblatt entsteht auf Knopfdruck aus Mails und Notizen, dazu kommt ein E-Mail-Agent.</p>
+                <p class="zeit"><span>Vorher geschätzt eine halbe Stunde</span> <strong>Jetzt eine Minute, sagt Tschenett</strong></p>
+              </div>
+            </article>
+            <article>
+              <div class="stimme-clip" data-vimeo-id="1229877215" data-beleg="Bachofer AG" data-clip="chefetage-bachofer"><div class="stimme-video" data-mp4="/videos/chefetage-bachofer.mp4" data-vtt="/videos/chefetage-bachofer.vtt" data-titel="Chefetage mit KI: Leitstände und Cockpits, selbst gebaut"><div class="stimme-bild"><img class="stimme-poster" src="/videos/chefetage-bachofer.avif" width="1280" height="720" alt="Standbild aus dem Videoausschnitt: Ein Mann im dunklen Hemd sitzt in einer Ausstellung mit Metallbauelementen." loading="lazy" decoding="async"></div></div></div>
+              <div>
+                <h3>Projekte leiten</h3>
+                <p class="wer">Bachofer AG</p>
+                <p>Leitstand, Lieferscheine, Bestellungen und ein Cockpit für Projektleiter.</p>
+                <p class="zeit"><strong>Geschätzt 20 bis 30 Prozent schneller, sagt Bachofer</strong></p>
+                <blockquote>«Mein Aha-Moment in der Ausbildung war, zu erleben, was heute überhaupt möglich ist.»</blockquote>
+              </div>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="fragen" aria-labelledby="t9">
+      <h2 id="t9">Fragen</h2>
+      <div class="satz fragen">
+        <details>
+          <summary>Ich komme nicht aus der Informatik. Geht das?</summary>
+          <p>Ja. Mehrere Teilnehmende kommen auch nicht aus der Informatik, und sie bauen ihre Werkzeuge selbst.</p>
+        </details>
+        <details>
+          <summary>Ich habe wenig Zeit. Reicht das?</summary>
+          <p>Zeitmangel nennen Teilnehmende als eine der Hürden. Plane zwischen den Sessions feste Zeitfenster ein. Ohne sie kommst du nicht zum eigenen Werkzeug.</p>
+        </details>
+        <details>
+          <summary>Passt die Ausbildung zu meiner Branche?</summary>
+          <p>Ja, wenn es in deinem Betrieb wiederkehrende Arbeit gibt. Bisher waren zum Beispiel Bau, Handwerk, Industrie, Planung, Logistik, Treuhand und Gesundheit vertreten. <a class="verweis" href="#branchen">Alle Branchen ansehen</a></p>
+        </details>
+        <details>
+          <summary>Was kostet das KI-Betriebssystem im Betrieb?</summary>
+          <p>Für das <span class="ganz">KI-Betriebssystem</span> zahlst du keine Lizenz. Du brauchst ein eigenes Abo bei Claude, das direkt über dich läuft.</p>
+        </details>
+        <details>
+          <summary>Soll ich selbst gehen oder jemanden schicken?</summary>
+          <p>Beides geht. Die Person muss die Abläufe kennen.</p>
+        </details>
+        <details id="teams">
+          <summary>Können mehrere aus unserem Betrieb teilnehmen?</summary>
+          <p>Ja. Mehrere Personen aus demselben Betrieb können gemeinsam teilnehmen und an verschiedenen Abläufen arbeiten. So wird aus der Weiterbildung einer Person eine KI-Schulung für das Team. Die Konditionen besprechen wir im Infogespräch.</p>
+        </details>
+        <details id="einordnung">
+          <summary>Ist das eine KI-Weiterbildung, ein Kurs oder ein Lehrgang?</summary>
+          <p>Die KI-Manager-Ausbildung ist eine <a href="/praxis/ki-weiterbildung-neben-dem-vollzeitjob/">berufsbegleitende KI-Weiterbildung</a> in Form einer Praxisausbildung. Sie ist kein Hochschullehrgang (CAS) und kein eidgenössischer Fachausweis. Vom Umfang her ist sie ein Kurs über rund drei Monate mit sechs Online-Sessions, in dem du Künstliche Intelligenz an den Abläufen deines eigenen Betriebs einsetzt.</p>
+          <p>Die KI-Manager-Ausbildung schliesst mit dem swissLean-Zertifikat KI-Manager ab. Eidgenössisch geregelt ist in der Schweiz der Fachausweis AI Business Specialist. Wer ein KI-System will, das danach im eigenen Betrieb läuft, ist hier richtig.</p>
+        </details>
+        <details>
+          <summary>Zahlt mein Arbeitgeber die Ausbildung?</summary>
+          <p>Das vereinbarst du mit ihm. Fragen zu den Steuern klärt die Steuerverwaltung oder deine Treuhandstelle.</p>
+        </details>
+        <details>
+          <summary>Wie steht es um den Datenschutz?</summary>
+          <p>Der Datenschutz gehört ab der ersten Stufe zur Ausbildung.</p>
+        </details>
+        <p class="alle-fragen"><a class="verweis" href="/fragen/">Alle Fragen und Antworten</a></p>
+      </div>
+    </section>
+
+    <section id="kosten" aria-labelledby="t10" data-clarity-unmask="true">
+      <h2 id="t10">Leistungen und Kosten</h2>
+      <div class="satz">
+        <div class="kostenblatt">
+          <div class="enthalten">
+            <h3>Enthalten</h3>
+            <ul role="list">
+              <li>Dein <span class="ganz">KI-Betriebssystem</span>, für deine Firma konfiguriert und ausgeliefert</li>
+              <li>Technik-Check vor dem Start</li>
+              <li>Sechs Online-Sessions in der Kleingruppe</li>
+              <li>Aufgaben für deinen Betrieb, mit persönlichem Support während der ganzen Ausbildung</li>
+              <li>Audit, Abschlussgespräch und swissLean-Zertifikat <span class="ganz">KI-Manager</span></li>
+            </ul>
+          </div>
+          <div class="betrag">
+            <h3>Kosten pro Person</h3>
+            <p class="summe-wort">Die Kosten stehen in den Kursunterlagen und offen auf der <a href="https://anmeldung.ki-manager-ausbildung.ch/#eckdaten" target="_blank" rel="noopener noreferrer">Anmeldeseite</a> unter «Auf einen Blick», dort ohne Formular.</p>
+            <p><a class="knopf" href="https://anmeldung.ki-manager-ausbildung.ch/?magnet=kursunterlagen" target="_blank" rel="noopener noreferrer">Kursunterlagen holen</a></p>
+            <p><a class="verweis" href="https://bookings.cloud.microsoft/book/Grobanalyse@swiss-lean.ch/s/bb764048-fe34-4ce4-ada8-b9b99915b2b5/" target="_blank" rel="noopener noreferrer" aria-describedby="hinweis-neuer-tab">Infogespräch per Teams</a></p>
+          </div>
+        </div>
+        <p>Kommt ihr zu mehreren aus demselben Betrieb, besprechen wir die Konditionen im Infogespräch.</p>
+      </div>
+    </section>
+
+    <section id="unterlagen" aria-labelledby="t11">
+      <h2 id="t11">Kursunterlagen</h2>
+      <div class="satz">
+        <p class="gross">Die Kursunterlagen gehen weiter als diese Seite. Auf 24 Seiten findest du die ganze Ausbildung und einen Leitfaden zu KI-Strategie und <span class="ganz">KI-Betriebssystem</span> 2027, der dir auch nützt, wenn du dich nicht anmeldest.</p>
+        <figure class="heft">
+          <div>
+            <img src="/bilder/ausbildung/kursunterlagen-titel-320.avif" srcset="/bilder/ausbildung/kursunterlagen-titel-320.avif 320w, /bilder/ausbildung/kursunterlagen-titel-640.avif 640w" sizes="(min-width: 48rem) 13rem, 29vw" width="640" height="906" alt="Titelseite der Kursunterlagen 2027" loading="lazy" decoding="async">
+            <img src="/bilder/ausbildung/kursunterlagen-aufbau-320.avif" srcset="/bilder/ausbildung/kursunterlagen-aufbau-320.avif 320w, /bilder/ausbildung/kursunterlagen-aufbau-640.avif 640w" sizes="(min-width: 48rem) 13rem, 29vw" width="640" height="906" alt="Seite 5: Aufbau eines KI-Betriebssystems in vier Schichten" loading="lazy" decoding="async">
+            <img src="/bilder/ausbildung/kursunterlagen-blatt-320.avif" srcset="/bilder/ausbildung/kursunterlagen-blatt-320.avif 320w, /bilder/ausbildung/kursunterlagen-blatt-640.avif 640w" sizes="(min-width: 48rem) 13rem, 29vw" width="640" height="906" alt="Seite 8: Arbeitsblatt, welcher Ablauf zuerst kommt" loading="lazy" decoding="async">
+          </div>
+          <figcaption>Titelseite, Aufbau eines <span class="ganz">KI-Betriebssystems</span> und das erste von vier Arbeitsblättern</figcaption>
+        </figure>
+        <ul class="ziele" role="list">
+          <li><strong>Das <span class="ganz">KI-Betriebssystem</span> 2027:</strong> Aufbau, eine Arbeitswoche damit und wie du vom Anbieter unabhängig bleibst</li>
+          <li><strong>Deine KI-Strategie auf vier Blättern,</strong> zum Ausfüllen: erster Ablauf, Rechnung, Rollen und Daten, Fahrplan</li>
+          <li><strong>Umsetzungslehrgang oder Hochschullehrgang:</strong> der Vergleich und acht Fragen an jeden Anbieter</li>
+          <li><strong>24 Fragen vor der Anmeldung,</strong> ausführlich beantwortet: Betrieb, Programme, Daten, Zeit und Team</li>
+          <li><strong>Die Ausbildung im Einzelnen:</strong> Modulplan, alle Daten, Leistungen und Kosten</li>
+        </ul>
+        <p>Du füllst ein kurzes Formular aus und lädst das PDF gleich danach herunter.</p>
+        <p class="bestellung"><a class="knopf" href="https://anmeldung.ki-manager-ausbildung.ch/?magnet=kursunterlagen" target="_blank" rel="noopener noreferrer">Kursunterlagen herunterladen</a></p>
+        <h3 id="gespraech">Lieber direkt reden oder gleich anmelden</h3>
+        <dl class="zeilen kontakt">
+          <div><dt>Infogespräch</dt><dd><a class="verweis" href="https://bookings.cloud.microsoft/book/Grobanalyse@swiss-lean.ch/s/bb764048-fe34-4ce4-ada8-b9b99915b2b5/" target="_blank" rel="noopener noreferrer" aria-describedby="hinweis-neuer-tab">Termin per Teams wählen</a><span class="zusatz">Bei Stefan oder Sandro</span></dd></div>
+          <div><dt>Telefon</dt><dd><a class="verweis" href="tel:+41554153333">055 415 33 33</a></dd></div>
+          <div><dt>Anmeldung</dt><dd><a class="verweis" href="https://anmeldung.ki-manager-ausbildung.ch/">Zum Anmeldeformular</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <p class="stand-text">Stand: <time datetime="2026-12-28">28.12.2026</time></p>
+  </div>
 
 </main>
 

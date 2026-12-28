@@ -7,6 +7,9 @@
 //   Ankunft noch so lange, bis rund 400 ms Ruhe ist. So wird kein Halt übersprungen.
 // - Gegenrichtung, Berührung, Mausklick (auch auf die Bildlaufleiste) und jede Taste brechen die Fahrt sofort ab.
 // - Nur im Bereich der Fahrt, vom Seitenanfang bis zum Ende der Finalfahrt. Darunter scrollt alles normal.
+// - Passt die Startkarte nicht ganz auf den ersten Bildschirm (Handy, niedriges Querformat, grosse Schrift), scrollt
+//   der Startabschnitt zuerst normal, bis Karte, Vertrauensfeld und Hausgrafik gelesen sind. Erst dort beginnt die
+//   Fahrt. Sonst wären Fakten und Knöpfe unter dem Rand nicht erreichbar.
 // - Keine Gleitfahrt bei reduzierter Bewegung, im ruhigen Modus der Bühne und wenn der Fokus in einem
 //   Formularfeld oder Video steckt. Sprungmarken und Tabulator bleiben unberührt.
 //
@@ -66,6 +69,28 @@ export function zielHalt(y, halte, richtung, tol) {
   return null;
 }
 
+// Liegt y noch im Startabschnitt, den man zuerst liest? Dann scrollt die Seite normal, in beide Richtungen.
+// leseEnde: Scrolllage, an der er ganz gelesen ist; 0, wenn die Startkarte ganz auf den ersten Bildschirm passt.
+// spiel: So weit hinter dem Ende scrollt eine Geste nach oben noch normal. Ein Radschritt reicht oft über das Ende
+// hinaus; ohne Spiel spränge die nächste Geste nach oben an den Seitenanfang statt zurück in die Karte.
+export function liestStart(y, leseEnde, richtung, tol, spiel = tol) {
+  if (leseEnde <= tol) return false;
+  return richtung > 0 ? y < leseEnde - tol : y <= leseEnde + spiel;
+}
+
+// Freie Höhe unter der Startkarte bis zur festen Leiste, ab der sie als ganz sichtbar gilt.
+const LESE_RAND = 4;
+function misstLeseEnde() {
+  const karte = document.querySelector('#start > .hero-text');
+  if (!karte) return 0;
+  const leiste = document.querySelector('.buchen-leiste');
+  const frei = window.innerHeight - (leiste ? leiste.offsetHeight : 0);
+  const unten = (el) => el.getBoundingClientRect().bottom + window.scrollY;
+  if (unten(karte) <= frei + LESE_RAND) return 0;
+  const teile = [karte, ...document.querySelectorAll('#start > .hero-vertrauen, #start > .hausgrafik')].filter((el) => el.offsetHeight);
+  return Math.max(0, Math.max(...teile.map(unten)) + 12 - frei);
+}
+
 const FORMULAR = 'input, textarea, select, video, audio, [contenteditable]:not([contenteditable="false"])';
 // Tasten, die auf diesen Elementen etwas anderes tun als scrollen (Leertaste drückt einen Knopf, klappt auf).
 const BEDIENELEMENT = `${FORMULAR}, button, summary`;
@@ -81,7 +106,8 @@ function tastenRichtung(e) {
 //   halte(): Scrolllagen der Halte, aufsteigend, das letzte Element ist das Ende der Fahrt
 //   ruhig(): true, wenn die Bühne im ruhigen Modus läuft
 //   beimWechsel(laeuft): wird beim Start und beim Ende jeder Fahrt aufgerufen
-export function starteGleitfahrt({ vorbereiten, halte, ruhig = () => false, beimWechsel = () => {} } = {}) {
+//   leseEnde(): Scrolllage, bis zu der der Startabschnitt normal scrollt (0: Fahrt ab der ersten Geste)
+export function starteGleitfahrt({ vorbereiten, halte, ruhig = () => false, beimWechsel = () => {}, leseEnde = misstLeseEnde } = {}) {
   const html = document.documentElement;
   const reduziert = window.matchMedia('(prefers-reduced-motion: reduce)');
   let bereit = false;
@@ -92,6 +118,7 @@ export function starteGleitfahrt({ vorbereiten, halte, ruhig = () => false, beim
   let finger = null; // { y, seit, entscheid: null | 'gleiten' | 'normal' }
 
   const gesperrt = () => aus || reduziert.matches || (bereit && ruhig());
+  const liest = (r) => liestStart(window.scrollY, leseEnde(), r, haltToleranz(window.innerHeight), window.innerHeight / 2);
   const imFeld = (el, auswahl) => !!(el && el.closest && el.closest(auswahl));
 
   function ankunft() {
@@ -140,7 +167,7 @@ export function starteGleitfahrt({ vorbereiten, halte, ruhig = () => false, beim
 
   // Eine Absicht in Richtung r. Liefert true, wenn das Ereignis nicht normal scrollen soll.
   function absicht(r, seit = performance.now()) {
-    if (gesperrt()) return false;
+    if (gesperrt() || liest(r)) return false;
     if (!bereit) {
       // Erste Eingabe am Seitenanfang: Bühne starten, dann fahren. Bis dahin steht die Seite.
       if (wartet) return true;
@@ -203,7 +230,7 @@ export function starteGleitfahrt({ vorbereiten, halte, ruhig = () => false, beim
     const weg = finger.y - e.touches[0].clientY; // positiv: Finger nach oben, Seite nach unten
     if (weg === 0) return;
     const r = Math.sign(weg);
-    if (gesperrt() || imFeld(document.activeElement, FORMULAR) || (bereit && zielHalt(window.scrollY, halte(), r, haltToleranz(window.innerHeight)) === null)) {
+    if (gesperrt() || imFeld(document.activeElement, FORMULAR) || liest(r) || (bereit && zielHalt(window.scrollY, halte(), r, haltToleranz(window.innerHeight)) === null)) {
       finger.entscheid = 'normal';
       return;
     }
