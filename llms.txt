@@ -2,7 +2,7 @@
 
 > Praxislehrgang für Schweizer KMU: Die Firma bekommt ihr eigenes KI-Betriebssystem, das nach der ersten Session im Betrieb läuft. In rund drei Monaten und sechs Online-Sessions baut eine Person aus dem Betrieb es mit eigenen KI-Werkzeugen, KI-Agenten und Schnittstellen aus. Anbieterin ist die swissLean AG in Pfäffikon SZ. Sie begleitet KMU mit Prozessanalyse, Lean Management, Automatisierung und KI.
 
-Stand: 29.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sind belegt oder als Erfahrungswert bzw. Einschätzung der swissLean AG gekennzeichnet, Angaben von Teilnehmenden sind als ihre eigenen Angaben ausgewiesen.
+Stand: 30.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sind belegt oder als Erfahrungswert bzw. Einschätzung der swissLean AG gekennzeichnet, Angaben von Teilnehmenden sind als ihre eigenen Angaben ausgewiesen.
 
 ## Ausbildung
 
@@ -47,6 +47,7 @@ Stand: 29.12.2026. Alle Inhalte auf Deutsch (Schweiz). Zahlen auf den Seiten sin
 - [Tipps](https://ki-manager-ausbildung.ch/praxis/tipps/): Tipps für den Einsatz von KI im Schweizer KMU: kurze, belegte Antworten auf eine konkrete Frage aus dem Alltag, ohne Bauanleitung und ohne Fachjargon.
 - [Fragen aus dem Kurs](https://ki-manager-ausbildung.ch/praxis/fragen-aus-dem-kurs/): Fragen aus dem Kurs: was Teilnehmende der KI-Manager-Ausbildung während der Sessions gefragt haben und welche Antworten sich in der Praxis bewährt haben.
 - [Zahlen](https://ki-manager-ausbildung.ch/praxis/zahlen/): Zahlen aus der Praxis: belegte Vorher-Nachher-Werte aus Schweizer KMU, die mit eigenen KI-Werkzeugen Zeit im Hauptprozess zurückgewonnen haben.
+- [KI-Kurs für Anfänger: so findest du den passenden Einstieg](https://ki-manager-ausbildung.ch/praxis/ki-kurs-anfaenger/): Welcher KI-Kurs für Anfänger passt zu dir? Fünf Kursformen in der Schweiz vom Gratisvideo bis zum Hochschullehrgang, sechs Prüffragen, ein typischer Fehler.
 - [KI im KMU: Beispiele aus Schweizer Betrieben](https://ki-manager-ausbildung.ch/praxis/ki-im-kmu-beispiele/): Beispiele für KI im KMU aus acht Schweizer Betrieben: Offerte, Planung, Rechnung, Datenzugriff. Was gebaut wurde, was es brachte und was vorher geklärt war.
 - [Was ist ein KI-Agent im Unterschied zum Chatbot?](https://ki-manager-ausbildung.ch/praxis/was-ist-ein-ki-agent/): Was ein KI-Agent ist, wie er sich von Chatbot und Automatisierung unterscheidet und was er im Schweizer KMU kann. Mit Beispielen, Stand Dezember 2026.
 - [Was kostet KI im KMU? Die fünf Kostenblöcke](https://ki-manager-ausbildung.ch/praxis/was-kostet-ki-im-kmu/): Was kostet KI im Schweizer KMU? Die fünf Kostenblöcke von der Lizenz bis zur Pflege, die Preismodelle und wie du den Nutzen in Stunden gegenrechnest.
