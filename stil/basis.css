@@ -1,3009 +1,2443 @@
-/* Basis der KIMA-Seiten: hell als Standard, dunkel auf Wunsch, eine Leuchtfarbe, ohne JavaScript vollständig.
-   Auch die Kamerafahrt der Startseite ist hell: heller Schleier über den Bildern, weisse Karten, dunkle Schrift.
-   Die Nachtbühne gilt nur im Modus «dunkel» (Bühnenanker unten).
-   Spätere Ebenen (buehne.css) legen Bildebenen und Bewegung darüber. Hier steht nur Ruhe. */
-
 @font-face {
-  font-family: 'Montserrat';
-  src: url('../schrift/montserrat-var.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
+font-family: 'Montserrat';
+src: url('../schrift/montserrat-var.woff2') format('woff2');
+font-weight: 100 900;
+font-style: normal;
+font-display: swap;
 }
-
 @font-face {
-  font-family: 'KIMA Text';
-  src: url('../schrift/sourcesans-var.woff2') format('woff2');
-  font-weight: 200 900;
-  font-style: normal;
-  font-display: swap;
+font-family: 'KIMA Text';
+src: url('../schrift/sourcesans-var.woff2') format('woff2');
+font-weight: 200 900;
+font-style: normal;
+font-display: swap;
 }
-
-/* Ersatzschriften für die Zeit, bis die Hausschriften geladen sind: Arial, auf deren mittlere Zeichenbreite
-   angeglichen (gemessen an deutschem Seitentext, normal und fett). So bricht der Text vor und nach dem Wechsel
-   gleich um und nichts verschiebt sich, auch wenn eine reine Textseite schon vor den Schriften zeichnet. */
 @font-face {
-  font-family: 'Montserrat Ersatz';
-  src: local('Arial'), local('ArialMT');
-  font-weight: 100 599;
-  size-adjust: 113.07%;
-  ascent-override: 85.61%;
-  descent-override: 22.2%;
-  line-gap-override: 0%;
+font-family: 'Montserrat Ersatz';
+src: local('Arial'), local('ArialMT');
+font-weight: 100 599;
+size-adjust: 113.07%;
+ascent-override: 85.61%;
+descent-override: 22.2%;
+line-gap-override: 0%;
 }
-
 @font-face {
-  font-family: 'Montserrat Ersatz';
-  src: local('Arial Bold'), local('Arial-BoldMT');
-  font-weight: 600 900;
-  size-adjust: 110.55%;
-  ascent-override: 87.56%;
-  descent-override: 22.7%;
-  line-gap-override: 0%;
+font-family: 'Montserrat Ersatz';
+src: local('Arial Bold'), local('Arial-BoldMT');
+font-weight: 600 900;
+size-adjust: 110.55%;
+ascent-override: 87.56%;
+descent-override: 22.7%;
+line-gap-override: 0%;
 }
-
 @font-face {
-  font-family: 'KIMA Text Ersatz';
-  src: local('Arial'), local('ArialMT');
-  font-weight: 100 599;
-  size-adjust: 92.93%;
-  ascent-override: 110.19%;
-  descent-override: 43.04%;
-  line-gap-override: 0%;
+font-family: 'KIMA Text Ersatz';
+src: local('Arial'), local('ArialMT');
+font-weight: 100 599;
+size-adjust: 92.93%;
+ascent-override: 110.19%;
+descent-override: 43.04%;
+line-gap-override: 0%;
 }
-
 @font-face {
-  font-family: 'KIMA Text Ersatz';
-  src: local('Arial Bold'), local('Arial-BoldMT');
-  font-weight: 600 900;
-  size-adjust: 91.68%;
-  ascent-override: 111.69%;
-  descent-override: 43.63%;
-  line-gap-override: 0%;
+font-family: 'KIMA Text Ersatz';
+src: local('Arial Bold'), local('Arial-BoldMT');
+font-weight: 600 900;
+size-adjust: 91.68%;
+ascent-override: 111.69%;
+descent-override: 43.63%;
+line-gap-override: 0%;
 }
-
-/* ---------- Farbmodus: die einzige Tokenquelle aller Seiten ----------
-   Hell A «Alpenglühen» gilt für alle Besucher, auch bei dunkler Systemeinstellung und ohne JavaScript.
-   Dunkel «Blaue Stunde» gilt nur mit html[data-farbmodus="dunkel"] (Umschalter im Kopf, skript/farbmodus.js);
-   der Selektor (0,1,1) schlägt jeden :root-Block, auch in später geladenen Stilen.
-   Abgeleitete Tokens (var(...) auf andere Tokens) stehen nur in :root und folgen dem Modus von selbst. Eine andere
-   helle Fassung (etwa Hell B «Planpapier», Kopf und Fuss in Tusche) setzt nur Werte in diesem Block, nie Regeln.
-   Die Kamerafahrt der Startseite liest im hellen Modus dieselben Werte, im dunklen die Nachtpalette (Bühnenanker). */
-
 :root {
-  --schrift-titel: 'Montserrat', 'Montserrat Ersatz', system-ui, sans-serif;
-  --schrift-text: 'KIMA Text', 'KIMA Text Ersatz', system-ui, sans-serif;
-  --breite: 72rem;
-  --rand: clamp(1.125rem, 4vw, 2.5rem);
-  /* Eckenradius aller Kacheln und Karten, ein Mass für R2 und die erhabenen Kacheln */
-  --kachel-radius: 4px;
-
-  /* Hell A «Alpenglühen»: Schnee, Morgenrot und Schieferblau aus dem Startbild */
-  color-scheme: light;
-  --buehne: #FBF7F2;
-  --buehne-2: #FFFFFF;
-  --flaeche-3: #F5ECE1;
-  --linie: #E3D5C4;
-  --text: #1A2332;
-  --text-leise: #4E5A6B;
-  --akzent: #CC3300;
-  --akzent-dunkel: #A82A00;
-  --akzent-hell: #B02C00;
-  --akzent-zier: #FF7A45;
-  --akzent-zier-2: #F2A35E;
-  --auf-akzent: #FFFFFF;
-  --schein: rgba(255, 122, 69, 0.16);
-  /* Karten im Magazinstil (Ausbildung und Praxis): Fläche mit leichtem Verlauf und Tiefe */
-  --karte-grund: #FFFFFF linear-gradient(180deg, #FFFFFF 0%, #FFFCF8 100%);
-  --karte-tiefe: var(--lichtkante), var(--hebung-1);
-  --karte-tiefe-hoch: var(--lichtkante), var(--hebung-2);
-  --karte-hover-rand: rgba(255, 122, 69, 0.55);
-  /* Erhabene Kacheln: Fläche, feiner Rand, Lichtkante oben, gestufte Schatten */
-  --kachel-flaeche: linear-gradient(180deg, #FFFFFF 0%, #FFFCF8 100%);
-  --kachel-rand: rgba(120, 80, 40, 0.11);
-  --kachel-glut: rgba(255, 122, 69, 0.1);
-  --lichtkante: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --hebung-1: 0 1px 1px rgba(74, 44, 20, 0.05), 0 2px 6px rgba(74, 44, 20, 0.06), 0 12px 26px -14px rgba(74, 44, 20, 0.22);
-  --hebung-2: 0 2px 3px rgba(74, 44, 20, 0.06), 0 14px 26px -10px rgba(74, 44, 20, 0.2), 0 30px 56px -22px rgba(170, 60, 10, 0.3);
-  /* Praxis: Rubrikfarben und Bildplatz der Karten */
-  --rubrik-kurs: var(--akzent-zier);
-  --rubrik-zahlen: var(--akzent-zier-2);
-  --bild-platz: #F5ECE1;
-  /* Kopf und Fuss mit eigenen Tokens: im Kopf und im Fuss auf die allgemeinen Tokens gelegt */
-  --kopf-grund: #FFFFFF;
-  --kopf-rand: #EADBC9;
-  --kopf-text: var(--text);
-  --kopf-text-leise: var(--text-leise);
-  --kopf-linie: var(--linie);
-  --kopf-flaeche: var(--buehne-2);
-  --kopf-akzent: var(--akzent-hell);
-  --logo-weiss: none;
-  --logo-schwarz: block;
-  --fuss-grund: #F3E8DB;
-  --fuss-text: var(--text);
-  --fuss-text-leise: var(--text-leise);
-  --fuss-linie: var(--linie);
-  --fuss-akzent: var(--akzent-hell);
-  /* Morgenrot-Streifen oben, getönte Bänder, Glut-Bänder */
-  --streifen: linear-gradient(90deg, #CC3300 0%, #FF7A45 55%, #F2B37A 100%);
-  --band-1: #F5ECE1;
-  --band-morgen: #FCEADF;
-  --band-schiefer: #E6EDF5;
-  --glut-1: #A82A00;
-  --glut-2: #CC3300;
-  --glut-licht: rgba(255, 128, 72, 0.5);
-  --glut-berg: rgba(255, 255, 255, 0.1);
-  /* Flächen über Inhalt: Stimmen, feste Leiste, Schatten von Tafel, Banner und Wand, Schleier hinter der Wand */
-  --stimme-grund: rgba(255, 252, 248, 0.93);
-  --leiste-grund: rgba(255, 252, 248, 0.96);
-  --schatten-weich: rgba(74, 44, 20, 0.18);
-  --wall-schleier: rgba(40, 30, 20, 0.45);
-  --schalter-rand: #8C7A66;
-  /* Menü und helle Flächen der Leistungen (vorher in leistungen.css und im Menüteil dieser Datei) */
-  --menue-grund: #FFFFFF;
-  --menue-text: #1A2332;
-  --menue-akzent: #A82A00;
-  --kachel-grund: #F5ECE1;
-  --hell-1: #FBF7F2;
-  --hell-weiss: #FFFFFF;
-  --hell-text: #1A2332;
-  --hell-leise: #4E5A6B;
-  --hell-linie: #E3D5C4;
-  --akzent-text: #A82A00;
-  --knopf-hell-rand: var(--hell-linie);
-  /* Grund hinter den freigestellten Objektbildern (Kopf der Leistungsseiten, Objekt-Auftritt der Startseite): gleich
-     ihrem gemessenen Bildrand, damit Bild und Fläche nahtlos ineinander gehen, auch während das Objekt sich dreht.
-     Fest an die Bilder gebunden, nicht an die Fassung (ein Test misst den Bildrand). */
-  --objekt-grund: #EEEEED;
-  --licht-an-verlauf: radial-gradient(55% 45% at 50% 62%, rgba(204, 51, 0, 0.1), transparent 100%),
-    linear-gradient(180deg, var(--buehne) 0%, var(--objekt-grund) 100%);
-  /* Kamerafahrt hell: Schleier über jedem Bild der Fahrt, deckende weisse Karten, Rand und Schatten der
-     Tafel. Der Schleier ist eine halbtransparente Fläche, kein Filter, damit das Scrollen leicht bleibt. Er hellt die
-     schwarzen Weltraumbilder auf, ohne das Motiv zu verlieren. Text steht nie auf dem Bild, immer auf --karte. */
-  --karte: #FFFFFF;
-  --karte-schatten: var(--hebung-2);
-  --karte-kante: rgba(120, 80, 40, 0.14);
-  --fahrt-schleier: linear-gradient(180deg, rgba(255, 250, 244, 0.6) 0%, rgba(255, 246, 236, 0.5) 100%);
-  /* Zweiter Schleier für die dunklen Bilder: ab dem Verlassen der Atmosphäre und im Finale (buehne.css). */
-  --fahrt-schleier-all: rgba(255, 249, 242, 0.48);
-  --fahrt-ende: rgba(251, 247, 242, 0);
-  /* Bildband ohne Bühne und Finale: derselbe Schleier, unten läuft das Bild in den Seitengrund aus. */
-  --band-schleier: linear-gradient(180deg, rgba(251, 247, 242, 0) 55%, #FBF7F2 100%), var(--fahrt-schleier);
-  --start-schleier: var(--fahrt-schleier);
-  --balken-grund: #EADBC9;
-  --balken-schein: none;
-  /* Gebäudeplan: Leiste auf dem Handy, Felder, besuchte Stockwerke, Feld «Zum Start» */
-  --plan-grund: rgba(255, 252, 248, 0.96);
-  --plan-feld: #FFFFFF;
-  --plan-rand: #CDB9A2;
-  --plan-besucht: #FCEADF;
-  --plan-zeichen: #A82A00;
-  --plan-schein: rgba(204, 51, 0, 0.35);
-  /* Hausgrafik: Dach, Wand, Räume und Schild */
-  --haus-dach: rgba(255, 255, 255, 0.72);
-  --haus-wand: rgba(255, 250, 244, 0.86);
-  --haus-steuerung: #FFFFFF;
-  --haus-steuerung-rand: #CC3300;
-  --haus-zusatz: #4E5A6B;
-  --balken-leise: #8A9AB3;
-  --haus-raum: #FFFFFF;
-  --haus-raum-rand: #D9C6B1;
-  --haus-akzent-raum: #FCEADF;
-  --haus-schild: #FFFFFF;
-  --haus-schild-text: #A82A00;
+--schrift-titel: 'Montserrat', 'Montserrat Ersatz', system-ui, sans-serif;
+--schrift-text: 'KIMA Text', 'KIMA Text Ersatz', system-ui, sans-serif;
+--breite: 72rem;
+--rand: clamp(1.125rem, 4vw, 2.5rem);
+--kachel-radius: 4px;
+color-scheme: light;
+--buehne: #FBF7F2;
+--buehne-2: #FFFFFF;
+--flaeche-3: #F5ECE1;
+--linie: #E3D5C4;
+--text: #1A2332;
+--text-leise: #4E5A6B;
+--akzent: #CC3300;
+--akzent-dunkel: #A82A00;
+--akzent-hell: #B02C00;
+--akzent-zier: #FF7A45;
+--akzent-zier-2: #F2A35E;
+--auf-akzent: #FFFFFF;
+--schein: rgba(255, 122, 69, 0.16);
+--karte-grund: #FFFFFF linear-gradient(180deg, #FFFFFF 0%, #FFFCF8 100%);
+--karte-tiefe: var(--lichtkante), var(--hebung-1);
+--karte-tiefe-hoch: var(--lichtkante), var(--hebung-2);
+--karte-hover-rand: rgba(255, 122, 69, 0.55);
+--kachel-flaeche: linear-gradient(180deg, #FFFFFF 0%, #FFFCF8 100%);
+--kachel-rand: rgba(120, 80, 40, 0.11);
+--kachel-glut: rgba(255, 122, 69, 0.1);
+--lichtkante: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+--hebung-1: 0 1px 1px rgba(74, 44, 20, 0.05), 0 2px 6px rgba(74, 44, 20, 0.06), 0 12px 26px -14px rgba(74, 44, 20, 0.22);
+--hebung-2: 0 2px 3px rgba(74, 44, 20, 0.06), 0 14px 26px -10px rgba(74, 44, 20, 0.2), 0 30px 56px -22px rgba(170, 60, 10, 0.3);
+--rubrik-kurs: var(--akzent-zier);
+--rubrik-zahlen: var(--akzent-zier-2);
+--bild-platz: #F5ECE1;
+--kopf-grund: #FFFFFF;
+--kopf-rand: #EADBC9;
+--kopf-text: var(--text);
+--kopf-text-leise: var(--text-leise);
+--kopf-linie: var(--linie);
+--kopf-flaeche: var(--buehne-2);
+--kopf-akzent: var(--akzent-hell);
+--logo-weiss: none;
+--logo-schwarz: block;
+--fuss-grund: #F3E8DB;
+--fuss-text: var(--text);
+--fuss-text-leise: var(--text-leise);
+--fuss-linie: var(--linie);
+--fuss-akzent: var(--akzent-hell);
+--streifen: linear-gradient(90deg, #CC3300 0%, #FF7A45 55%, #F2B37A 100%);
+--band-1: #F5ECE1;
+--band-morgen: #FCEADF;
+--band-schiefer: #E6EDF5;
+--glut-1: #A82A00;
+--glut-2: #CC3300;
+--glut-licht: rgba(255, 128, 72, 0.5);
+--glut-berg: rgba(255, 255, 255, 0.1);
+--stimme-grund: rgba(255, 252, 248, 0.93);
+--leiste-grund: rgba(255, 252, 248, 0.96);
+--schatten-weich: rgba(74, 44, 20, 0.18);
+--wall-schleier: rgba(40, 30, 20, 0.45);
+--schalter-rand: #8C7A66;
+--menue-grund: #FFFFFF;
+--menue-text: #1A2332;
+--menue-akzent: #A82A00;
+--kachel-grund: #F5ECE1;
+--hell-1: #FBF7F2;
+--hell-weiss: #FFFFFF;
+--hell-text: #1A2332;
+--hell-leise: #4E5A6B;
+--hell-linie: #E3D5C4;
+--akzent-text: #A82A00;
+--knopf-hell-rand: var(--hell-linie);
+--objekt-grund: #EEEEED;
+--licht-an-verlauf: radial-gradient(55% 45% at 50% 62%, rgba(204, 51, 0, 0.1), transparent 100%),
+linear-gradient(180deg, var(--buehne) 0%, var(--objekt-grund) 100%);
+--karte: #FFFFFF;
+--karte-schatten: var(--hebung-2);
+--karte-kante: rgba(120, 80, 40, 0.14);
+--fahrt-schleier: none;
+--fahrt-ende: rgba(251, 247, 242, 0);
+--band-schleier: linear-gradient(180deg, rgba(251, 247, 242, 0) 55%, #FBF7F2 100%);
+--start-schleier: none;
+--balken-grund: #EADBC9;
+--balken-schein: none;
+--plan-grund: rgba(255, 252, 248, 0.96);
+--plan-feld: #FFFFFF;
+--plan-rand: #CDB9A2;
+--plan-besucht: #FCEADF;
+--plan-zeichen: #A82A00;
+--plan-schein: rgba(204, 51, 0, 0.35);
+--haus-dach: rgba(255, 255, 255, 0.72);
+--haus-wand: rgba(255, 250, 244, 0.86);
+--haus-steuerung: #FFFFFF;
+--haus-steuerung-rand: #CC3300;
+--haus-zusatz: #4E5A6B;
+--balken-leise: #8A9AB3;
+--haus-raum: #FFFFFF;
+--haus-raum-rand: #D9C6B1;
+--haus-akzent-raum: #FCEADF;
+--haus-schild: #FFFFFF;
+--haus-schild-text: #A82A00;
 }
-
-/* Dunkel «Blaue Stunde»: Dämmerung statt Mitternacht, klare Flächenstufen, warme Akzente. Nur Werte, die sich von
-   Hell A unterscheiden; --akzent, --akzent-dunkel, --auf-akzent und --karte-hover-rand gelten in beiden Modi. */
 html[data-farbmodus="dunkel"] {
-  color-scheme: dark;
-  --buehne: #1B2635;
-  --buehne-2: #243246;
-  --flaeche-3: #2C3D54;
-  --linie: #3B4E67;
-  --text: #F1F4F8;
-  --text-leise: #C0CBD9;
-  --akzent-hell: #FF9466;
-  --akzent-zier: #FF8A57;
-  --akzent-zier-2: #FFB27A;
-  --schein: rgba(255, 122, 69, 0.18);
-  --karte: var(--nacht-karte);
-  --karte-schatten: var(--nacht-karte-schatten);
-  --karte-kante: var(--nacht-karte-kante);
-  --karte-grund: #233145 linear-gradient(170deg, #2A3A50 0%, #233145 100%);
-  --kachel-flaeche: linear-gradient(170deg, #2A3A50 0%, #233145 100%);
-  --kachel-rand: rgba(255, 255, 255, 0.07);
-  --kachel-glut: rgba(255, 122, 69, 0.14);
-  --lichtkante: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --hebung-1: 0 1px 2px rgba(5, 10, 18, 0.3), 0 12px 26px -14px rgba(5, 10, 18, 0.6);
-  --hebung-2: 0 2px 4px rgba(5, 10, 18, 0.32), 0 26px 50px -20px rgba(5, 10, 18, 0.7), 0 0 0 1px rgba(255, 138, 87, 0.35);
-  --bild-platz: #2C3D54;
-  --kopf-grund: #212E40;
-  --kopf-rand: #33445B;
-  --logo-weiss: block;
-  --logo-schwarz: none;
-  --fuss-grund: #172130;
-  --streifen: linear-gradient(90deg, #CC3300 0%, #FF7A45 55%, #FFB27A 100%);
-  --band-1: #212E40;
-  --band-morgen: #2E2834;
-  --band-schiefer: #1D3048;
-  --glut-1: #7E2200;
-  --glut-2: #A82A00;
-  --glut-licht: rgba(255, 122, 69, 0.35);
-  --glut-berg: rgba(255, 255, 255, 0.07);
-  --stimme-grund: rgba(30, 42, 58, 0.9);
-  --leiste-grund: rgba(27, 38, 53, 0.96);
-  --schatten-weich: rgba(5, 10, 18, 0.5);
-  --wall-schleier: rgba(10, 15, 24, 0.72);
-  --schalter-rand: #8C9DB5;
-  --menue-grund: #2A3A50;
-  --menue-text: #F1F4F8;
-  --menue-akzent: #FF9466;
-  --kachel-grund: #223044;
-  --hell-1: #1E2A3B;
-  --hell-weiss: #283850;
-  --hell-text: #F1F4F8;
-  --hell-leise: #C0CBD9;
-  --hell-linie: #3B4E67;
-  --akzent-text: #FF9466;
-  /* Auf dunklem Grund geht der helle Bildrand nicht auf: die Objektbilder stehen als gerahmte Karte (Farbebene). */
-  --objekt-grund: #223044;
+color-scheme: dark;
+--buehne: #1B2635;
+--buehne-2: #243246;
+--flaeche-3: #2C3D54;
+--linie: #3B4E67;
+--text: #F1F4F8;
+--text-leise: #C0CBD9;
+--akzent-hell: #FF9466;
+--akzent-zier: #FF8A57;
+--akzent-zier-2: #FFB27A;
+--schein: rgba(255, 122, 69, 0.18);
+--karte: var(--nacht-karte);
+--karte-schatten: var(--nacht-karte-schatten);
+--karte-kante: var(--nacht-karte-kante);
+--karte-grund: #233145 linear-gradient(170deg, #2A3A50 0%, #233145 100%);
+--kachel-flaeche: linear-gradient(170deg, #2A3A50 0%, #233145 100%);
+--kachel-rand: rgba(255, 255, 255, 0.07);
+--kachel-glut: rgba(255, 122, 69, 0.14);
+--lichtkante: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+--hebung-1: 0 1px 2px rgba(5, 10, 18, 0.3), 0 12px 26px -14px rgba(5, 10, 18, 0.6);
+--hebung-2: 0 2px 4px rgba(5, 10, 18, 0.32), 0 26px 50px -20px rgba(5, 10, 18, 0.7), 0 0 0 1px rgba(255, 138, 87, 0.35);
+--bild-platz: #2C3D54;
+--kopf-grund: #212E40;
+--kopf-rand: #33445B;
+--logo-weiss: block;
+--logo-schwarz: none;
+--fuss-grund: #172130;
+--streifen: linear-gradient(90deg, #CC3300 0%, #FF7A45 55%, #FFB27A 100%);
+--band-1: #212E40;
+--band-morgen: #2E2834;
+--band-schiefer: #1D3048;
+--glut-1: #7E2200;
+--glut-2: #A82A00;
+--glut-licht: rgba(255, 122, 69, 0.35);
+--glut-berg: rgba(255, 255, 255, 0.07);
+--stimme-grund: rgba(30, 42, 58, 0.9);
+--leiste-grund: rgba(27, 38, 53, 0.96);
+--schatten-weich: rgba(5, 10, 18, 0.5);
+--wall-schleier: rgba(10, 15, 24, 0.72);
+--schalter-rand: #8C9DB5;
+--menue-grund: #2A3A50;
+--menue-text: #F1F4F8;
+--menue-akzent: #FF9466;
+--kachel-grund: #223044;
+--hell-1: #1E2A3B;
+--hell-weiss: #283850;
+--hell-text: #F1F4F8;
+--hell-leise: #C0CBD9;
+--hell-linie: #3B4E67;
+--akzent-text: #FF9466;
+--objekt-grund: #223044;
 }
-
-/* Nacht: Farben der dunklen Kamerafahrt, nur im Modus «dunkel» sichtbar. Neue Tokens tragen hier das Literal, das sie
-   in den Bühnenstilen ersetzt haben. */
 :root {
-  --nacht-buehne: #0b111b;
-  --nacht-buehne-2: #131c2b;
-  --nacht-flaeche-3: #131c2b;
-  --nacht-linie: #26334a;
-  --nacht-text: #e8edf5;
-  --nacht-text-leise: #a9b8cc;
-  --nacht-akzent: #CC3300;
-  --nacht-akzent-dunkel: #a82a00;
-  --nacht-akzent-hell: #ff7a45;
-  --nacht-akzent-zier: #ff7a45;
-  --nacht-akzent-zier-2: #ffffff;
-  --nacht-auf-akzent: #ffffff;
-  --nacht-schein: rgba(204, 51, 0, 0.18);
-  --nacht-karte-grund: #131c2b linear-gradient(170deg, #18243a, #111a29);
-  --nacht-karte-tiefe: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 22px 44px -30px rgba(0, 0, 0, 0.87);
-  --nacht-karte-tiefe-hoch: 0 34px 60px -28px #000000;
-  --nacht-karte-hover-rand: rgba(255, 122, 69, 0.55);
-  --nacht-rubrik-kurs: #ff7a45;
-  --nacht-rubrik-zahlen: #ffffff;
-  --nacht-bild-platz: #1a2434;
-  --nacht-kopf-grund: rgba(11, 17, 27, 0.88);
-  --nacht-fuss-grund: #0b111b;
-  --nacht-stimme-grund: rgba(19, 28, 43, 0.6);
-  --nacht-leiste-grund: rgba(11, 17, 27, 0.95);
-  --nacht-schatten-weich: rgba(0, 0, 0, 0.45);
-  --nacht-wall-schleier: rgba(6, 9, 14, 0.78);
-  --nacht-menue-grund: #EEEEED;
-  --nacht-menue-text: #161b24;
-  --nacht-menue-akzent: #a82a00;
-  --nacht-kachel-grund: #EEEEED;
-  --nacht-hell-1: #F7F7F5;
-  --nacht-hell-weiss: #FFFFFF;
-  --nacht-hell-text: #161b24;
-  --nacht-hell-leise: #4a5262;
-  --nacht-hell-linie: #d9d9d4;
-  --nacht-akzent-text: #a82a00;
-  --nacht-knopf-hell-rand: #b9b9b4;
-  --nacht-objekt-grund: #EEEEED;
-  --nacht-licht-an-verlauf: radial-gradient(55% 45% at 50% 62%, rgba(204, 51, 0, 0.14), transparent 100%),
-    linear-gradient(180deg, #0b111b 0%, #3b3f46 30%, #9d9e9d 62%, #EEEEED 100%);
-  --nacht-karte: rgba(11, 17, 27, 0.88);
-  --nacht-karte-schatten: none;
-  --nacht-karte-kante: rgba(255, 255, 255, 0.06);
-  --nacht-fahrt-schleier: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(5, 8, 14, 0.55) 100%),
-    linear-gradient(180deg, rgba(11, 17, 27, 0.35) 0%, transparent 22%, transparent 70%, rgba(11, 17, 27, 0.5) 100%);
-  --nacht-fahrt-schleier-all: rgba(11, 17, 27, 0);
-  --nacht-fahrt-ende: rgba(11, 17, 27, 0);
-  --nacht-band-schleier: linear-gradient(180deg, rgba(11, 17, 27, 0.35) 0%, rgba(11, 17, 27, 0) 22%, rgba(11, 17, 27, 0) 55%, #0b111b 100%);
-  --nacht-balken-grund: rgba(169, 184, 204, 0.3);
-  --nacht-balken-schein: 0 0 10px rgba(204, 51, 0, 0.8);
-  --nacht-plan-grund: rgba(11, 17, 27, 0.94);
-  --nacht-plan-feld: rgba(19, 28, 43, 0.95);
-  --nacht-plan-rand: #26334a;
-  --nacht-plan-besucht: #3b1a0c;
-  --nacht-plan-zeichen: #ffffff;
-  --nacht-plan-schein: #CC3300;
-  --nacht-haus-dach: rgba(204, 51, 0, 0.12);
-  --nacht-haus-wand: rgba(11, 17, 27, 0.45);
-  --nacht-haus-steuerung: rgba(11, 17, 27, 0.9);
-  --nacht-haus-steuerung-rand: #ffb27a;
-  --nacht-haus-zusatz: #c3cdd9;
-  --nacht-balken-leise: #8a9ab3;
-  --nacht-haus-raum: rgba(30, 36, 46, 0.92);
-  --nacht-haus-raum-rand: rgba(255, 255, 255, 0.35);
-  --nacht-haus-akzent-raum: rgba(62, 24, 14, 0.92);
-  --nacht-haus-schild: #3e180e;
-  --nacht-haus-schild-text: #ffb27a;
+--nacht-buehne: #0b111b;
+--nacht-buehne-2: #131c2b;
+--nacht-flaeche-3: #131c2b;
+--nacht-linie: #26334a;
+--nacht-text: #e8edf5;
+--nacht-text-leise: #a9b8cc;
+--nacht-akzent: #CC3300;
+--nacht-akzent-dunkel: #a82a00;
+--nacht-akzent-hell: #ff7a45;
+--nacht-akzent-zier: #ff7a45;
+--nacht-akzent-zier-2: #ffffff;
+--nacht-auf-akzent: #ffffff;
+--nacht-schein: rgba(204, 51, 0, 0.18);
+--nacht-karte-grund: #131c2b linear-gradient(170deg, #18243a, #111a29);
+--nacht-karte-tiefe: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 22px 44px -30px rgba(0, 0, 0, 0.87);
+--nacht-karte-tiefe-hoch: 0 34px 60px -28px #000000;
+--nacht-karte-hover-rand: rgba(255, 122, 69, 0.55);
+--nacht-rubrik-kurs: #ff7a45;
+--nacht-rubrik-zahlen: #ffffff;
+--nacht-bild-platz: #1a2434;
+--nacht-kopf-grund: rgba(11, 17, 27, 0.88);
+--nacht-fuss-grund: #0b111b;
+--nacht-stimme-grund: rgba(19, 28, 43, 0.6);
+--nacht-leiste-grund: rgba(11, 17, 27, 0.95);
+--nacht-schatten-weich: rgba(0, 0, 0, 0.45);
+--nacht-wall-schleier: rgba(6, 9, 14, 0.78);
+--nacht-menue-grund: #EEEEED;
+--nacht-menue-text: #161b24;
+--nacht-menue-akzent: #a82a00;
+--nacht-kachel-grund: #EEEEED;
+--nacht-hell-1: #F7F7F5;
+--nacht-hell-weiss: #FFFFFF;
+--nacht-hell-text: #161b24;
+--nacht-hell-leise: #4a5262;
+--nacht-hell-linie: #d9d9d4;
+--nacht-akzent-text: #a82a00;
+--nacht-knopf-hell-rand: #b9b9b4;
+--nacht-objekt-grund: #EEEEED;
+--nacht-licht-an-verlauf: radial-gradient(55% 45% at 50% 62%, rgba(204, 51, 0, 0.14), transparent 100%),
+linear-gradient(180deg, #0b111b 0%, #3b3f46 30%, #9d9e9d 62%, #EEEEED 100%);
+--nacht-karte: rgba(11, 17, 27, 0.88);
+--nacht-karte-schatten: none;
+--nacht-karte-kante: rgba(255, 255, 255, 0.06);
+--nacht-fahrt-schleier: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(5, 8, 14, 0.55) 100%),
+linear-gradient(180deg, rgba(11, 17, 27, 0.35) 0%, transparent 22%, transparent 70%, rgba(11, 17, 27, 0.5) 100%);
+--nacht-fahrt-ende: rgba(11, 17, 27, 0);
+--nacht-band-schleier: linear-gradient(180deg, rgba(11, 17, 27, 0.35) 0%, rgba(11, 17, 27, 0) 22%, rgba(11, 17, 27, 0) 55%, #0b111b 100%);
+--nacht-balken-grund: rgba(169, 184, 204, 0.3);
+--nacht-balken-schein: 0 0 10px rgba(204, 51, 0, 0.8);
+--nacht-plan-grund: rgba(11, 17, 27, 0.94);
+--nacht-plan-feld: rgba(19, 28, 43, 0.95);
+--nacht-plan-rand: #26334a;
+--nacht-plan-besucht: #3b1a0c;
+--nacht-plan-zeichen: #ffffff;
+--nacht-plan-schein: #CC3300;
+--nacht-haus-dach: rgba(204, 51, 0, 0.12);
+--nacht-haus-wand: rgba(11, 17, 27, 0.45);
+--nacht-haus-steuerung: rgba(11, 17, 27, 0.9);
+--nacht-haus-steuerung-rand: #ffb27a;
+--nacht-haus-zusatz: #c3cdd9;
+--nacht-balken-leise: #8a9ab3;
+--nacht-haus-raum: rgba(30, 36, 46, 0.92);
+--nacht-haus-raum-rand: rgba(255, 255, 255, 0.35);
+--nacht-haus-akzent-raum: rgba(62, 24, 14, 0.92);
+--nacht-haus-schild: #3e180e;
+--nacht-haus-schild-text: #ffb27a;
 }
-
-/* Bühnenanker: Nur im Modus «dunkel» legen die Wurzeln der Bühne (Zeichenfläche, Gebäudeplan, Start, sieben Stationen,
-   Finale der Startseite) jedes Token auf die Nachtpalette. Im hellen Modus erben sie die helle Palette wie jede andere
-   Fläche. color und color-scheme setzen sie selbst, weil der Body sie als fertigen Wert vererbt. Nie Malwerte (background, box-shadow) hier: ein Grund auf
-   .station schlüge .buehne-an .station { background: transparent } und deckte die Zeichenfläche zu.
-   Zierde, die es in der Nacht nicht gibt (Kacheln, Bänder, Kopf, Fuss, Logo, Umschalter), ist hier ungültig (initial):
-   eine Regel, die sie in der Bühne läse, malt nichts statt Tageslicht. Liste der Wurzeln gleich in den Tests. */
 html[data-farbmodus="dunkel"] :is(.buehne,
 .gebaeudeplan,
 main[data-fahrt] #start,
 main[data-fahrt] .station,
 main[data-fahrt] > #gespraech) {
-  --buehne: var(--nacht-buehne);
-  --buehne-2: var(--nacht-buehne-2);
-  --flaeche-3: var(--nacht-flaeche-3);
-  --linie: var(--nacht-linie);
-  --text: var(--nacht-text);
-  --text-leise: var(--nacht-text-leise);
-  --akzent: var(--nacht-akzent);
-  --akzent-dunkel: var(--nacht-akzent-dunkel);
-  --akzent-hell: var(--nacht-akzent-hell);
-  --akzent-zier: var(--nacht-akzent-zier);
-  --akzent-zier-2: var(--nacht-akzent-zier-2);
-  --auf-akzent: var(--nacht-auf-akzent);
-  --schein: var(--nacht-schein);
-  --karte-grund: var(--nacht-karte-grund);
-  --karte-tiefe: var(--nacht-karte-tiefe);
-  --karte-tiefe-hoch: var(--nacht-karte-tiefe-hoch);
-  --karte-hover-rand: var(--nacht-karte-hover-rand);
-  --rubrik-kurs: var(--nacht-rubrik-kurs);
-  --rubrik-zahlen: var(--nacht-rubrik-zahlen);
-  --bild-platz: var(--nacht-bild-platz);
-  --kopf-grund: var(--nacht-kopf-grund);
-  --fuss-grund: var(--nacht-fuss-grund);
-  --stimme-grund: var(--nacht-stimme-grund);
-  --leiste-grund: var(--nacht-leiste-grund);
-  --schatten-weich: var(--nacht-schatten-weich);
-  --wall-schleier: var(--nacht-wall-schleier);
-  --menue-grund: var(--nacht-menue-grund);
-  --menue-text: var(--nacht-menue-text);
-  --menue-akzent: var(--nacht-menue-akzent);
-  --kachel-grund: var(--nacht-kachel-grund);
-  --hell-1: var(--nacht-hell-1);
-  --hell-weiss: var(--nacht-hell-weiss);
-  --hell-text: var(--nacht-hell-text);
-  --hell-leise: var(--nacht-hell-leise);
-  --hell-linie: var(--nacht-hell-linie);
-  --akzent-text: var(--nacht-akzent-text);
-  --knopf-hell-rand: var(--nacht-knopf-hell-rand);
-  --objekt-grund: var(--nacht-objekt-grund);
-  --licht-an-verlauf: var(--nacht-licht-an-verlauf);
-  --karte: var(--nacht-karte);
-  --karte-schatten: var(--nacht-karte-schatten);
-  --karte-kante: var(--nacht-karte-kante);
-  --fahrt-schleier: var(--nacht-fahrt-schleier);
-  --fahrt-schleier-all: var(--nacht-fahrt-schleier-all);
-  --fahrt-ende: var(--nacht-fahrt-ende);
-  --band-schleier: var(--nacht-band-schleier);
-  --start-schleier: var(--nacht-band-schleier);
-  --balken-grund: var(--nacht-balken-grund);
-  --balken-schein: var(--nacht-balken-schein);
-  --plan-grund: var(--nacht-plan-grund);
-  --plan-feld: var(--nacht-plan-feld);
-  --plan-rand: var(--nacht-plan-rand);
-  --plan-besucht: var(--nacht-plan-besucht);
-  --plan-zeichen: var(--nacht-plan-zeichen);
-  --plan-schein: var(--nacht-plan-schein);
-  --haus-dach: var(--nacht-haus-dach);
-  --haus-wand: var(--nacht-haus-wand);
-  --haus-steuerung: var(--nacht-haus-steuerung);
-  --haus-steuerung-rand: var(--nacht-haus-steuerung-rand);
-  --haus-zusatz: var(--nacht-haus-zusatz);
-  --balken-leise: var(--nacht-balken-leise);
-  --haus-raum: var(--nacht-haus-raum);
-  --haus-raum-rand: var(--nacht-haus-raum-rand);
-  --haus-akzent-raum: var(--nacht-haus-akzent-raum);
-  --haus-schild: var(--nacht-haus-schild);
-  --haus-schild-text: var(--nacht-haus-schild-text);
-  --kachel-flaeche: initial;
-  --kachel-rand: initial;
-  --kachel-glut: initial;
-  --lichtkante: initial;
-  --hebung-1: initial;
-  --hebung-2: initial;
-  --kopf-rand: initial;
-  --kopf-text: initial;
-  --kopf-text-leise: initial;
-  --kopf-linie: initial;
-  --kopf-flaeche: initial;
-  --kopf-akzent: initial;
-  --logo-weiss: initial;
-  --logo-schwarz: initial;
-  --fuss-text: initial;
-  --fuss-text-leise: initial;
-  --fuss-linie: initial;
-  --fuss-akzent: initial;
-  --streifen: initial;
-  --band-1: initial;
-  --band-morgen: initial;
-  --band-schiefer: initial;
-  --glut-1: initial;
-  --glut-2: initial;
-  --glut-licht: initial;
-  --glut-berg: initial;
-  --schalter-rand: initial;
-  color: var(--text);
-  color-scheme: dark;
+--buehne: var(--nacht-buehne);
+--buehne-2: var(--nacht-buehne-2);
+--flaeche-3: var(--nacht-flaeche-3);
+--linie: var(--nacht-linie);
+--text: var(--nacht-text);
+--text-leise: var(--nacht-text-leise);
+--akzent: var(--nacht-akzent);
+--akzent-dunkel: var(--nacht-akzent-dunkel);
+--akzent-hell: var(--nacht-akzent-hell);
+--akzent-zier: var(--nacht-akzent-zier);
+--akzent-zier-2: var(--nacht-akzent-zier-2);
+--auf-akzent: var(--nacht-auf-akzent);
+--schein: var(--nacht-schein);
+--karte-grund: var(--nacht-karte-grund);
+--karte-tiefe: var(--nacht-karte-tiefe);
+--karte-tiefe-hoch: var(--nacht-karte-tiefe-hoch);
+--karte-hover-rand: var(--nacht-karte-hover-rand);
+--rubrik-kurs: var(--nacht-rubrik-kurs);
+--rubrik-zahlen: var(--nacht-rubrik-zahlen);
+--bild-platz: var(--nacht-bild-platz);
+--kopf-grund: var(--nacht-kopf-grund);
+--fuss-grund: var(--nacht-fuss-grund);
+--stimme-grund: var(--nacht-stimme-grund);
+--leiste-grund: var(--nacht-leiste-grund);
+--schatten-weich: var(--nacht-schatten-weich);
+--wall-schleier: var(--nacht-wall-schleier);
+--menue-grund: var(--nacht-menue-grund);
+--menue-text: var(--nacht-menue-text);
+--menue-akzent: var(--nacht-menue-akzent);
+--kachel-grund: var(--nacht-kachel-grund);
+--hell-1: var(--nacht-hell-1);
+--hell-weiss: var(--nacht-hell-weiss);
+--hell-text: var(--nacht-hell-text);
+--hell-leise: var(--nacht-hell-leise);
+--hell-linie: var(--nacht-hell-linie);
+--akzent-text: var(--nacht-akzent-text);
+--knopf-hell-rand: var(--nacht-knopf-hell-rand);
+--objekt-grund: var(--nacht-objekt-grund);
+--licht-an-verlauf: var(--nacht-licht-an-verlauf);
+--karte: var(--nacht-karte);
+--karte-schatten: var(--nacht-karte-schatten);
+--karte-kante: var(--nacht-karte-kante);
+--fahrt-schleier: var(--nacht-fahrt-schleier);
+--fahrt-ende: var(--nacht-fahrt-ende);
+--band-schleier: var(--nacht-band-schleier);
+--start-schleier: var(--nacht-band-schleier);
+--balken-grund: var(--nacht-balken-grund);
+--balken-schein: var(--nacht-balken-schein);
+--plan-grund: var(--nacht-plan-grund);
+--plan-feld: var(--nacht-plan-feld);
+--plan-rand: var(--nacht-plan-rand);
+--plan-besucht: var(--nacht-plan-besucht);
+--plan-zeichen: var(--nacht-plan-zeichen);
+--plan-schein: var(--nacht-plan-schein);
+--haus-dach: var(--nacht-haus-dach);
+--haus-wand: var(--nacht-haus-wand);
+--haus-steuerung: var(--nacht-haus-steuerung);
+--haus-steuerung-rand: var(--nacht-haus-steuerung-rand);
+--haus-zusatz: var(--nacht-haus-zusatz);
+--balken-leise: var(--nacht-balken-leise);
+--haus-raum: var(--nacht-haus-raum);
+--haus-raum-rand: var(--nacht-haus-raum-rand);
+--haus-akzent-raum: var(--nacht-haus-akzent-raum);
+--haus-schild: var(--nacht-haus-schild);
+--haus-schild-text: var(--nacht-haus-schild-text);
+--kachel-flaeche: initial;
+--kachel-rand: initial;
+--kachel-glut: initial;
+--lichtkante: initial;
+--hebung-1: initial;
+--hebung-2: initial;
+--kopf-rand: initial;
+--kopf-text: initial;
+--kopf-text-leise: initial;
+--kopf-linie: initial;
+--kopf-flaeche: initial;
+--kopf-akzent: initial;
+--logo-weiss: initial;
+--logo-schwarz: initial;
+--fuss-text: initial;
+--fuss-text-leise: initial;
+--fuss-linie: initial;
+--fuss-akzent: initial;
+--streifen: initial;
+--band-1: initial;
+--band-morgen: initial;
+--band-schiefer: initial;
+--glut-1: initial;
+--glut-2: initial;
+--glut-licht: initial;
+--glut-berg: initial;
+--schalter-rand: initial;
+color: var(--text);
+color-scheme: dark;
 }
-
-/* Seitengrund der Startseite im Modus «dunkel»: Nacht. Ohne JavaScript und vor dem Start der Fahrt scheint hinter den
-   Stationen ohne eigenen Grund der Body durch. Hell gilt der allgemeine Grund. Die Kapitel tragen ihren Grund selbst. */
 html[data-farbmodus="dunkel"] body:has(> main[data-fahrt]) {
-  background-color: var(--nacht-buehne);
+background-color: var(--nacht-buehne);
 }
-
-/* Das Glas der Bühne (--karte aus buehne.css) liegt auch hinter den Links «Aufbau, Sessions …» und «Alle Fragen …»
-   (.station-weiter) in den Kapiteln nach der Fahrt. Live war es dort gleich dem Nachtgrund und unsichtbar; auf dem
-   hellen Grund wäre es ein dunkler Kasten unter dunkelroter Schrift (1.5:1). In den Kapiteln deshalb durchsichtig. */
 main[data-fahrt] .betrieb > .kapitel {
-  --karte: transparent;
-  background-color: var(--buehne);
+--karte: transparent;
+background-color: var(--buehne);
 }
-
-/* Kopf und Fuss lesen eigene Tokens. In Hell A und Dunkel sind sie gleich den allgemeinen; eine Fassung mit Kopf und
-   Fuss in Tusche setzt nur die Werte von --kopf-* und --fuss-*. */
 .kopf {
-  --text: var(--kopf-text);
-  --text-leise: var(--kopf-text-leise);
-  --linie: var(--kopf-linie);
-  --buehne-2: var(--kopf-flaeche);
-  --akzent-hell: var(--kopf-akzent);
-  /* Der Schein des Anmeldeknopfs im Kopf reicht auf der Startseite über die Unterkante des Kopfs in die Bühne.
-     Er bleibt deshalb in beiden Modi wie live. */
-  --schein: var(--nacht-schein);
-  color: var(--text);
+--text: var(--kopf-text);
+--text-leise: var(--kopf-text-leise);
+--linie: var(--kopf-linie);
+--buehne-2: var(--kopf-flaeche);
+--akzent-hell: var(--kopf-akzent);
+--schein: var(--nacht-schein);
+color: var(--text);
 }
-
 .fuss {
-  --text: var(--fuss-text);
-  --text-leise: var(--fuss-text-leise);
-  --linie: var(--fuss-linie);
-  --akzent-hell: var(--fuss-akzent);
+--text: var(--fuss-text);
+--text-leise: var(--fuss-text-leise);
+--linie: var(--fuss-linie);
+--akzent-hell: var(--fuss-akzent);
 }
-
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
+box-sizing: border-box;
 }
-
 html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
+-webkit-text-size-adjust: 100%;
+text-size-adjust: 100%;
 }
-
 body {
-  margin: 0;
-  background: var(--buehne);
-  color: var(--text);
-  font-family: var(--schrift-text);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  overflow-wrap: break-word;
-  /* Silbentrennung im Fliesstext, nur für lange Wörter (lang="de-CH"), wichtig bei grosser Systemschrift auf schmalen
-     Bildschirmen. Titel nehmen sie unten bei .ganz wieder aus. */
-  hyphens: auto;
-  hyphenate-limit-chars: 12 5 5;
+margin: 0;
+background: var(--buehne);
+color: var(--text);
+font-family: var(--schrift-text);
+font-size: 1.0625rem;
+line-height: 1.6;
+overflow-wrap: break-word;
+hyphens: auto;
+hyphenate-limit-chars: 12 5 5;
 }
-
 h1,
 h2,
 h3 {
-  font-family: var(--schrift-titel);
-  line-height: 1.15;
-  margin: 0 0 0.6em;
-  text-wrap: balance;
+font-family: var(--schrift-titel);
+line-height: 1.15;
+margin: 0 0 0.6em;
+text-wrap: balance;
 }
-
 h1 {
-  font-size: clamp(1.875rem, 1.2rem + 3.6vw, 3.75rem);
-  font-weight: 700;
-  letter-spacing: -0.01em;
+font-size: clamp(1.875rem, 1.2rem + 3.6vw, 3.75rem);
+font-weight: 700;
+letter-spacing: -0.01em;
 }
-
 h2 {
-  font-size: clamp(1.5rem, 1.1rem + 2vw, 2.5rem);
-  font-weight: 700;
+font-size: clamp(1.5rem, 1.1rem + 2vw, 2.5rem);
+font-weight: 700;
 }
-
 h3 {
-  font-size: 1.125rem;
-  font-weight: 650;
+font-size: 1.125rem;
+font-weight: 650;
 }
-
 p {
-  margin: 0 0 1em;
+margin: 0 0 1em;
 }
-
 a {
-  color: var(--akzent-hell);
-  text-underline-offset: 0.18em;
+color: var(--akzent-hell);
+text-underline-offset: 0.18em;
 }
-
 a:hover {
-  color: var(--text);
+color: var(--text);
 }
-
 :focus-visible {
-  outline: 3px solid var(--akzent-hell);
-  outline-offset: 3px;
-  border-radius: 2px;
+outline: 3px solid var(--akzent-hell);
+outline-offset: 3px;
+border-radius: 2px;
 }
-
 strong {
-  font-weight: 650;
-  color: var(--text);
+font-weight: 650;
+color: var(--text);
 }
-
-/* Skip-Link: erstes fokussierbares Element, erscheint beim Fokus oben links. */
 .skip-link {
-  position: absolute;
-  left: var(--rand);
-  top: 0.5rem;
-  z-index: 100;
-  padding: 0.75rem 1.125rem;
-  background: var(--akzent);
-  color: var(--auf-akzent);
-  font-weight: 600;
-  text-decoration: none;
-  border-radius: 6px;
-  transform: translateY(-200%);
+position: absolute;
+left: var(--rand);
+top: 0.5rem;
+z-index: 100;
+padding: 0.75rem 1.125rem;
+background: var(--akzent);
+color: var(--auf-akzent);
+font-weight: 600;
+text-decoration: none;
+border-radius: 6px;
+transform: translateY(-200%);
 }
-
 .skip-link:focus,
 .skip-link:focus-visible {
-  transform: none;
+transform: none;
 }
-
 .rahmen {
-  width: 100%;
-  max-width: var(--breite);
-  margin: 0 auto;
-  padding: 0 var(--rand);
+width: 100%;
+max-width: var(--breite);
+margin: 0 auto;
+padding: 0 var(--rand);
 }
-
 .rahmen-schmal {
-  max-width: 52rem;
+max-width: 52rem;
 }
-
-/* Kopf */
 .kopf {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 0.75rem;
-  max-width: var(--breite);
-  margin: 0 auto;
-  padding: 1rem var(--rand);
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 0.5rem 0.75rem;
+max-width: var(--breite);
+margin: 0 auto;
+padding: 1rem var(--rand);
 }
-
 .marke {
-  font-family: var(--schrift-titel);
-  font-weight: 700;
-  font-size: 1.0625rem;
-  color: var(--text);
-  text-decoration: none;
-  letter-spacing: 0.01em;
-  min-height: 44px;
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  /* Rechts bleibt Platz für den Menüknopf, der oben rechts im Kopf liegt: Die Marke bricht lieber um. */
-  max-width: calc(100% - 7.5rem);
-  min-width: 0;
-  line-height: 1.2;
+font-family: var(--schrift-titel);
+font-weight: 700;
+font-size: 1.0625rem;
+color: var(--text);
+text-decoration: none;
+letter-spacing: 0.01em;
+min-height: 44px;
+display: inline-flex;
+flex-wrap: wrap;
+align-items: center;
+max-width: calc(100% - 7.5rem);
+min-width: 0;
+line-height: 1.2;
 }
-
 .marke-text span {
-  color: var(--akzent-hell);
+color: var(--akzent-hell);
 }
-
-/* Original-Logo der swissLean AG links neben der Schrift. Feste Höhe und Seitenverhältnis wie die
-   Bildattribute: kein Layoutsprung. Dünner senkrechter Strich zur Schrift. Die Schrift bricht innerhalb ihres Kastens
-   um, das Logo bleibt in der Zeile (kein nowrap-Zwang für die ganze Marke). */
 .marke {
-  flex-wrap: nowrap;
+flex-wrap: nowrap;
 }
-
 .marke-logo {
-  flex: none;
-  display: block;
-  margin-right: 0.75rem;
-  padding-right: 0.75rem;
-  border-right: 1px solid var(--linie);
+flex: none;
+display: block;
+margin-right: 0.75rem;
+padding-right: 0.75rem;
+border-right: 1px solid var(--linie);
 }
-
 .marke-logo img {
-  display: block;
-  height: 1.75rem;
-  width: auto;
-  aspect-ratio: 137 / 28;
+display: block;
+height: 1.75rem;
+width: auto;
+aspect-ratio: 137 / 28;
 }
-
 .marke-text {
-  min-width: 0;
+min-width: 0;
 }
-
 @media (max-width: 30em) {
-  .marke-logo {
-    margin-right: 0.5rem;
-    padding-right: 0.5rem;
-  }
-
-  .marke-logo img {
-    aspect-ratio: 24 / 28;
-  }
+.marke-logo {
+margin-right: 0.5rem;
+padding-right: 0.5rem;
 }
-
-/* Knöpfe, Tippfläche mindestens 44 px */
+.marke-logo img {
+aspect-ratio: 24 / 28;
+}
+}
 .knopf {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 100%;
-  min-height: 48px;
-  padding: 0.75rem 1.375rem;
-  background: var(--akzent);
-  color: var(--auf-akzent);
-  font-family: var(--schrift-titel);
-  font-weight: 600;
-  font-size: 1rem;
-  line-height: 1.25;
-  text-align: center;
-  text-decoration: none;
-  border: 1px solid var(--akzent);
-  border-radius: 6px;
-  box-shadow: 0 0 2rem var(--schein);
+display: inline-flex;
+align-items: center;
+justify-content: center;
+max-width: 100%;
+min-height: 48px;
+padding: 0.75rem 1.375rem;
+background: var(--akzent);
+color: var(--auf-akzent);
+font-family: var(--schrift-titel);
+font-weight: 600;
+font-size: 1rem;
+line-height: 1.25;
+text-align: center;
+text-decoration: none;
+border: 1px solid var(--akzent);
+border-radius: 6px;
+box-shadow: 0 0 2rem var(--schein);
 }
-
 .knopf:hover {
-  background: var(--akzent-dunkel);
-  color: var(--auf-akzent);
+background: var(--akzent-dunkel);
+color: var(--auf-akzent);
 }
-
 .knopf-leise {
-  background: transparent;
-  color: var(--text);
-  border-color: var(--linie);
-  box-shadow: none;
+background: transparent;
+color: var(--text);
+border-color: var(--linie);
+box-shadow: none;
 }
-
 .knopf-leise:hover {
-  background: var(--buehne-2);
-  color: var(--text);
-  border-color: var(--akzent-hell);
+background: var(--buehne-2);
+color: var(--text);
+border-color: var(--akzent-hell);
 }
-
 .knopf-klein {
-  min-height: 44px;
-  padding: 0.5rem 1rem;
-  font-size: 0.9375rem;
+min-height: 44px;
+padding: 0.5rem 1rem;
+font-size: 0.9375rem;
 }
-
 .knopfreihe {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 1.5rem 0;
+display: flex;
+flex-wrap: wrap;
+gap: 0.75rem;
+margin: 1.5rem 0;
 }
-
-/* Zwei kleine Schritte neben dem Hauptknopf: Infogespräch und Playbook. Kleiner und ruhiger als die Knöpfe, Tippfläche
-   44 px. Schmal stehen sie als eigene Zeile nebeneinander, der Text darf dort zweizeilig werden. */
 .einstieg {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem;
+margin: 0;
+padding: 0;
+list-style: none;
 }
-
 .einstieg li {
-  display: flex;
+display: flex;
 }
-
 .einstieg-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.3rem 0.875rem;
-  border: 1px solid var(--linie);
-  border-radius: 6px;
-  color: var(--text);
-  font-family: var(--schrift-titel);
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.2;
-  text-decoration: none;
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+min-height: 44px;
+padding: 0.3rem 0.875rem;
+border: 1px solid var(--linie);
+border-radius: 6px;
+color: var(--text);
+font-family: var(--schrift-titel);
+font-size: 0.875rem;
+font-weight: 600;
+line-height: 1.2;
+text-decoration: none;
 }
-
 .einstieg-link:hover {
-  background: var(--buehne-2);
-  border-color: var(--akzent-hell);
-  color: var(--text);
+background: var(--buehne-2);
+border-color: var(--akzent-hell);
+color: var(--text);
 }
-
 .einstieg-zeichen {
-  flex: none;
-  width: 1.125rem;
-  height: 1.125rem;
-  fill: none;
-  stroke: var(--akzent-hell);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+flex: none;
+width: 1.125rem;
+height: 1.125rem;
+fill: none;
+stroke: var(--akzent-hell);
+stroke-width: 1.8;
+stroke-linecap: round;
+stroke-linejoin: round;
 }
-
 @media (max-width: 47.99rem) {
-  .knopfreihe > .einstieg {
-    display: grid;
-    flex-basis: 100%;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
-  }
-
-  .einstieg-link {
-    width: 100%;
-  }
+.knopfreihe > .einstieg {
+display: grid;
+flex-basis: 100%;
+grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
 }
-
-/* Sehr schmal (bis 384 px bei Grundschrift 16): engerer Innenabstand und etwas kleinere Schrift, damit jeder Schritt
-   höchstens zweizeilig bleibt und die Startkarte über der festen Leiste endet. */
+.einstieg-link {
+width: 100%;
+}
+}
 @media (max-width: 24rem) {
-  .einstieg-link {
-    gap: 0.375rem;
-    padding: 0.3rem 0.5rem;
-    font-size: 0.8125rem;
-  }
-
-  .einstieg-zeichen {
-    width: 1rem;
-    height: 1rem;
-  }
+.einstieg-link {
+gap: 0.375rem;
+padding: 0.3rem 0.5rem;
+font-size: 0.8125rem;
 }
-
+.einstieg-zeichen {
+width: 1rem;
+height: 1rem;
+}
+}
 .dachzeile {
-  font-family: var(--schrift-titel);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--akzent-hell);
-  margin-bottom: 0.75rem;
+font-family: var(--schrift-titel);
+font-size: 0.8125rem;
+font-weight: 700;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: var(--akzent-hell);
+margin-bottom: 0.75rem;
 }
-
 .einleitung {
-  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
-  color: var(--text-leise);
-  max-width: 44rem;
+font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+color: var(--text-leise);
+max-width: 44rem;
 }
-
-/* Sichtbares Stand-Datum auf Startseite, Ausbildung und Fragen; Farbe vom Abschnitt, damit der Kontrast bleibt. */
 .stand-text {
-  margin-top: 1.5rem;
-  font-size: 0.875rem;
+margin-top: 1.5rem;
+font-size: 0.875rem;
 }
-
-/* Bildebenen: Ohne Bild bleibt die Fläche dunkel und lesbar. */
 .ebenen {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
+position: absolute;
+inset: 0;
+z-index: 0;
+overflow: hidden;
+pointer-events: none;
 }
-
 .ebene {
-  position: absolute;
-  inset: 0;
-  display: block;
+position: absolute;
+inset: 0;
+display: block;
 }
-
 .ebene img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+width: 100%;
+height: 100%;
+object-fit: cover;
 }
-
-/* Hero */
 .hero {
-  position: relative;
-  isolation: isolate;
-  padding: clamp(2.5rem, 8vh, 6rem) 0 clamp(2.5rem, 6vh, 4rem);
-  background:
-    radial-gradient(60rem 30rem at 85% 10%, var(--schein), transparent 70%),
-    linear-gradient(180deg, var(--buehne) 0%, var(--buehne-2) 100%);
+position: relative;
+isolation: isolate;
+padding: clamp(2.5rem, 8vh, 6rem) 0 clamp(2.5rem, 6vh, 4rem);
+background:
+radial-gradient(60rem 30rem at 85% 10%, var(--schein), transparent 70%),
+linear-gradient(180deg, var(--buehne) 0%, var(--buehne-2) 100%);
 }
-
 .hero-text,
 .hero .plan {
-  position: relative;
-  z-index: 1;
+position: relative;
+z-index: 1;
 }
-
 .unterzeile {
-  font-size: clamp(1.1875rem, 1rem + 1vw, 1.625rem);
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 1.25rem;
+font-size: clamp(1.1875rem, 1rem + 1vw, 1.625rem);
+font-weight: 600;
+color: var(--text);
+margin-bottom: 1.25rem;
 }
-
 .einstiege {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  padding: 0;
-  margin: 0 0 2rem;
+list-style: none;
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem 1.5rem;
+padding: 0;
+margin: 0 0 2rem;
 }
-
 .einstiege a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 600;
+display: inline-flex;
+align-items: center;
+min-height: 44px;
+font-weight: 600;
 }
-
 .einstiege a::after {
-  content: '';
-  width: 0.45em;
-  height: 0.45em;
-  margin-left: 0.5em;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg) translateY(-0.15em);
+content: '';
+width: 0.45em;
+height: 0.45em;
+margin-left: 0.5em;
+border-right: 2px solid currentColor;
+border-bottom: 2px solid currentColor;
+transform: rotate(45deg) translateY(-0.15em);
 }
-
-/* Gebäudeplan als Liste: echte Links, auch ohne JavaScript */
 .plan {
-  margin-top: 1rem;
+margin-top: 1rem;
 }
-
 .plan-titel {
-  font-family: var(--schrift-titel);
-  font-weight: 600;
-  color: var(--text-leise);
-  margin-bottom: 0.5rem;
+font-family: var(--schrift-titel);
+font-weight: 600;
+color: var(--text-leise);
+margin-bottom: 0.5rem;
 }
-
 .plan-liste {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-  gap: 0.5rem;
-  padding: 0;
-  margin: 0;
+list-style: none;
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+gap: 0.5rem;
+padding: 0;
+margin: 0;
 }
-
 .plan-liste a {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 48px;
-  padding: 0.5rem 0.875rem;
-  background: var(--plan-feld);
-  border: 1px solid var(--linie);
-  border-radius: 6px;
-  color: var(--text);
-  text-decoration: none;
+display: flex;
+align-items: center;
+gap: 0.75rem;
+min-height: 48px;
+padding: 0.5rem 0.875rem;
+background: var(--plan-feld);
+border: 1px solid var(--linie);
+border-radius: 6px;
+color: var(--text);
+text-decoration: none;
 }
-
 .plan-liste a::before {
-  content: '';
-  flex: none;
-  width: 0.75rem;
-  height: 1rem;
-  border-radius: 2px;
-  background: var(--akzent);
-  box-shadow: 0 0 0.75rem var(--plan-schein);
+content: '';
+flex: none;
+width: 0.75rem;
+height: 1rem;
+border-radius: 2px;
+background: var(--akzent);
+box-shadow: 0 0 0.75rem var(--plan-schein);
 }
-
 .plan-liste a:hover {
-  border-color: var(--akzent-hell);
+border-color: var(--akzent-hell);
 }
-
-/* Stationen: ohne JavaScript untereinander, je Station Bild und Halt */
 .station,
 .kapitel {
-  position: relative;
-  isolation: isolate;
-  padding: clamp(3rem, 10vh, 6rem) 0;
-  border-top: 1px solid var(--linie);
+position: relative;
+isolation: isolate;
+padding: clamp(3rem, 10vh, 6rem) 0;
+border-top: 1px solid var(--linie);
 }
-
 .station > .rahmen,
 .kapitel > .rahmen {
-  position: relative;
-  z-index: 1;
+position: relative;
+z-index: 1;
 }
-
 .station:nth-of-type(even) {
-  background: linear-gradient(180deg, var(--buehne-2), var(--buehne));
+background: linear-gradient(180deg, var(--buehne-2), var(--buehne));
 }
-
 .station-weiter {
-  margin: 1.25rem 0 0;
+margin: 1.25rem 0 0;
 }
-
 .station-weiter a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 600;
+display: inline-flex;
+align-items: center;
+min-height: 44px;
+font-weight: 600;
 }
-
-/* Stimmen */
 .stimme {
-  margin: 1.5rem 0 0;
-  padding: 1.25rem 1.375rem 1.25rem 1.5rem;
-  border-left: 3px solid var(--akzent);
-  background: var(--stimme-grund);
-  border-radius: 0 10px 10px 0;
+margin: 1.5rem 0 0;
+padding: 1.25rem 1.375rem 1.25rem 1.5rem;
+border-left: 3px solid var(--akzent);
+background: var(--stimme-grund);
+border-radius: 0 10px 10px 0;
 }
-
 .stimme blockquote {
-  margin: 0;
+margin: 0;
 }
-
 .stimme blockquote p {
-  font-size: 1.125rem;
-  line-height: 1.5;
-  margin: 0 0 0.75rem;
+font-size: 1.125rem;
+line-height: 1.5;
+margin: 0 0 0.75rem;
 }
-
 .stimme figcaption {
-  font-size: 0.9375rem;
-  color: var(--text-leise);
+font-size: 0.9375rem;
+color: var(--text-leise);
 }
-
 .stimme-text {
-  border-left-style: dashed;
+border-left-style: dashed;
 }
-
 .stimmen-raster {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-  gap: 1rem;
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+gap: 1rem;
 }
-
 .stimmen-raster .stimme {
-  margin: 0;
+margin: 0;
 }
-
-/* Ausbildung */
 .eckdaten {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 1rem;
-  margin: 2rem 0;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+gap: 1rem;
+margin: 2rem 0;
 }
-
-/* Erhabene Kachel mit kurzem Reiter oben, ohne Ziffern. Die Ausbildung (R2) legt Fläche, Ecken, Tiefe und Reiter
-   unten selbst fest. */
 .eckdaten div {
-  position: relative;
-  padding: 1rem 1.125rem;
-  background: var(--kachel-flaeche);
-  border: 1px solid var(--kachel-rand);
-  border-radius: var(--kachel-radius);
-  box-shadow: var(--lichtkante), var(--hebung-1);
+position: relative;
+padding: 1rem 1.125rem;
+background: var(--kachel-flaeche);
+border: 1px solid var(--kachel-rand);
+border-radius: var(--kachel-radius);
+box-shadow: var(--lichtkante), var(--hebung-1);
 }
-
 .eckdaten div::after {
-  content: '';
-  position: absolute;
-  left: 1.125rem;
-  top: -1px;
-  width: 2.5rem;
-  height: 4px;
-  background: var(--akzent);
+content: '';
+position: absolute;
+left: 1.125rem;
+top: -1px;
+width: 2.5rem;
+height: 4px;
+background: var(--akzent);
 }
-
 .eckdaten dt {
-  font-family: var(--schrift-titel);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--akzent-hell);
-  margin-bottom: 0.25rem;
+font-family: var(--schrift-titel);
+font-size: 0.8125rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(--akzent-hell);
+margin-bottom: 0.25rem;
 }
-
 .eckdaten dd {
-  margin: 0;
+margin: 0;
 }
-
-/* Kasten "Auf einen Blick": schmal einspaltig, mittel zwei Spalten mit der letzten Karte über die ganze Breite,
-   breit drei Karten je Reihe (bei fünf Karten unten zwei breitere). Karten einer Reihe sind gleich hoch (Raster dehnt). */
 .eckdaten-blick {
-  grid-template-columns: minmax(0, 1fr);
+grid-template-columns: minmax(0, 1fr);
 }
-
 @media (min-width: 46rem) and (max-width: 63.99rem) {
-  .eckdaten-blick {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .eckdaten-blick > div:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
+.eckdaten-blick {
+grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-
+.eckdaten-blick > div:last-child:nth-child(odd) {
+grid-column: 1 / -1;
+}
+}
 @media (min-width: 64rem) {
-  .eckdaten-blick {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  .eckdaten-blick > div {
-    grid-column: span 2;
-  }
-
-  /* Nur bei genau fünf Karten: unten zwei breitere. Mit sechs Karten (Kosten) drei plus drei. */
-  .eckdaten-blick > div:nth-child(4):nth-last-child(2),
-  .eckdaten-blick > div:nth-child(5):last-child {
-    grid-column: span 3;
-  }
+.eckdaten-blick {
+grid-template-columns: repeat(6, minmax(0, 1fr));
 }
-
+.eckdaten-blick > div {
+grid-column: span 2;
+}
+.eckdaten-blick > div:nth-child(4):nth-last-child(2),
+.eckdaten-blick > div:nth-child(5):last-child {
+grid-column: span 3;
+}
+}
 .stufen,
 .liste,
 .schritte {
-  padding-left: 1.4em;
-  margin: 0 0 2rem;
-  max-width: 48rem;
+padding-left: 1.4em;
+margin: 0 0 2rem;
+max-width: 48rem;
 }
-
 .stufen li,
 .liste li,
 .schritte li {
-  margin-bottom: 0.625rem;
-  padding-left: 0.25em;
+margin-bottom: 0.625rem;
+padding-left: 0.25em;
 }
-
 .stufen li::marker,
 .schritte li::marker {
-  color: var(--akzent-hell);
-  font-family: var(--schrift-titel);
-  font-weight: 700;
+color: var(--akzent-hell);
+font-family: var(--schrift-titel);
+font-weight: 700;
 }
-
 .liste li::marker {
-  color: var(--akzent-hell);
+color: var(--akzent-hell);
 }
-
 .zielgruppen {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+gap: 1rem;
+margin-top: 1rem;
 }
-
 .zielgruppe {
-  padding: 1.25rem 1.375rem;
-  background: var(--kachel-flaeche);
-  border: 1px solid var(--kachel-rand);
-  border-top: 4px solid var(--akzent);
-  border-radius: var(--kachel-radius);
-  box-shadow: var(--lichtkante), var(--hebung-1);
-  scroll-margin-top: 1rem;
+padding: 1.25rem 1.375rem;
+background: var(--kachel-flaeche);
+border: 1px solid var(--kachel-rand);
+border-top: 4px solid var(--akzent);
+border-radius: var(--kachel-radius);
+box-shadow: var(--lichtkante), var(--hebung-1);
+scroll-margin-top: 1rem;
 }
-
 .zielgruppe p {
-  margin: 0;
-  color: var(--text-leise);
+margin: 0;
+color: var(--text-leise);
 }
-
-/* Seite Ausbildung im Magazinstil: Faktenkasten mit Reiter und Tiefe, Stufen mit grossen Ziffern, Sessions als
-   Bandzeilen ohne Ziffern, Zielgruppen als Karten, Stimmen als grosse Zitate. Abstände der Abschnitte bleiben wie auf
-   allen Seiten, damit der Weg zur Anmeldung nicht länger wird. */
 .seite-ausbildung .eckdaten {
-  gap: 1.25rem;
+gap: 1.25rem;
 }
-
-/* Warmer Schein oben in den Fakten. Der Rand bleibt die Linie wie vor dem Farbmodus (R2 nur über Tokens). */
 .seite-ausbildung .eckdaten div {
-  position: relative;
-  padding: 1.5rem 1.5rem 1.4rem;
-  background: linear-gradient(180deg, var(--kachel-glut), transparent 3.5rem), var(--karte-grund);
-  border-color: var(--linie);
-  border-radius: var(--kachel-radius);
-  box-shadow: var(--karte-tiefe);
+position: relative;
+padding: 1.5rem 1.5rem 1.4rem;
+background: linear-gradient(180deg, var(--kachel-glut), transparent 3.5rem), var(--karte-grund);
+border-color: var(--linie);
+border-radius: var(--kachel-radius);
+box-shadow: var(--karte-tiefe);
 }
-
 .seite-ausbildung .eckdaten div::after {
-  content: '';
-  position: absolute;
-  left: -1px;
-  top: -1px;
-  width: 3rem;
-  height: 4px;
-  background: var(--akzent);
+content: '';
+position: absolute;
+left: -1px;
+top: -1px;
+width: 3rem;
+height: 4px;
+background: var(--akzent);
 }
-
 .seite-ausbildung .eckdaten dd {
-  font-size: 1.0625rem;
-  line-height: 1.5;
+font-size: 1.0625rem;
+line-height: 1.5;
 }
-
 .seite-ausbildung :is(#stufen, #sessions) ol {
-  list-style: none;
-  padding: 0;
-  max-width: 52rem;
+list-style: none;
+padding: 0;
+max-width: 52rem;
 }
-
 .seite-ausbildung :is(#stufen, #sessions) strong {
-  display: block;
-  font: 600 1.2rem/1.3 var(--schrift-titel);
+display: block;
+font: 600 1.2rem/1.3 var(--schrift-titel);
 }
-
 .seite-ausbildung #stufen ol {
-  counter-reset: stufe;
+counter-reset: stufe;
 }
-
 .seite-ausbildung #stufen li {
-  counter-increment: stufe;
-  position: relative;
-  margin: 0;
-  padding: 1.6rem 0 1.6rem clamp(4.25rem, 3rem + 4vw, 6.5rem);
-  border-top: 1px solid var(--linie);
+counter-increment: stufe;
+position: relative;
+margin: 0;
+padding: 1.6rem 0 1.6rem clamp(4.25rem, 3rem + 4vw, 6.5rem);
+border-top: 1px solid var(--linie);
 }
-
 .seite-ausbildung #stufen li::before {
-  content: counter(stufe, decimal-leading-zero) / '';
-  position: absolute;
-  left: 0;
-  top: 1.2rem;
-  font: 800 clamp(2.5rem, 2rem + 2vw, 3.5rem)/1 var(--schrift-titel);
-  letter-spacing: -0.04em;
-  color: var(--akzent-hell);
+content: counter(stufe, decimal-leading-zero) / '';
+position: absolute;
+left: 0;
+top: 1.2rem;
+font: 800 clamp(2.5rem, 2rem + 2vw, 3.5rem)/1 var(--schrift-titel);
+letter-spacing: -0.04em;
+color: var(--akzent-hell);
 }
-
 .seite-ausbildung #sessions li {
-  margin: 0 0 0.75rem;
-  padding: 1.25rem 1.5rem;
-  background: var(--karte-grund);
-  border-left: 4px solid var(--akzent);
-  border-radius: 0 var(--kachel-radius) var(--kachel-radius) 0;
-  box-shadow: var(--karte-tiefe);
+margin: 0 0 0.75rem;
+padding: 1.25rem 1.5rem;
+background: var(--karte-grund);
+border-left: 4px solid var(--akzent);
+border-radius: 0 var(--kachel-radius) var(--kachel-radius) 0;
+box-shadow: var(--karte-tiefe);
 }
-
 .seite-ausbildung .zielgruppe {
-  padding: 1.75rem 1.6rem;
-  background: var(--karte-grund);
-  border: 0;
-  border-top: 4px solid var(--akzent);
-  border-radius: var(--kachel-radius);
-  box-shadow: var(--karte-tiefe);
+padding: 1.75rem 1.6rem;
+background: var(--karte-grund);
+border: 0;
+border-top: 4px solid var(--akzent);
+border-radius: var(--kachel-radius);
+box-shadow: var(--karte-tiefe);
 }
-
 .seite-ausbildung .zielgruppe h3 {
-  font-size: 1.35rem;
+font-size: 1.35rem;
 }
-
 .seite-ausbildung .abschnitt .stimme {
-  margin-top: 2rem;
-  padding: 0.25rem 0 0.25rem 1.5rem;
-  border-left-width: 4px;
-  background: none;
-  border-radius: 0;
+margin-top: 2rem;
+padding: 0.25rem 0 0.25rem 1.5rem;
+border-left-width: 4px;
+background: none;
+border-radius: 0;
 }
-
 .seite-ausbildung .stimme blockquote p {
-  font: 600 clamp(1.25rem, 1rem + 1vw, 1.65rem)/1.35 var(--schrift-titel);
+font: 600 clamp(1.25rem, 1rem + 1vw, 1.65rem)/1.35 var(--schrift-titel);
 }
-
-/* Handy: die Fensterreihe rückt näher an die Dachzeile, damit Anmelden, Infogespräch und Playbook im ersten Bildschirm
-   über der festen Leiste stehen. */
 @media (max-width: 30em) {
-  .seite-ausbildung .unterseite-kopf .fenster {
-    margin-bottom: 0.75rem;
-  }
+.seite-ausbildung .unterseite-kopf .fenster {
+margin-bottom: 0.75rem;
 }
-
-/* Kurze Handyhöhen: ohne Fensterreihe, Titel etwas kleiner, die Knopfreihe rückt vor die Einleitung wie auf den
-   Leistungsseiten. Die Einleitung hat keinen Link; Vorlese- und Tabreihenfolge bleiben wie im Quelltext. */
+}
 @media (max-width: 47.99rem) and (max-height: 52rem) {
-  .seite-ausbildung .unterseite-kopf > .rahmen {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .seite-ausbildung .unterseite-kopf .fenster {
-    display: none;
-  }
-
-  .seite-ausbildung .unterseite-kopf h1 {
-    font-size: 1.75rem;
-  }
-
-  .seite-ausbildung .unterseite-kopf .einleitung,
-  .seite-ausbildung .unterseite-kopf .stand-text {
-    order: 1;
-  }
-
-  .seite-ausbildung .unterseite-kopf .einleitung {
-    margin-bottom: 0;
-  }
-
-  .seite-ausbildung .unterseite-kopf .knopfreihe {
-    margin: 0.25rem 0 1.25rem;
-  }
+.seite-ausbildung .unterseite-kopf > .rahmen {
+display: flex;
+flex-direction: column;
 }
-
-/* Fragen und Antworten */
+.seite-ausbildung .unterseite-kopf .fenster {
+display: none;
+}
+.seite-ausbildung .unterseite-kopf h1 {
+font-size: 1.75rem;
+}
+.seite-ausbildung .unterseite-kopf .einleitung,
+.seite-ausbildung .unterseite-kopf .stand-text {
+order: 1;
+}
+.seite-ausbildung .unterseite-kopf .einleitung {
+margin-bottom: 0;
+}
+.seite-ausbildung .unterseite-kopf .knopfreihe {
+margin: 0.25rem 0 1.25rem;
+}
+}
 details {
-  border-bottom: 1px solid var(--linie);
+border-bottom: 1px solid var(--linie);
 }
-
 summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 48px;
-  padding: 0.875rem 0;
-  font-family: var(--schrift-titel);
-  font-weight: 600;
-  cursor: pointer;
-  list-style: none;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 1rem;
+min-height: 48px;
+padding: 0.875rem 0;
+font-family: var(--schrift-titel);
+font-weight: 600;
+cursor: pointer;
+list-style: none;
 }
-
 summary::-webkit-details-marker {
-  display: none;
+display: none;
 }
-
 summary::after {
-  content: '';
-  flex: none;
-  width: 0.6rem;
-  height: 0.6rem;
-  border-right: 2px solid var(--akzent-hell);
-  border-bottom: 2px solid var(--akzent-hell);
-  transform: rotate(45deg);
+content: '';
+flex: none;
+width: 0.6rem;
+height: 0.6rem;
+border-right: 2px solid var(--akzent-hell);
+border-bottom: 2px solid var(--akzent-hell);
+transform: rotate(45deg);
 }
-
-details[open] summary::after {
-  transform: rotate(-135deg);
+details[open] > summary::after {
+transform: rotate(-135deg);
 }
-
 details p {
-  color: var(--text-leise);
-  padding-bottom: 1rem;
-  margin: 0;
+color: var(--text-leise);
+padding-bottom: 1rem;
+margin: 0;
 }
-
-/* Finale */
 .finale {
-  background:
-    radial-gradient(50rem 26rem at 50% 0%, var(--schein), transparent 70%),
-    var(--buehne);
+background:
+radial-gradient(50rem 26rem at 50% 0%, var(--schein), transparent 70%),
+var(--buehne);
 }
-
 .schlusszeile {
-  font-size: clamp(1.875rem, 1.2rem + 3.2vw, 3.5rem);
-  max-width: 22ch;
+font-size: clamp(1.875rem, 1.2rem + 3.2vw, 3.5rem);
+max-width: 22ch;
 }
-
 .personen {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: 1rem;
-  margin: 2rem 0;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+gap: 1rem;
+margin: 2rem 0;
 }
-
 .person {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
+display: flex;
+gap: 1rem;
+align-items: flex-start;
 }
-
 .person p {
-  margin: 0;
-  min-width: 0;
-  color: var(--text-leise);
+margin: 0;
+min-width: 0;
+color: var(--text-leise);
 }
-
-/* Porträts der Gesprächspersonen: feste Masse (80 x 80 im HTML), rund zugeschnitten, kein Verschieben beim Laden. */
 .portrait-rahmen {
-  flex: none;
-  display: block;
-  line-height: 0;
+flex: none;
+display: block;
+line-height: 0;
 }
-
 .portrait {
-  display: block;
-  width: 5rem;
-  height: 5rem;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 50%;
-  background: var(--buehne-2);
-  border: 2px solid var(--akzent);
+display: block;
+width: 5rem;
+height: 5rem;
+aspect-ratio: 1;
+object-fit: cover;
+border-radius: 50%;
+background: var(--buehne-2);
+border: 2px solid var(--akzent);
 }
-
 .hinweis {
-  font-size: 0.9375rem;
-  color: var(--text-leise);
-  max-width: 44rem;
+font-size: 0.9375rem;
+color: var(--text-leise);
+max-width: 44rem;
 }
-
-/* Linkliste der Fehlerseite: jeder Link eine Tippfläche von mindestens 44 px Höhe, wie alle Bedienziele, und nur so
-   breit wie sein Text, damit Klickfläche und Fokusrahmen nicht über die ganze Liste reichen. */
 .wegliste {
-  margin: 0 0 1.5rem;
+margin: 0 0 1.5rem;
 }
-
 .wegliste a {
-  display: block;
-  width: fit-content;
-  min-height: 44px;
-  padding: 0.55rem 0;
+display: block;
+width: fit-content;
+min-height: 44px;
+padding: 0.55rem 0;
 }
-
-/* Fuss */
 .fuss {
-  border-top: 1px solid var(--linie);
-  padding: 2rem 0 2.5rem;
-  font-size: 0.9375rem;
-  color: var(--text-leise);
+border-top: 1px solid var(--linie);
+padding: 2rem 0 2.5rem;
+font-size: 0.9375rem;
+color: var(--text-leise);
 }
-
 .fuss-raster {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem 2rem;
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+gap: 1rem 2rem;
 }
-
 .fuss-firma {
-  margin: 0;
+margin: 0;
 }
-
 .fuss-links {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
-  padding: 0;
-  margin: 0;
+list-style: none;
+display: flex;
+flex-wrap: wrap;
+gap: 0 1.25rem;
+padding: 0;
+margin: 0;
 }
-
 .fuss-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+display: inline-flex;
+align-items: center;
+min-height: 44px;
 }
-
-/* Unterseiten (Datenschutz, Impressum) */
 .textseite {
-  padding: clamp(2rem, 6vh, 4rem) 0 clamp(3rem, 8vh, 5rem);
+padding: clamp(2rem, 6vh, 4rem) 0 clamp(3rem, 8vh, 5rem);
 }
-
 .textseite h2 {
-  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem);
-  margin-top: 2rem;
+font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem);
+margin-top: 2rem;
 }
-
 .textseite p,
 .textseite li {
-  color: var(--text-leise);
-  max-width: 46rem;
+color: var(--text-leise);
+max-width: 46rem;
 }
-
 .textseite address {
-  font-style: normal;
-  color: var(--text-leise);
-  margin-bottom: 1em;
+font-style: normal;
+color: var(--text-leise);
+margin-bottom: 1em;
 }
-
 .link-start {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 600;
+display: inline-flex;
+align-items: center;
+min-height: 44px;
+font-weight: 600;
 }
-
-/* Unterseiten Ausbildung und Fragen: dieselbe Nacht, ruhigeres Licht, keine Bewegung */
 .unterseite-kopf {
-  position: relative;
-  isolation: isolate;
-  padding: clamp(1rem, 3vh, 2rem) 0 clamp(2.5rem, 7vh, 4.5rem);
-  background:
-    radial-gradient(48rem 24rem at 88% 0%, var(--schein), transparent 70%),
-    linear-gradient(180deg, var(--buehne) 0%, var(--buehne-2) 100%);
-  border-bottom: 1px solid var(--linie);
+position: relative;
+isolation: isolate;
+padding: clamp(1rem, 3vh, 2rem) 0 clamp(2.5rem, 7vh, 4.5rem);
+background:
+radial-gradient(48rem 24rem at 88% 0%, var(--schein), transparent 70%),
+linear-gradient(180deg, var(--buehne) 0%, var(--buehne-2) 100%);
+border-bottom: 1px solid var(--linie);
 }
-
-/* Sieben Fenster, einige erleuchtet: das Gebäude der Startseite als ruhiges Zeichen */
 .fenster {
-  display: flex;
-  gap: 0.5rem;
-  margin: 0 0 1.75rem;
+display: flex;
+gap: 0.5rem;
+margin: 0 0 1.75rem;
 }
-
 .fenster span {
-  width: 1.25rem;
-  height: 1.625rem;
-  border-radius: 2px;
-  background: var(--buehne-2);
-  border: 1px solid var(--linie);
+width: 1.25rem;
+height: 1.625rem;
+border-radius: 2px;
+background: var(--buehne-2);
+border: 1px solid var(--linie);
 }
-
 .fenster span.an {
-  background: var(--akzent);
-  border-color: var(--akzent-hell);
-  box-shadow: 0 0 0.9rem var(--akzent);
+background: var(--akzent);
+border-color: var(--akzent-hell);
+box-shadow: 0 0 0.9rem var(--akzent);
 }
-
 .brotkrumen ol {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.5rem;
-  padding: 0;
-  margin: 0 0 1rem;
-  font-size: 0.9375rem;
-  color: var(--text-leise);
+list-style: none;
+display: flex;
+flex-wrap: wrap;
+gap: 0 0.5rem;
+padding: 0;
+margin: 0 0 1rem;
+font-size: 0.9375rem;
+color: var(--text-leise);
 }
-
 .brotkrumen li {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+display: inline-flex;
+align-items: center;
+min-height: 44px;
 }
-
 .brotkrumen li + li::before {
-  content: '/';
-  margin-right: 0.5rem;
-  color: var(--text-leise);
+content: '/';
+margin-right: 0.5rem;
+color: var(--text-leise);
 }
-
 .brotkrumen a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+display: inline-flex;
+align-items: center;
+min-height: 44px;
 }
-
 .abschnitt {
-  padding: clamp(2.25rem, 7vh, 4rem) 0;
-  border-top: 1px solid var(--linie);
-  scroll-margin-top: 1rem;
+padding: clamp(2.25rem, 7vh, 4rem) 0;
+border-top: 1px solid var(--linie);
+scroll-margin-top: 1rem;
 }
-
 .unterseite-kopf + .abschnitt {
-  border-top: 0;
+border-top: 0;
 }
-
 .abschnitt > .rahmen > p,
 .abschnitt > .rahmen > ul,
 .abschnitt > .rahmen > ol {
-  max-width: 46rem;
+max-width: 46rem;
 }
-
 .abschnitt .stimme {
-  max-width: 46rem;
+max-width: 46rem;
 }
-
-/* Schmale Handys: der Kopf zeigt nur die Marke, der Buchungsknopf steht direkt darunter im Hero */
 @media (max-width: 25rem) {
-  .kopf .knopf-klein {
-    display: none;
-  }
+.kopf .knopf-klein {
+display: none;
 }
-
+}
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+html {
+scroll-behavior: auto;
 }
-
+*,
+*::before,
+*::after {
+animation-duration: 0.01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: 0.01ms !important;
+}
+}
 @media (forced-colors: active) {
-  .knopf,
-  .stimme {
-    border: 1px solid CanvasText;
-  }
+.knopf,
+.stimme {
+border: 1px solid CanvasText;
 }
-
-/* Wörter mit Bindestrich in Titeln nicht trennen, "KI-" bleibt nie allein am Zeilenende. */
+}
 .ganz {
-  white-space: nowrap;
+white-space: nowrap;
 }
-
-/* Schmale Bildschirme, gemessen in Schriftgrössen (em in Medienabfragen folgt der Systemschrift: bei 16 px unter
-   480 px, bei 24 px unter 720 px): Als Block in der Zeile wandert das ganze Wort weiter auf die nächste Zeile. Nur
-   wenn es allein breiter ist als die Zeile, begrenzt max-width den Block und das Wort bricht innen um, statt über den
-   Rand zu laufen. In Knöpfen (Flex) schrumpft es nicht unter seine ganze Breite, höchstens auf die des Knopfs. */
 @media (max-width: 29.99em) {
-  .ganz {
-    display: inline-block;
-    flex-shrink: 0;
-    max-width: 100%;
-    white-space: normal;
-    overflow-wrap: break-word;
-    text-decoration: inherit;
-  }
+.ganz {
+display: inline-block;
+flex-shrink: 0;
+max-width: 100%;
+white-space: normal;
+overflow-wrap: break-word;
+text-decoration: inherit;
 }
-
-/* Silbentrennung nur im Fliesstext: Titel und Wortpaare trennen nicht automatisch. */
+}
 h1,
 h2,
 h3,
 .ganz {
-  hyphens: manual;
+hyphens: manual;
 }
-
-/* ---------- Menü im Kopf: nur was beim ersten Bild sichtbar ist ----------
-   Ohne JavaScript über details und summary bedienbar. Tafel, offenes Handy-Menü und Fuss stehen in menue.css am Ende
-   des Körpers; beim Laden sind sie verborgen oder weit unten. Das Skript schliesst nur. */
-
-/* Farben des Menüs (--menue-grund, --menue-text, --menue-akzent) stehen im Tokenblock oben. */
 :root {
-  --kurve: cubic-bezier(0.2, 0, 0.2, 1);
+--kurve: cubic-bezier(0.2, 0, 0.2, 1);
+--kopf-fest: 0px;
 }
-
+html {
+scroll-padding-top: var(--kopf-fest);
+}
 .kopf {
-  position: relative;
-  z-index: 50;
+position: relative;
+z-index: 50;
 }
-
-/* Banner und freie Wall liegen über der Kopfzeile, ein offenes Menü wieder darüber. */
 .kopf:has(details[open]) {
-  z-index: 70;
+z-index: 70;
 }
-
 .menue {
-  order: 3;
-  flex: 1 0 100%;
+order: 3;
+flex: 1 0 100%;
 }
-
 .menue details {
-  border-bottom: 0;
+border-bottom: 0;
 }
-
 .menue-klapp > summary,
 .menue-unter > summary {
-  list-style: none;
-  cursor: pointer;
+list-style: none;
+cursor: pointer;
 }
-
-/* Der Abstand der Aufklapper bei den Fragen (summary, gap 1rem) gilt im Menü nicht: Der Pfeil steht direkt neben
-   «Leistungen», sonst klafft am Desktop eine Lücke und dem waagrechten Menü fehlt Platz. */
 .menue-unter > summary {
-  gap: 0;
+gap: 0;
 }
-
 .menue-klapp > summary::-webkit-details-marker,
 .menue-unter > summary::-webkit-details-marker {
-  display: none;
+display: none;
 }
-
-/* Menüknopf: oben rechts im Kopf, Tippfläche mindestens 44 px */
 .menue-knopf {
-  position: absolute;
-  top: 1rem;
-  right: var(--rand);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0.5rem 0.875rem;
-  border: 1px solid var(--linie);
-  border-radius: 6px;
-  background: var(--buehne-2);
-  color: var(--text);
-  font-family: var(--schrift-titel);
-  font-weight: 600;
-  font-size: 0.9375rem;
+position: absolute;
+top: 1rem;
+right: var(--rand);
+display: inline-flex;
+align-items: center;
+gap: 0.625rem;
+min-height: 44px;
+min-width: 44px;
+padding: 0.5rem 0.875rem;
+border: 1px solid var(--linie);
+border-radius: 6px;
+background: var(--buehne-2);
+color: var(--text);
+font-family: var(--schrift-titel);
+font-weight: 600;
+font-size: 0.9375rem;
 }
-
 .menue-knopf::after {
-  display: none;
+display: none;
 }
-
-/* Enger Kopf (schmales Handy, auch bei grosser Systemschrift, da in rem): nur das Symbol, der Name "Menü" bleibt für
-   Vorlesegeräte erhalten. */
 @media (max-width: 30rem) {
-  .marke {
-    max-width: calc(100% - 4rem);
-  }
-
-  .menue-text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .menue-knopf {
-    gap: 0;
-  }
+.marke {
+max-width: calc(100% - 4rem);
 }
-
+.menue-text {
+position: absolute;
+width: 1px;
+height: 1px;
+margin: -1px;
+padding: 0;
+overflow: hidden;
+clip-path: inset(50%);
+white-space: nowrap;
+}
+.menue-knopf {
+gap: 0;
+}
+}
 .menue-knopf:hover {
-  border-color: var(--akzent-hell);
+border-color: var(--akzent-hell);
 }
-
 .menue-symbol,
 .menue-symbol::before,
 .menue-symbol::after {
-  display: block;
-  width: 1.125rem;
-  height: 2px;
-  border-radius: 1px;
-  background: currentColor;
-  transition: transform 0.25s var(--kurve), background-color 0.25s var(--kurve);
+display: block;
+width: 1.125rem;
+height: 2px;
+border-radius: 1px;
+background: currentColor;
+transition: transform 0.25s var(--kurve), background-color 0.25s var(--kurve);
 }
-
 .menue-symbol {
-  position: relative;
+position: relative;
 }
-
 .menue-symbol::before,
 .menue-symbol::after {
-  content: '';
-  position: absolute;
-  left: 0;
+content: '';
+position: absolute;
+left: 0;
 }
-
 .menue-symbol::before {
-  top: -6px;
+top: -6px;
 }
-
 .menue-symbol::after {
-  top: 6px;
+top: 6px;
 }
-
 .menue-klapp[open] .menue-symbol {
-  background: transparent;
+background: transparent;
 }
-
 .menue-klapp[open] .menue-symbol::before {
-  transform: translateY(6px) rotate(45deg);
+transform: translateY(6px) rotate(45deg);
 }
-
 .menue-klapp[open] .menue-symbol::after {
-  transform: translateY(-6px) rotate(-45deg);
+transform: translateY(-6px) rotate(-45deg);
 }
-
 .menue-liste {
-  list-style: none;
-  margin: 0.75rem 0 0.5rem;
-  padding: 0;
-  border-top: 1px solid var(--linie);
+list-style: none;
+margin: 0.75rem 0 0.5rem;
+padding: 0;
+border-top: 1px solid var(--linie);
 }
-
 .menue-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 48px;
-  padding: 0.5rem 0.25rem;
-  color: var(--text);
-  font-family: var(--schrift-titel);
-  font-weight: 600;
-  font-size: 1.0625rem;
-  text-decoration: none;
+display: flex;
+align-items: center;
+justify-content: space-between;
+min-height: 48px;
+padding: 0.5rem 0.25rem;
+color: var(--text);
+font-family: var(--schrift-titel);
+font-weight: 600;
+font-size: 1.0625rem;
+text-decoration: none;
 }
-
 .menue-link:hover,
 .menue-link[aria-current='page'],
 .menue-link.aktiv {
-  color: var(--akzent-hell);
+color: var(--akzent-hell);
 }
-
 .menue-unter > summary::after {
-  content: '';
-  flex: none;
-  width: 0.55rem;
-  height: 0.55rem;
-  margin: 0 0.35rem 0.25rem 0.75rem;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg);
-  transition: transform 0.25s var(--kurve);
+content: '';
+flex: none;
+width: 0.55rem;
+height: 0.55rem;
+margin: 0 0.35rem 0.25rem 0.75rem;
+border-right: 2px solid currentColor;
+border-bottom: 2px solid currentColor;
+transform: rotate(45deg);
+transition: transform 0.25s var(--kurve);
 }
-
 .menue-unter[open] > summary::after {
-  transform: translateY(0.25rem) rotate(-135deg);
+transform: translateY(0.25rem) rotate(-135deg);
 }
-
 .menue-buchen {
-  display: none !important;
+display: none !important;
 }
-
-/* Breiter Bildschirm: Punkte nebeneinander. Nur wo der Browser den Inhalt eines geschlossenen details zeigen kann;
-   sonst bleibt der Menüknopf. */
 @media (min-width: 64rem) {
-  @supports selector(::details-content) {
-    .kopf {
-      flex-wrap: nowrap;
-    }
-
-    .menue {
-      order: 0;
-      flex: 0 1 auto;
-      margin-left: auto;
-    }
-
-    .menue-klapp::details-content {
-      content-visibility: visible;
-    }
-
-    .menue-knopf,
-    .menue-buchen-handy {
-      display: none;
-    }
-
-    .menue-buchen {
-      display: inline-flex !important;
-      flex: none;
-    }
-
-    .menue-liste {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      margin: 0;
-      border: 0;
-    }
-
-    .menue-liste > li {
-      border: 0;
-    }
-
-    /* Sprung zu den Infos (Startseite): eine Zeile wie die übrigen Menüpunkte. Im waagrechten Menü erst ab 70rem,
-       darunter fehlt neben Marke, drei Punkten und Knopf der Platz, der Kopf würde höher. Im Klappmenü und in der
-       Startkarte steht der Sprung immer. */
-    .menue-sprung {
-      display: none;
-    }
-
-    .menue-sprung .menue-link {
-      white-space: nowrap;
-    }
-
-    .menue-link {
-      position: relative;
-      min-height: 44px;
-      padding: 0.5rem 0.875rem;
-      font-size: 0.9375rem;
-      border-radius: 6px;
-    }
-
-    /* Unterstreichung in der Leuchtfarbe, wächst bei Zeigen und Fokus */
-    .menue-link::before {
-      content: '';
-      position: absolute;
-      left: 0.875rem;
-      right: 0.875rem;
-      bottom: 0.4rem;
-      height: 2px;
-      background: var(--akzent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.35s var(--kurve);
-    }
-
-    .menue-link:hover::before,
-    .menue-link:focus-visible::before,
-    .menue-link[aria-current='page']::before,
-    .menue-link.aktiv::before,
-    .menue-unter[open] > .menue-link::before {
-      transform: scaleX(1);
-    }
-
-    /* Mit dem vierten Menüpunkt "Praxis" fehlte neben Marke, Sprung und Knopf der Platz, die Marke brach um und der
-       Kopf wurde höher. Nur dann engere Menüpunkte; ohne den Menüpunkt bleibt der Kopf wie bisher. Gemessen von
-       1024 bis 1440 px, auch mit Bildlaufleiste: Kopf einzeilig. */
-    .menue-liste:has(> li > a[href='/praxis/']) .menue-link {
-      padding-left: 0.5rem;
-      padding-right: 0.5rem;
-    }
-
-    .menue-liste:has(> li > a[href='/praxis/']) .menue-link::before {
-      left: 0.5rem;
-      right: 0.5rem;
-    }
-
-    /* Fünfter Menüpunkt «Kostenlos»: ohne Anpassung fehlte von 1024 bis 1440 px Platz, Marke oder Menüpunkt brachen um
-       und der Kopf wurde zu hoch. Nur mit diesem Menüpunkt: engere Punkte, der Sprung steht im waagrechten Menü nicht (er
-       bleibt in der Startkarte und im Klappmenü), der Menüpunkt steht immer einzeilig. */
-    .menue-liste:has(> li > a[href='/free-content/']) .menue-link {
-      padding-left: 0.3125rem;
-      padding-right: 0.3125rem;
-    }
-
-    .menue-liste:has(> li > a[href='/free-content/']) .menue-link::before {
-      left: 0.3125rem;
-      right: 0.3125rem;
-    }
-
-    .menue-liste:has(> li > a[href='/free-content/']) > .menue-sprung {
-      display: none;
-    }
-
-    .menue-liste > li > a.menue-link[href='/free-content/'] {
-      white-space: nowrap;
-    }
-
-    /* Ohne Skript: Tafel nur, solange Zeiger oder Fokus im Untermenü sind, damit sie nichts dauerhaft verdeckt. */
-    html:not(.menue-js) .menue-unter:not(:focus-within):not(:hover) > .menue-panel {
-      display: none;
-    }
-  }
+@supports selector(::details-content) {
+.kopf {
+flex-wrap: nowrap;
 }
-
+.menue {
+order: 0;
+flex: 0 1 auto;
+margin-left: auto;
+}
+.menue-klapp::details-content {
+content-visibility: visible;
+}
+.menue-knopf,
+.menue-buchen-handy {
+display: none;
+}
+.menue-buchen {
+display: inline-flex !important;
+flex: none;
+}
+.menue-liste {
+display: flex;
+align-items: center;
+gap: 0.25rem;
+margin: 0;
+border: 0;
+}
+.menue-liste > li {
+border: 0;
+}
+.menue-sprung {
+display: none;
+}
+.menue-sprung .menue-link {
+white-space: nowrap;
+}
+.menue-link {
+position: relative;
+min-height: 44px;
+padding: 0.5rem 0.875rem;
+font-size: 0.9375rem;
+border-radius: 6px;
+}
+.menue-link::before {
+content: '';
+position: absolute;
+left: 0.875rem;
+right: 0.875rem;
+bottom: 0.4rem;
+height: 2px;
+background: var(--akzent);
+transform: scaleX(0);
+transform-origin: left;
+transition: transform 0.35s var(--kurve);
+}
+.menue-link:hover::before,
+.menue-link:focus-visible::before,
+.menue-link[aria-current='page']::before,
+.menue-link.aktiv::before,
+.menue-unter[open] > .menue-link::before {
+transform: scaleX(1);
+}
+.menue-liste:has(> li > a[href='/praxis/']) .menue-link {
+padding-left: 0.5rem;
+padding-right: 0.5rem;
+}
+.menue-liste:has(> li > a[href='/praxis/']) .menue-link::before {
+left: 0.5rem;
+right: 0.5rem;
+}
+.menue-liste:has(> li > a[href='/free-content/']) .menue-link {
+padding-left: 0.3125rem;
+padding-right: 0.3125rem;
+}
+.menue-liste:has(> li > a[href='/free-content/']) .menue-link::before {
+left: 0.3125rem;
+right: 0.3125rem;
+}
+.menue-liste:has(> li > a[href='/free-content/']) > .menue-sprung {
+display: none;
+}
+.menue-liste > li > a.menue-link[href='/free-content/'] {
+white-space: nowrap;
+}
+html:not(.menue-js) .menue-unter:not(:focus-within):not(:hover) > .menue-panel {
+display: none;
+}
+}
+}
 @media (min-width: 70rem) {
-  @supports selector(::details-content) {
-    .menue-sprung {
-      display: block;
-    }
-  }
+@supports selector(::details-content) {
+.menue-sprung {
+display: block;
 }
-
-
-/* ---------- Feste Leiste unten: Infogespräch und Anmelden ----------
-   Auf jeder Seite immer sichtbar. Links die zwei Buchungslinks fürs Infogespräch, rechts der
-   Anmelde-Knopf, der zur Buchung des Infogesprächs führt, grösser und auffälliger als alles andere in der Leiste. Die Höhe der
-   Leiste steht in --leiste-hoehe; Halte, Einblendungen, Startkarte und Fuss halten über --unten-frei und diese Variable
-   Abstand. Breitenstufen in rem, damit sie der Systemschrift folgen:
-     ab 72rem   ganzer Text der Buchungslinks ("Infogespräch per Teams buchen")
-     ab 46rem   "Teams buchen", "Telefon buchen"
-     ab 21.5rem nur "Teams" und "Telefon" unter dem Zeichen, alles in einer Zeile
-     darunter   zwei Zeilen (sehr schmales Handy oder sehr grosse Schrift), die Leiste wird höher
-   Vorlesegeräte hören immer den ganzen Namen. Bewegung nur über transform und opacity, ohne Verschiebung im Layout. */
-
+}
+}
 :root {
-  --leiste-hoehe: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+--leiste-hoehe: calc(4.25rem + env(safe-area-inset-bottom, 0px));
 }
-
 html {
-  scroll-padding-bottom: calc(var(--leiste-hoehe) + 1.25rem);
+scroll-padding-bottom: calc(var(--leiste-hoehe) + 1.25rem);
 }
-
-/* Der Fuss endet über der Leiste. */
 .fuss {
-  padding-bottom: calc(2.5rem + var(--leiste-hoehe));
+padding-bottom: calc(2.5rem + var(--leiste-hoehe));
 }
-
 .nur-vorlesen {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
+position: absolute;
+width: 1px;
+height: 1px;
+margin: -1px;
+padding: 0;
+overflow: hidden;
+clip-path: inset(50%);
+white-space: nowrap;
+border: 0;
 }
-
 .buchen-leiste {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 30;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.375rem 0.625rem;
-  min-height: var(--leiste-hoehe);
-  /* Rechts der Platz des Gebäudeplans (ab 80rem fest am rechten Rand der Startseite), sonst läuft der Knopf darunter. */
-  padding: 0.4375rem calc(var(--rand) + var(--rechts-frei, 0rem)) calc(0.4375rem + env(safe-area-inset-bottom, 0px)) var(--rand);
-  background: var(--leiste-grund);
-  border-top: 1px solid var(--linie);
-  box-shadow: 0 -4px 14px -8px var(--schatten-weich);
+position: fixed;
+left: 0;
+right: 0;
+bottom: 0;
+z-index: 30;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: flex-end;
+gap: 0.375rem 0.625rem;
+min-height: var(--leiste-hoehe);
+padding: 0.4375rem calc(var(--rand) + var(--rechts-frei, 0rem)) calc(0.4375rem + env(safe-area-inset-bottom, 0px)) var(--rand);
+background: var(--leiste-grund);
+border-top: 1px solid var(--linie);
+box-shadow: 0 -4px 14px -8px var(--schatten-weich);
 }
-
 .buchen-leiste .knopf {
-  flex: none;
-  column-gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 1rem;
-  font-size: 0.9375rem;
+flex: none;
+column-gap: 0.5rem;
+min-height: 2.75rem;
+padding: 0.5rem 1rem;
+font-size: 0.9375rem;
 }
-
 .leiste-buchung .leiste-text {
-  white-space: nowrap;
+white-space: nowrap;
 }
-
-/* Anrufen: auf dem Rechner (ab 64rem) mit sichtbarer Nummer, auf Tablet und Handy nur "Anrufen", sonst bricht die
-   Leiste auf zwei Zeilen um; die Nummer hören Vorlesegeräte immer. */
 .leiste-anruf .nummer {
-  font-variant-numeric: tabular-nums;
+font-variant-numeric: tabular-nums;
 }
-
 @media (max-width: 63.99rem) {
-  .leiste-anruf .nummer {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
+.leiste-anruf .nummer {
+position: absolute;
+width: 1px;
+height: 1px;
+margin: -1px;
+padding: 0;
+overflow: hidden;
+clip-path: inset(50%);
+white-space: nowrap;
+border: 0;
 }
-
-/* Sprung in die Kamerafahrt und an den Anfang der Infos danach (Startkarte): dezente Textlinks unter den Knöpfen,
-   gut lesbar, Ziel mindestens 44 px hoch. */
+}
 .hero-fahrt,
 .hero-sprung {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 0.25rem;
-  color: var(--text);
-  font-family: var(--schrift-titel);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  text-decoration: underline;
-  text-decoration-color: var(--akzent-hell);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
+display: inline-flex;
+align-items: center;
+min-height: 48px;
+padding: 0 0.25rem;
+color: var(--text);
+font-family: var(--schrift-titel);
+font-weight: 600;
+font-size: 0.9375rem;
+text-decoration: underline;
+text-decoration-color: var(--akzent-hell);
+text-decoration-thickness: 2px;
+text-underline-offset: 0.3em;
 }
-
 .hero-fahrt:hover,
 .hero-fahrt:focus-visible,
 .hero-sprung:hover,
 .hero-sprung:focus-visible {
-  color: var(--akzent-hell);
+color: var(--akzent-hell);
 }
-
-/* Ziel des Sprungs ist das Kapitel Ausbildung, das die Bühne als Ende der Fahrt kennt. Der Sprung landet genau dort,
-   nicht um den oberen Scrollabstand der Startseite davor (scroll-padding-top in buehne.css: 3.75rem, ab 80rem 1rem);
-   sonst löste die erste Wischbewegung danach auf dem Handy noch eine kurze Gleitfahrt bis zum Fahrtende aus. Der
-   Innenabstand des Kapitels hält die Dachzeile unter dem Gebäudeplan frei. Gilt auch beim Öffnen mit /#ausbildung. */
 main[data-fahrt] #ausbildung {
-  scroll-margin-top: -3.75rem;
+scroll-margin-top: -3.75rem;
 }
-
 @media (min-width: 80rem) {
-  main[data-fahrt] #ausbildung {
-    scroll-margin-top: -1rem;
-  }
+main[data-fahrt] #ausbildung {
+scroll-margin-top: -1rem;
 }
-
+}
 .leiste-zeichen,
 .anmelde-pfeil {
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+flex: none;
+fill: none;
+stroke: currentColor;
+stroke-width: 1.8;
+stroke-linecap: round;
+stroke-linejoin: round;
 }
-
 .leiste-zeichen {
-  width: 1.125rem;
-  height: 1.125rem;
-  color: var(--akzent-hell);
+width: 1.125rem;
+height: 1.125rem;
+color: var(--akzent-hell);
 }
-
-/* Anmelde-Knopf: CI RotOrange mit Verlauf ins Dunkle (jede Stelle hat mit Weiss mindestens den Kontrast von #CC3300),
-   heller Innenrand oben, Schein nach aussen. Zwei Ebenen für die Bewegung: ::before leuchtet kurz auf, ::after ist der
-   Glanzstreifen. Beide liegen hinter dem Text. */
 .buchen-leiste .anmelde-knopf {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: inline-grid;
-  grid-template-columns: auto auto;
-  grid-template-areas: 'haupt pfeil' 'unter pfeil';
-  align-items: center;
-  justify-content: space-between;
-  column-gap: 0.875rem;
-  row-gap: 0.0625rem;
-  min-width: 17rem;
-  min-height: 3.25rem;
-  max-width: none;
-  padding: 0.375rem 1.125rem 0.375rem 1.375rem;
-  text-align: left;
-  color: #fff;
-  background-color: var(--akzent);
-  background-image: linear-gradient(115deg, #8f2400 0%, #b02c00 30%, var(--akzent) 62%, var(--akzent) 100%);
-  border: 1px solid rgba(255, 122, 69, 0.75);
-  border-radius: 10px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 1.5rem rgba(204, 51, 0, 0.45), 0 0.375rem 1rem rgba(0, 0, 0, 0.35);
-  transition: transform 0.25s var(--kurve);
+position: relative;
+isolation: isolate;
+overflow: hidden;
+display: inline-grid;
+grid-template-columns: auto auto;
+grid-template-areas: 'haupt pfeil' 'unter pfeil';
+align-items: center;
+justify-content: space-between;
+column-gap: 0.875rem;
+row-gap: 0.0625rem;
+min-width: 17rem;
+min-height: 3.25rem;
+max-width: none;
+padding: 0.375rem 1.125rem 0.375rem 1.375rem;
+text-align: left;
+color: #fff;
+background-color: var(--akzent);
+background-image: linear-gradient(115deg, #8f2400 0%, #b02c00 30%, var(--akzent) 62%, var(--akzent) 100%);
+border: 1px solid rgba(255, 122, 69, 0.75);
+border-radius: 10px;
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 1.5rem rgba(204, 51, 0, 0.45), 0 0.375rem 1rem rgba(0, 0, 0, 0.35);
+transition: transform 0.25s var(--kurve);
 }
-
 .anmelde-haupt {
-  grid-area: haupt;
-  font-family: var(--schrift-titel);
-  font-size: 1.125rem;
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: 0.01em;
+grid-area: haupt;
+font-family: var(--schrift-titel);
+font-size: 1.125rem;
+font-weight: 800;
+line-height: 1.15;
+letter-spacing: 0.01em;
 }
-
 .anmelde-unter {
-  grid-area: unter;
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
+grid-area: unter;
+font-size: 0.75rem;
+font-weight: 600;
+line-height: 1.2;
+letter-spacing: 0.02em;
 }
-
 .anmelde-pfeil {
-  grid-area: pfeil;
-  width: 1.375rem;
-  height: 1.375rem;
-  stroke-width: 2.2;
-  transition: transform 0.25s var(--kurve);
+grid-area: pfeil;
+width: 1.375rem;
+height: 1.375rem;
+stroke-width: 2.2;
+transition: transform 0.25s var(--kurve);
 }
-
 .anmelde-knopf::before,
 .anmelde-knopf::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
+content: '';
+position: absolute;
+inset: 0;
+z-index: -1;
+pointer-events: none;
 }
-
-/* Aufleuchten: weicher heller Kern, sonst unsichtbar. Gedämpft (vorher 0.55), damit die weisse Schrift auch auf dem
-   Höhepunkt mindestens 4.5:1 hält (gemessen 2.5:1 mit 0.55). In 40-ms-Schritten gemessen: Aufleuchten und Glanz
-   zusammen liegen mit 0.2 und 0.12 bei 4.0, mit 0.12 und 0.06 bei 4.6 zu 1. */
 .anmelde-knopf::before {
-  background: radial-gradient(ellipse at 50% 40%, rgba(255, 178, 122, 0.12), rgba(255, 178, 122, 0) 70%);
-  opacity: 0;
-  animation: anmelde-leuchten 1.6s ease-in-out 0.9s 1 both;
+background: radial-gradient(ellipse at 50% 40%, rgba(255, 178, 122, 0.12), rgba(255, 178, 122, 0) 70%);
+opacity: 0;
+animation: anmelde-leuchten 1.6s ease-in-out 0.9s 1 both;
 }
-
-/* Glanzstreifen: wandert einmal schräg über den Knopf, steht sonst ausserhalb (gedämpft wie das Aufleuchten,
-   vorher 0.34). */
 .anmelde-knopf::after {
-  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0) 70%);
-  transform: translateX(-110%);
-  animation: anmelde-glanz 1.4s cubic-bezier(0.4, 0, 0.2, 1) 0.9s 1 both;
+background: linear-gradient(105deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0) 70%);
+transform: translateX(-110%);
+animation: anmelde-glanz 1.4s cubic-bezier(0.4, 0, 0.2, 1) 0.9s 1 both;
 }
-
-/* Startseite: Sobald die Fahrt läuft, glänzt der Knopf an jedem neuen Halt einmal (neuer Name startet die Animation
-   neu), dazwischen ruht er. */
 .fahrt-gestartet .anmelde-knopf::before,
 .fahrt-gestartet .anmelde-knopf::after {
-  animation-name: none;
+animation-name: none;
 }
-
 .fahrt-gestartet .betrieb:has(.halt.an) .anmelde-knopf::before {
-  animation-name: anmelde-leuchten-halt;
-  animation-delay: 0.3s;
+animation-name: anmelde-leuchten-halt;
+animation-delay: 0.3s;
 }
-
 .fahrt-gestartet .betrieb:has(.halt.an) .anmelde-knopf::after {
-  animation-name: anmelde-glanz-halt;
-  animation-delay: 0.3s;
+animation-name: anmelde-glanz-halt;
+animation-delay: 0.3s;
 }
-
 @keyframes anmelde-glanz {
-  from { transform: translateX(-110%); }
-  to { transform: translateX(110%); }
+from { transform: translateX(-110%); }
+to { transform: translateX(110%); }
 }
-
 @keyframes anmelde-glanz-halt {
-  from { transform: translateX(-110%); }
-  to { transform: translateX(110%); }
+from { transform: translateX(-110%); }
+to { transform: translateX(110%); }
 }
-
 @keyframes anmelde-leuchten {
-  0%, 100% { opacity: 0; }
-  45% { opacity: 1; }
+0%, 100% { opacity: 0; }
+45% { opacity: 1; }
 }
-
 @keyframes anmelde-leuchten-halt {
-  0%, 100% { opacity: 0; }
-  45% { opacity: 1; }
+0%, 100% { opacity: 0; }
+45% { opacity: 1; }
 }
-
 .buchen-leiste .anmelde-knopf:hover,
 .buchen-leiste .anmelde-knopf:focus-visible {
-  color: #fff;
-  background-color: var(--akzent);
-  background-image: linear-gradient(115deg, #8f2400 0%, #b02c00 30%, var(--akzent) 62%, var(--akzent) 100%);
-  transform: translateY(-2px);
+color: #fff;
+background-color: var(--akzent);
+background-image: linear-gradient(115deg, #8f2400 0%, #b02c00 30%, var(--akzent) 62%, var(--akzent) 100%);
+transform: translateY(-2px);
 }
-
 .anmelde-knopf:hover .anmelde-pfeil,
 .anmelde-knopf:focus-visible .anmelde-pfeil {
-  transform: translateX(3px);
+transform: translateX(3px);
 }
-
-/* Fokusrahmen in der Textfarbe der Leiste: dunkel auf der hellen, hell auf der dunklen Leiste. */
 .buchen-leiste .anmelde-knopf:focus-visible {
-  border-radius: 10px;
-  outline: 3px solid var(--text);
-  outline-offset: 3px;
+border-radius: 10px;
+outline: 3px solid var(--text);
+outline-offset: 3px;
 }
-
 .buchen-leiste .leiste-buchung:hover .leiste-zeichen {
-  color: var(--text);
+color: var(--text);
 }
-
-/* Breite Bildschirme: Die Buchungslinks tragen den ganzen Text, der Anmelde-Knopf wird entsprechend breiter. */
 @media (min-width: 72rem) {
-  .buchen-leiste .anmelde-knopf {
-    min-width: 21rem;
-    padding-left: 1.625rem;
-  }
-
-  .anmelde-haupt {
-    font-size: 1.25rem;
-  }
-
-  .anmelde-unter {
-    font-size: 0.8125rem;
-  }
+.buchen-leiste .anmelde-knopf {
+min-width: 21rem;
+padding-left: 1.625rem;
 }
-
+.anmelde-haupt {
+font-size: 1.25rem;
+}
+.anmelde-unter {
+font-size: 0.8125rem;
+}
+}
 @media (max-width: 71.99rem) {
-  .leiste-buchung .lang {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
+.leiste-buchung .lang {
+position: absolute;
+width: 1px;
+height: 1px;
+margin: -1px;
+padding: 0;
+overflow: hidden;
+clip-path: inset(50%);
+white-space: nowrap;
+border: 0;
 }
-
-/* Handy (auch quer): eine Zeile, Anmelden füllt den Platz, die Buchungslinks zeigen Zeichen und Wort übereinander. */
+}
 @media (max-width: 45.99rem) {
-  .buchen-leiste {
-    flex-wrap: nowrap;
-    justify-content: stretch;
-    gap: 0.375rem;
-    padding-inline: 0.5rem;
-  }
-
-  .buchen-leiste .leiste-buchung {
-    flex-direction: column;
-    row-gap: 0.125rem;
-    padding: 0.25rem 0.4375rem;
-    font-size: 0.8125rem;
-    line-height: 1.1;
-  }
-
-  .leiste-buchung .kurz {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .buchen-leiste .anmelde-knopf {
-    flex: 1 1 auto;
-    min-width: 0;
-    column-gap: 0.375rem;
-    padding-inline: 0.625rem 0.5rem;
-  }
-
-  .anmelde-haupt {
-    font-size: 1rem;
-  }
-
-  .anmelde-unter {
-    font-size: 0.6875rem;
-    letter-spacing: 0;
-  }
-
-  .anmelde-pfeil {
-    width: 1.125rem;
-    height: 1.125rem;
-  }
+.buchen-leiste {
+flex-wrap: nowrap;
+justify-content: stretch;
+gap: 0.375rem;
+padding-inline: 0.5rem;
 }
-
-/* Sehr schmal (gemessen in Schriftgrössen, also auch bei sehr grosser Systemschrift): zwei Zeilen, oben die
-   Buchungslinks nebeneinander, unten Anmelden über die ganze Breite. */
+.buchen-leiste .leiste-buchung {
+flex-direction: column;
+row-gap: 0.125rem;
+padding: 0.25rem 0.4375rem;
+font-size: 0.8125rem;
+line-height: 1.1;
+}
+.leiste-buchung .kurz {
+position: absolute;
+width: 1px;
+height: 1px;
+margin: -1px;
+padding: 0;
+overflow: hidden;
+clip-path: inset(50%);
+white-space: nowrap;
+border: 0;
+}
+.buchen-leiste .anmelde-knopf {
+flex: 1 1 auto;
+min-width: 0;
+column-gap: 0.375rem;
+padding-inline: 0.625rem 0.5rem;
+}
+.anmelde-haupt {
+font-size: 1rem;
+}
+.anmelde-unter {
+font-size: 0.6875rem;
+letter-spacing: 0;
+}
+.anmelde-pfeil {
+width: 1.125rem;
+height: 1.125rem;
+}
+}
 @media (max-width: 21.49rem) {
-  :root {
-    --leiste-hoehe: calc(7.375rem + env(safe-area-inset-bottom, 0px));
-  }
-
-  .buchen-leiste {
-    flex-wrap: wrap;
-  }
-
-  .buchen-leiste .leiste-buchung {
-    flex: 1 1 0;
-    flex-direction: row;
-    column-gap: 0.375rem;
-  }
-
-  .buchen-leiste .anmelde-knopf {
-    flex: 1 1 100%;
-  }
+:root {
+--leiste-hoehe: calc(7.375rem + env(safe-area-inset-bottom, 0px));
 }
-
+.buchen-leiste {
+flex-wrap: wrap;
+}
+.buchen-leiste .leiste-buchung {
+flex: 1 1 0;
+flex-direction: row;
+column-gap: 0.375rem;
+}
+.buchen-leiste .anmelde-knopf {
+flex: 1 1 100%;
+}
+}
 @media (prefers-reduced-motion: reduce) {
-  .anmelde-knopf::before,
-  .anmelde-knopf::after {
-    animation: none !important;
-  }
-
-  .buchen-leiste .anmelde-knopf:hover,
-  .buchen-leiste .anmelde-knopf:focus-visible,
-  .anmelde-knopf:hover .anmelde-pfeil,
-  .anmelde-knopf:focus-visible .anmelde-pfeil {
-    transform: none;
-  }
+.anmelde-knopf::before,
+.anmelde-knopf::after {
+animation: none !important;
 }
-
+.buchen-leiste .anmelde-knopf:hover,
+.buchen-leiste .anmelde-knopf:focus-visible,
+.anmelde-knopf:hover .anmelde-pfeil,
+.anmelde-knopf:focus-visible .anmelde-pfeil {
+transform: none;
+}
+}
 @media (forced-colors: active) {
-  .buchen-leiste {
-    border: 1px solid CanvasText;
-  }
-
-  .anmelde-knopf::before,
-  .anmelde-knopf::after {
-    display: none;
-  }
+.buchen-leiste {
+border: 1px solid CanvasText;
 }
-
-/* Kasten Erfahrungsbericht (nur ausgegeben, wenn der Schalter in den Inhalten an ist). Ruhiger zweiter Weg neben Anmeldung und Infogespräch, ohne Bild, ohne Bewegung. */
+.anmelde-knopf::before,
+.anmelde-knopf::after {
+display: none;
+}
+}
 .erfahrungsbericht {
-  padding: clamp(2rem, 5vw, 3.5rem) 0;
+padding: clamp(2rem, 5vw, 3.5rem) 0;
 }
-
 .erfahrungsbericht-kasten {
-  border: 1px solid var(--kachel-rand);
-  border-left: 4px solid var(--akzent);
-  border-radius: var(--kachel-radius);
-  background: var(--kachel-flaeche);
-  box-shadow: var(--lichtkante), var(--hebung-1);
-  padding: clamp(1.25rem, 4vw, 2rem);
+border: 1px solid var(--kachel-rand);
+border-left: 4px solid var(--akzent);
+border-radius: var(--kachel-radius);
+background: var(--kachel-flaeche);
+box-shadow: var(--lichtkante), var(--hebung-1);
+padding: clamp(1.25rem, 4vw, 2rem);
 }
-
 .erfahrungsbericht-kasten h2 {
-  margin-top: 0;
+margin-top: 0;
 }
-
 .erfahrungsbericht-kasten .knopfreihe {
-  margin: 1.25rem 0 0.75rem;
+margin: 1.25rem 0 0.75rem;
 }
-
-/* Banner zur Einwilligung: fest direkt über der Buchungsleiste, damit der Anmelde-Knopf sichtbar bleibt. Es verschiebt
-   keinen Inhalt (fest positioniert, kein Layoutsprung), beide Knöpfe gleich gestaltet. Ohne JavaScript bleibt es versteckt. */
 .einwilligung {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: var(--leiste-hoehe, 0px);
-  z-index: 60;
-  padding: 0 0 0.5rem;
-  /* Die volle Breite fängt keine Klicks ab, nur der sichtbare Kasten. */
-  pointer-events: none;
+position: fixed;
+left: 0;
+right: 0;
+bottom: var(--leiste-hoehe, 0px);
+z-index: 60;
+padding: 0 0 0.5rem;
+pointer-events: none;
 }
-
 .einwilligung[hidden] {
-  display: none;
+display: none;
 }
-
-/* Während der kurzen Sperre nach einem Wechsel (der Kasten ist dann für Zeiger gesperrt) fängt der Bereich den Tipp
-   selbst ab. Sonst fiele er durch auf die Seite darunter und könnte dort einen Link auslösen. */
 .einwilligung:has(> .einwilligung-kasten[style*='pointer-events: none']) {
-  pointer-events: auto;
+pointer-events: auto;
 }
-
-/* Fokus auf der Region (nach "Cookie-Einstellungen"): Rahmen um den Kasten statt um die ganze Bildschirmbreite. */
 .einwilligung:focus-visible {
-  outline: none;
+outline: none;
 }
-
 .einwilligung:focus-visible .einwilligung-kasten {
-  outline: 3px solid var(--akzent-hell);
-  outline-offset: 3px;
+outline: 3px solid var(--akzent-hell);
+outline-offset: 3px;
 }
-
-/* Offenes Banner (Klasse und Höhe setzt messung.mjs): Beim Scrollen zum Fokus und am Seitenende bleibt sein Platz frei,
-   damit es kein fokussiertes Element verdeckt (WCAG, Fokus nicht verdeckt). Ohne JavaScript bleibt alles wie ohne Banner. */
 html.einwilligung-offen {
-  scroll-padding-bottom: calc(var(--leiste-hoehe) + var(--einwilligung-hoehe, 0px) + 1.25rem);
+scroll-padding-bottom: calc(var(--leiste-hoehe) + var(--einwilligung-hoehe, 0px) + 1.25rem);
 }
-
 html.einwilligung-offen .fuss {
-  padding-bottom: calc(2.5rem + var(--leiste-hoehe) + var(--einwilligung-hoehe, 0px));
+padding-bottom: calc(2.5rem + var(--leiste-hoehe) + var(--einwilligung-hoehe, 0px));
 }
-
 .einwilligung-kasten {
-  background: var(--buehne-2);
-  border: 1px solid var(--linie);
-  border-radius: 8px;
-  box-shadow: 0 -0.5rem 2rem var(--schatten-weich);
-  padding: 1rem 1.25rem;
-  font-size: 0.9375rem;
-  pointer-events: auto;
-  /* Grosse Grundschrift auf kleinen Bildschirmen: oben nichts abgeschnitten, der Kasten scrollt innen. */
-  max-height: calc(100vh - var(--leiste-hoehe, 0px) - 1rem);
-  max-height: calc(100dvh - var(--leiste-hoehe, 0px) - 1rem);
-  overflow-y: auto;
+background: var(--buehne-2);
+border: 1px solid var(--linie);
+border-radius: 8px;
+box-shadow: 0 -0.5rem 2rem var(--schatten-weich);
+padding: 1rem 1.25rem;
+font-size: 0.9375rem;
+pointer-events: auto;
+max-height: calc(100vh - var(--leiste-hoehe, 0px) - 1rem);
+max-height: calc(100dvh - var(--leiste-hoehe, 0px) - 1rem);
+overflow-y: auto;
 }
-
 .einwilligung-titel {
-  font-family: var(--schrift-titel);
-  font-weight: 700;
-  margin: 0 0 0.5rem;
-  color: var(--text);
+font-family: var(--schrift-titel);
+font-weight: 700;
+margin: 0 0 0.5rem;
+color: var(--text);
 }
-
 .einwilligung-kasten p {
-  margin: 0 0 0.75rem;
+margin: 0 0 0.75rem;
 }
-
-/* Einverstanden und Ablehnen stehen in zwei gleich breiten Spalten derselben Zeile, also gleich breit
-   und gleich hoch; Einstellungen darunter über die ganze Breite, ab 40rem als dritte Spalte daneben. */
 .einwilligung-knoepfe {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin: 0;
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 0.75rem;
+margin: 0;
 }
-
 .einwilligung-knoepfe .knopf {
-  width: 100%;
+width: 100%;
 }
-
 .einwilligung-knoepfe [data-einstellungen] {
-  grid-column: 1 / -1;
+grid-column: 1 / -1;
 }
-
 @media (min-width: 40rem) {
-  .einwilligung-knoepfe {
-    grid-template-columns: repeat(2, minmax(0, 11rem)) auto;
-    justify-content: start;
-  }
-
-  .einwilligung-knoepfe [data-einstellungen] {
-    grid-column: auto;
-  }
+.einwilligung-knoepfe {
+grid-template-columns: repeat(2, minmax(0, 11rem)) auto;
+justify-content: start;
 }
-
-/* Kasten länger als der Platz auf einem hohen Bildschirm (ab 26em Höhe, in Schriftgrössen gemessen): Mit dem längeren
-   Hinweis lag «Einverstanden» etwa bei 390 × 760 und 24 px Grundschrift unter dem sichtbaren Rand des Kastens. Die Knöpfe
-   bleiben deshalb unten im Kasten stehen, Text und Einstellungen laufen darüber durch. Rand und Innenabstand gleichen
-   sich aus, passt der Kasten, steht alles an derselben Stelle wie vorher. bottom: -1rem, weil Chromium die Haftkante um
-   den Innenabstand des Kastens nach innen setzt; so deckt der Hintergrund den Text bis an den Rand. scroll-padding hält
-   einen Link im Text, der den Fokus bekommt, über den Knöpfen. Flache Formate bleiben wie bisher, dort geht die
-   Lesbarkeit des Hinweises vor. */
+.einwilligung-knoepfe [data-einstellungen] {
+grid-column: auto;
+}
+}
 @media (min-height: 26em) {
-  .einwilligung-kasten {
-    scroll-padding-bottom: 9rem;
-  }
-
-  .einwilligung-knoepfe {
-    position: sticky;
-    bottom: -1rem;
-    margin: -0.75rem -1.25rem -1rem;
-    padding: 0.75rem 1.25rem 1rem;
-    background: var(--buehne-2);
-  }
+.einwilligung-kasten {
+scroll-padding-bottom: 9rem;
 }
-
+.einwilligung-knoepfe {
+position: sticky;
+bottom: -1rem;
+margin: -0.75rem -1.25rem -1rem;
+padding: 0.75rem 1.25rem 1rem;
+background: var(--buehne-2);
+}
+}
 @media (min-height: 26em) and (min-width: 40rem) {
-  .einwilligung-kasten {
-    scroll-padding-bottom: 5rem;
-  }
+.einwilligung-kasten {
+scroll-padding-bottom: 5rem;
 }
-
-/* Sehr schmal wie bei der Leiste (unter 21.5rem: kleines Handy oder sehr grosse Schrift): Einverstanden und Ablehnen
-   stehen zuunterst, direkt über der Leiste, Einstellungen darüber. Tastatur und Vorlesegeräte behalten die Reihenfolge
-   Einverstanden, Ablehnen, Einstellungen. */
+}
 @media (min-height: 26em) and (max-width: 21.49rem) {
-  .einwilligung-knoepfe [data-einstellungen] {
-    order: -1;
-  }
+.einwilligung-knoepfe [data-einstellungen] {
+order: -1;
 }
-
+}
 .einwilligung-einstellungen {
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--linie);
+margin-top: 1rem;
+padding-top: 0.75rem;
+border-top: 1px solid var(--linie);
 }
-
 .einwilligung-einstellungen label {
-  display: flex;
-  gap: 0.625rem;
-  align-items: baseline;
+display: flex;
+gap: 0.625rem;
+align-items: baseline;
 }
-
 .einwilligung-einstellungen input {
-  flex: none;
-  width: 1.125rem;
-  height: 1.125rem;
-  accent-color: var(--akzent);
+flex: none;
+width: 1.125rem;
+height: 1.125rem;
+accent-color: var(--akzent);
 }
-
-/* Cookie-Wall: modaler Dialog in der Mitte, Seite dahinter abgedunkelt und
-   ohne Scrollen. Auf kleinen Bildschirmen scrollt nur der Dialog selbst. */
 html.wall-offen {
-  overflow: hidden;
+overflow: hidden;
 }
-
 .wall {
-  width: min(30rem, calc(100% - 2rem));
-  max-height: calc(100% - 2rem);
-  overflow: auto;
-  margin: auto;
-  padding: 1.75rem 1.5rem 1.25rem;
-  background: var(--buehne-2);
-  color: var(--text);
-  border: 1px solid var(--linie);
-  border-top: 3px solid var(--akzent);
-  border-radius: 10px;
-  box-shadow: 0 1.5rem 4rem var(--schatten-weich);
-  font-size: 1rem;
-  line-height: 1.55;
+width: min(30rem, calc(100% - 2rem));
+max-height: calc(100% - 2rem);
+overflow: auto;
+margin: auto;
+padding: 1.75rem 1.5rem 1.25rem;
+background: var(--buehne-2);
+color: var(--text);
+border: 1px solid var(--linie);
+border-top: 3px solid var(--akzent);
+border-radius: 10px;
+box-shadow: 0 1.5rem 4rem var(--schatten-weich);
+font-size: 1rem;
+line-height: 1.55;
 }
-
-/* Der Dialog selbst trägt den ersten Fokus; ein Rahmen um den ganzen Kasten wäre nur Unruhe, der Knopf zeigt seinen Fokus. */
 .wall:focus {
-  outline: none;
+outline: none;
 }
-
 .wall::backdrop {
-  background: var(--wall-schleier);
+background: var(--wall-schleier);
 }
-
 .wall-titel {
-  font-family: var(--schrift-titel);
-  font-weight: 700;
-  font-size: 1.375rem;
-  line-height: 1.25;
-  margin: 0 0 0.75rem;
-  color: var(--text);
+font-family: var(--schrift-titel);
+font-weight: 700;
+font-size: 1.375rem;
+line-height: 1.25;
+margin: 0 0 0.75rem;
+color: var(--text);
 }
-
 .wall-text {
-  margin: 0 0 1.25rem;
+margin: 0 0 1.25rem;
 }
-
 .wall .knopf {
-  width: 100%;
+width: 100%;
 }
-
 .wall-satz {
-  margin: 1rem 0 0;
-  font-size: 0.875rem;
-  color: var(--text-leise);
+margin: 1rem 0 0;
+font-size: 0.875rem;
+color: var(--text-leise);
 }
-
 .wall-satz a {
-  color: var(--text);
+color: var(--text);
 }
-
-/* Zwei Knöpfe je Ebene: untereinander, ab 30rem nebeneinander gleich breit. */
 .wall-knoepfe {
-  display: grid;
-  gap: 0.75rem;
+display: grid;
+gap: 0.75rem;
 }
-
 @media (min-width: 30rem) {
-  .wall-knoepfe {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.wall-knoepfe {
+grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-
-/* Die Überschrift der zweiten Ebene trägt den Fokus nur als Leseanker, ohne Rahmen. */
+}
 .wall-titel:focus {
-  outline: none;
+outline: none;
 }
-
-/* Kategorie der zweiten Ebene: Name und Schalter in einer Zeile, Beschreibung darunter. */
-/* ADS-clarity: Abstände knapper, damit die längeren Texte der zweiten Ebene die Knöpfe nicht aus dem Bild schieben. */
 .wall-kategorie {
-  display: grid;
-  /* minmax(0, 1fr): der Name darf schmaler werden als sein längstes Wort (320 px bei 24 px Grundschrift). */
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 1rem;
-  padding: 0.25rem 0 0.5rem;
-  border-top: 1px solid var(--linie);
+display: grid;
+grid-template-columns: minmax(0, 1fr) auto;
+align-items: center;
+column-gap: 1rem;
+padding: 0.25rem 0 0.5rem;
+border-top: 1px solid var(--linie);
 }
-
 .wall-kategorie h3 {
-  margin: 0;
-  font-family: var(--schrift-titel);
-  font-size: 1rem;
-  overflow-wrap: anywhere;
-  hyphens: auto;
+margin: 0;
+font-family: var(--schrift-titel);
+font-size: 1rem;
+overflow-wrap: anywhere;
+hyphens: auto;
 }
-
 .wall-kategorie p {
-  grid-column: 1 / -1;
-  margin: 0.125rem 0 0;
-  font-size: 0.875rem;
-  color: var(--text-leise);
+grid-column: 1 / -1;
+margin: 0.125rem 0 0;
+font-size: 0.875rem;
+color: var(--text-leise);
 }
-
 .wall-immer {
-  font-family: var(--schrift-text);
-  font-weight: 400;
-  font-size: 0.875rem;
-  color: var(--text-leise);
+font-family: var(--schrift-text);
+font-weight: 400;
+font-size: 0.875rem;
+color: var(--text-leise);
 }
-
 .wall-kategorie + .wall-knoepfe {
-  margin-top: 0.75rem;
+margin-top: 0.75rem;
 }
-
-/* Schalter: Tippfläche 56 × 44 px, Schiene mit Rand für den Kontrast, an in der Akzentfarbe. */
 .schalter {
-  position: relative;
-  width: 3.5rem;
-  height: 44px;
-  padding: 0;
-  background: none;
-  border: 0;
-  border-radius: 6px;
-  cursor: pointer;
+position: relative;
+width: 3.5rem;
+height: 44px;
+padding: 0;
+background: none;
+border: 0;
+border-radius: 6px;
+cursor: pointer;
 }
-
 .schalter::before,
 .schalter::after {
-  content: "";
-  position: absolute;
-  top: 50%;
+content: "";
+position: absolute;
+top: 50%;
 }
-
 .schalter::before {
-  left: 0;
-  right: 0;
-  height: 1.5rem;
-  margin-top: -0.75rem;
-  border: 1px solid var(--text-leise);
-  border-radius: 0.75rem;
-  background: var(--buehne);
+left: 0;
+right: 0;
+height: 1.5rem;
+margin-top: -0.75rem;
+border: 1px solid var(--text-leise);
+border-radius: 0.75rem;
+background: var(--buehne);
 }
-
 .schalter::after {
-  left: 0.25rem;
-  width: 1rem;
-  height: 1rem;
-  margin-top: -0.5rem;
-  border-radius: 50%;
-  background: var(--text);
+left: 0.25rem;
+width: 1rem;
+height: 1rem;
+margin-top: -0.5rem;
+border-radius: 50%;
+background: var(--text);
 }
-
 .schalter[aria-checked="true"]::before {
-  background: var(--akzent);
-  border-color: var(--akzent);
+background: var(--akzent);
+border-color: var(--akzent);
 }
-
 .schalter[aria-checked="true"]::after {
-  left: auto;
-  right: 0.25rem;
+left: auto;
+right: 0.25rem;
 }
-
 .schalter[aria-disabled="true"] {
-  cursor: default;
-  opacity: 0.7;
+cursor: default;
+opacity: 0.7;
 }
-
 .schalter:focus-visible {
-  outline: 3px solid var(--akzent-hell);
-  outline-offset: 2px;
+outline: 3px solid var(--akzent-hell);
+outline-offset: 2px;
 }
-
-/* Wall ohne Sperre auf Datenschutz und Impressum: fest über der Buchungsleiste wie das Banner, die Seite bleibt bedienbar. */
 .wall.wall-frei {
-  position: fixed;
-  inset: auto 0 calc(var(--leiste-hoehe, 0px) + 0.5rem);
-  z-index: 60;
-  margin: 0 auto;
-  max-height: calc(100% - var(--leiste-hoehe, 0px) - 1rem);
+position: fixed;
+inset: auto 0 calc(var(--leiste-hoehe, 0px) + 0.5rem);
+z-index: 60;
+margin: 0 auto;
+max-height: calc(100% - var(--leiste-hoehe, 0px) - 1rem);
 }
-
 .fuss-einwilligung {
-  margin-top: 1rem;
+margin-top: 1rem;
 }
-
 .fuss-knopf {
-  min-height: 44px;
-  padding: 0;
-  background: none;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
+min-height: 44px;
+padding: 0;
+background: none;
+border: 0;
+color: inherit;
+font: inherit;
+text-decoration: underline;
+cursor: pointer;
 }
-
-/* ---------- Farbebene: Flächen, Bänder und Umschalter für hell und dunkel ----------
-   Malregeln über den Tokens oben, ohne neue Masse im Kopf und ohne Änderung an der Bühne. Neue Malregeln, die über eine
-   allgemeine Klasse ein Element der Bühne treffen könnten (.knopf, .knopf-leise), tragen den Bühnenausschluss
-   :where(:not(Bühnenwurzeln und ihre Nachfahren)): Spezifität null, die Kamerafahrt bleibt unberührt. */
-
-/* Kopf als Band über die ganze Fensterbreite. Das Randbild malt links und rechts über den Kasten hinaus (zählt nicht
-   zur Scrollbreite, kein Überlauf) und zieht die Kante im letzten Pixel des Kastens. Breite, Höhe und Innenabstand des
-   Kopfs bleiben wie vorher, damit auch Menüknopf und Leistungstafel an ihrer Stelle bleiben. Auf der Startseite statt
-   des dunklen Glases aus buehne.css (:root davor schlägt .buehne-an .kopf). */
 .kopf {
-  background: var(--kopf-grund);
-  border-image: linear-gradient(180deg, var(--kopf-grund) calc(100% - 1px), var(--kopf-rand) calc(100% - 1px)) fill 0 / 0 / 0 100vmax;
+background: var(--kopf-grund);
+border-image: linear-gradient(180deg, var(--kopf-grund) calc(100% - 1px), var(--kopf-rand) calc(100% - 1px)) fill 0 / 0 / 0 100vmax;
 }
-
 :root.buehne-an .kopf {
-  background: var(--kopf-grund);
+background: var(--kopf-grund);
 }
-
-/* Morgenrot-Streifen über jeder Seite: Überlagerung ohne Platzbedarf (ein Rand würde jede Seite und die ganze
-   Kamerafahrt um 4 px verschieben). Über dem Kopf, unter offenem Menü und Sprunglink. */
 body::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 55;
-  height: 4px;
-  background: var(--streifen);
-  pointer-events: none;
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+z-index: 55;
+height: 4px;
+background: var(--streifen);
+pointer-events: none;
 }
-
-/* Logo: schwarze Fassung (Original-CI) im hellen Kopf, weisse im dunklen. */
+@media (min-width: 64rem) and (min-height: 34rem) {
+@supports selector(::details-content) {
+:root {
+--kopf-fest: 4rem;
+}
+.kopf {
+position: sticky;
+top: 0;
+min-height: var(--kopf-fest);
+padding-block: 0.5rem;
+}
+body::before {
+position: fixed;
+}
+.menue-buchen {
+display: none !important;
+}
+}
+}
+@media (min-width: 64rem) {
+.marke,
+.menue-liste > li > a,
+.menue-unter > summary {
+--frei: var(--sprung-oben, var(--kopf-fest));
+scroll-margin-block: calc(-1 * var(--frei)) var(--frei);
+}
+}
+.kopf-mit .kopf {
+position: sticky;
+top: 0;
+transform: translateY(-100%);
+}
+.kopf-da .kopf {
+transform: none;
+}
+.kopf-weich .kopf {
+transition: transform 0.25s var(--kurve);
+}
 .marke-logo.logo-weiss {
-  display: var(--logo-weiss);
+display: var(--logo-weiss);
 }
-
 .marke-logo.logo-schwarz {
-  display: var(--logo-schwarz);
+display: var(--logo-schwarz);
 }
-
-/* Umschalter hell und dunkel: runder Knopf im Kopf ab 64rem, Zeile mit Schalter im Klappmenü darunter. Ohne
-   JavaScript tragen beide hidden und bleiben verborgen. */
 .farbmodus-knopf[hidden] {
-  display: none !important;
+display: none !important;
 }
-
 .kopf-modus {
-  display: none;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid var(--linie);
-  border-radius: 50%;
-  background: var(--buehne-2);
-  color: var(--text);
-  box-shadow: var(--lichtkante), var(--hebung-1);
-  cursor: pointer;
-  transition: border-color 0.2s var(--kurve), box-shadow 0.2s var(--kurve);
+display: none;
+flex: none;
+align-items: center;
+justify-content: center;
+width: 44px;
+height: 44px;
+padding: 0;
+border: 1px solid var(--linie);
+border-radius: 50%;
+background: var(--buehne-2);
+color: var(--text);
+box-shadow: var(--lichtkante), var(--hebung-1);
+cursor: pointer;
+transition: border-color 0.2s var(--kurve), box-shadow 0.2s var(--kurve);
 }
-
 .kopf-modus:hover {
-  border-color: var(--akzent-hell);
-  box-shadow: var(--lichtkante), var(--hebung-2);
+border-color: var(--akzent-hell);
+box-shadow: var(--lichtkante), var(--hebung-2);
 }
-
 .kopf-modus:focus-visible {
-  outline: 3px solid var(--akzent-hell);
-  outline-offset: 2px;
+outline: 3px solid var(--akzent-hell);
+outline-offset: 2px;
 }
-
 .modus-zeichen {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+width: 22px;
+height: 22px;
+fill: none;
+stroke: currentColor;
+stroke-width: 1.8;
+stroke-linecap: round;
+stroke-linejoin: round;
 }
-
 .modus-mond {
-  color: var(--akzent-hell);
+color: var(--akzent-hell);
 }
-
 .modus-sonne {
-  display: none;
+display: none;
 }
-
 [aria-pressed='true'] > .modus-sonne {
-  display: block;
+display: block;
 }
-
 [aria-pressed='true'] > .modus-mond {
-  display: none;
+display: none;
 }
-
 @media (min-width: 64rem) {
-  .kopf-modus {
-    display: inline-flex;
-    margin-left: 0.25rem;
-  }
-
-  .menue-modus {
-    display: none;
-  }
+.kopf-modus {
+display: inline-flex;
+margin-left: 0.25rem;
 }
-
+.menue-modus {
+display: none;
+}
+}
 .menue-modus:has(> [hidden]) {
-  display: none;
+display: none;
 }
-
 .menue-modus .farbmodus-zeile {
-  width: 100%;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  font: inherit;
-  font-family: var(--schrift-titel);
-  font-weight: 600;
-  font-size: 1.0625rem;
-  text-align: left;
+width: 100%;
+border: 0;
+background: none;
+cursor: pointer;
+font: inherit;
+font-family: var(--schrift-titel);
+font-weight: 600;
+font-size: 1.0625rem;
+text-align: left;
 }
-
-/* Schiene mit eigenem Rand: mindestens 3:1 gegen Menügrund und Schiene, auch im Zustand «an» (dunkel heisst an). */
 .modus-schalter {
-  position: relative;
-  flex: none;
-  width: 2.75rem;
-  height: 1.5rem;
-  border: 1px solid var(--schalter-rand);
-  border-radius: 0.75rem;
-  background: var(--flaeche-3);
-  transition: background-color 0.2s var(--kurve);
+position: relative;
+flex: none;
+width: 2.75rem;
+height: 1.5rem;
+border: 1px solid var(--schalter-rand);
+border-radius: 0.75rem;
+background: var(--flaeche-3);
+transition: background-color 0.2s var(--kurve);
 }
-
 .modus-schalter::after {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: calc(1.5rem - 6px);
-  height: calc(1.5rem - 6px);
-  border-radius: 50%;
-  background: var(--buehne-2);
-  box-shadow: 0 1px 3px var(--schatten-weich);
-  transition: transform 0.2s var(--kurve);
+content: '';
+position: absolute;
+top: 2px;
+left: 2px;
+width: calc(1.5rem - 6px);
+height: calc(1.5rem - 6px);
+border-radius: 50%;
+background: var(--buehne-2);
+box-shadow: 0 1px 3px var(--schatten-weich);
+transition: transform 0.2s var(--kurve);
 }
-
 [aria-pressed='true'] > .modus-schalter {
-  background: var(--akzent);
+background: var(--akzent);
 }
-
 [aria-pressed='true'] > .modus-schalter::after {
-  transform: translateX(1.25rem);
+transform: translateX(1.25rem);
 }
-
-/* Glut-Bänder: Kopf und Schlussband von Ausbildung und Fragen, Aufruf «Sprich mit uns» der Praxis-Seiten. Morgenrot
-   als Fläche wie das Abschlussband der Leistungsseiten. Innen gelten helle Tokens, damit Text, Links, Knöpfe und
-   Fokusrahmen ohne Einzelregeln weiss auf Glut stehen (weiss auf #7E2200 bis #CC3300: mindestens 5.2:1); der
-   Hauptknopf wird dort weiss mit dunkelroter Schrift. .unterseite-kopf ~ .finale braucht einen Unterseitenkopf
-   davor und trifft deshalb nie das Finale der Startseite. Der Kostenlos-Aufruf (.fc-aufruf) bleibt bewusst ruhig. */
 :is(.unterseite-kopf, .unterseite-kopf ~ .finale, .praxis-aufruf) {
-  --text: #FFFFFF;
-  --text-leise: #FFFFFF;
-  --akzent: #FFFFFF;
-  --akzent-hell: #FFFFFF;
-  --akzent-dunkel: #FFEDE3;
-  --auf-akzent: #A82A00;
-  --linie: rgba(255, 255, 255, 0.4);
-  --buehne-2: rgba(60, 12, 0, 0.24);
-  --schein: transparent;
-  position: relative;
-  isolation: isolate;
-  color: var(--text);
-  border-color: transparent;
-  background: linear-gradient(115deg, var(--glut-1) 0%, var(--glut-2) 62%, var(--glut-2) 100%);
+--text: #FFFFFF;
+--text-leise: #FFFFFF;
+--akzent: #FFFFFF;
+--akzent-hell: #FFFFFF;
+--akzent-dunkel: #FFEDE3;
+--auf-akzent: #A82A00;
+--linie: rgba(255, 255, 255, 0.4);
+--buehne-2: rgba(60, 12, 0, 0.24);
+--schein: transparent;
+position: relative;
+isolation: isolate;
+color: var(--text);
+border-color: transparent;
+background: linear-gradient(115deg, var(--glut-1) 0%, var(--glut-2) 62%, var(--glut-2) 100%);
 }
-
 :is(.unterseite-kopf, .unterseite-kopf ~ .finale, .praxis-aufruf) .knopf:not(.knopf-leise, .knopf-weiss, .knopf-hell) {
-  box-shadow: 0 0.6rem 1.4rem -0.5rem rgba(40, 8, 0, 0.55);
+box-shadow: 0 0.6rem 1.4rem -0.5rem rgba(40, 8, 0, 0.55);
 }
-
 :is(.unterseite-kopf, .unterseite-kopf ~ .finale, .praxis-aufruf) .knopf-leise {
-  border-color: rgba(255, 255, 255, 0.7);
-  box-shadow: none;
+border-color: rgba(255, 255, 255, 0.7);
+box-shadow: none;
 }
-
 :is(.unterseite-kopf, .unterseite-kopf ~ .finale, .praxis-aufruf) .knopf-leise:hover {
-  border-color: #FFFFFF;
-  box-shadow: none;
+border-color: #FFFFFF;
+box-shadow: none;
 }
-
 :is(.unterseite-kopf, .unterseite-kopf ~ .finale, .praxis-aufruf) a:not(.knopf) {
-  color: #FFFFFF;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
+color: #FFFFFF;
+text-decoration: underline;
+text-decoration-thickness: 1px;
 }
-
 :is(.unterseite-kopf, .unterseite-kopf ~ .finale, .praxis-aufruf) a:not(.knopf):hover {
-  text-decoration-thickness: 2px;
+text-decoration-thickness: 2px;
 }
-
 .unterseite-kopf {
-  border-bottom: 0;
+border-bottom: 0;
 }
-
 .unterseite-kopf .fenster span.an {
-  background: #FFE3D1;
-  border-color: #FFFFFF;
-  box-shadow: 0 0 0.9rem rgba(255, 214, 186, 0.85);
+background: #FFE3D1;
+border-color: #FFFFFF;
+box-shadow: 0 0 0.9rem rgba(255, 214, 186, 0.85);
 }
-
 .praxis-haupt > .praxis-aufruf {
-  margin-top: 3rem;
-  padding: clamp(2rem, 5vw, 3rem) 0 clamp(1.25rem, 3vw, 2rem);
+margin-top: 3rem;
+padding: clamp(2rem, 5vw, 3rem) 0 clamp(1.25rem, 3vw, 2rem);
 }
-
 .praxis-haupt > .praxis-aufruf h2 {
-  margin-top: 0;
+margin-top: 0;
 }
-
-/* Ab Laptop ein leiser Bergkamm unten rechts, nur dort, wo kein kleiner Text steht. (Das «Licht von rechts oben» der
-   Vorschau verlor dort gegen die Spezifität des Glut-Bands und war im freigegebenen Bild nie sichtbar; es entfällt,
-   --glut-licht bleibt als Token für eine spätere Fassung.) */
 @media (min-width: 64rem) {
-  .unterseite-kopf::after {
-    content: '';
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    z-index: -1;
-    width: min(34rem, 42%);
-    height: 10rem;
-    background: linear-gradient(180deg, var(--glut-berg), rgba(255, 255, 255, 0.02));
-    clip-path: polygon(0 100%, 14% 58%, 24% 70%, 41% 22%, 52% 44%, 63% 8%, 78% 52%, 88% 34%, 100% 60%, 100% 100%);
-    pointer-events: none;
-  }
+.unterseite-kopf::after {
+content: '';
+position: absolute;
+right: 0;
+bottom: 0;
+z-index: -1;
+width: min(34rem, 42%);
+height: 10rem;
+background: linear-gradient(180deg, var(--glut-berg), rgba(255, 255, 255, 0.02));
+clip-path: polygon(0 100%, 14% 58%, 24% 70%, 41% 22%, 52% 44%, 63% 8%, 78% 52%, 88% 34%, 100% 60%, 100% 100%);
+pointer-events: none;
 }
-
-/* Abschnitte der Unterseiten im Wechsel getönt, Morgenrot und Schieferblau: mehr Farbe ohne mehr Länge. */
+}
 main > .abschnitt:nth-of-type(even) {
-  background: var(--band-morgen);
+background: var(--band-morgen);
 }
-
 main > .abschnitt:nth-of-type(4n) {
-  background: var(--band-schiefer);
+background: var(--band-schiefer);
 }
-
-/* Fuss und Stimmen der Startseite mit eigenem Grund (:root davor schlägt .buehne-an .fuss aus buehne.css). */
 .fuss,
 :root.buehne-an .fuss {
-  background-color: var(--fuss-grund);
+background-color: var(--fuss-grund);
 }
-
 main[data-fahrt] .betrieb > #stimmen {
-  background-color: var(--band-1);
+background-color: var(--band-1);
 }
-
-/* Übergang nach der Fahrt. Hell läuft die Chefetage schon in den Grund der Kapitel aus (buehne.css), es bleibt nur der
-   warme Hauch von .licht-an. Er beginnt unterhalb der Oberkante, sonst stünde dort eine Kante im Verlauf. Dunkel geht der Kopf des Kapitels von der Nacht der Bühne in den Grund des Modus über,
-   genau so hoch wie sein oberer Innenabstand. Kein Text, keine Masse. */
 main[data-fahrt] .betrieb > #ausbildung {
-  border-top-color: transparent;
-  background-image: radial-gradient(60% 45% at 50% 46%, rgba(204, 51, 0, 0.06), transparent 100%);
+border-top-color: transparent;
+background-image: radial-gradient(60% 45% at 50% 46%, rgba(204, 51, 0, 0.06), transparent 100%);
 }
-
 html[data-farbmodus="dunkel"] main[data-fahrt] .betrieb > #ausbildung {
-  border-top-color: var(--linie);
-  background-image:
-    radial-gradient(55% 60% at 50% 0%, rgba(204, 51, 0, 0.1), transparent 100%),
-    linear-gradient(180deg, var(--nacht-buehne) 0, var(--buehne) clamp(3rem, 10vh, 6rem));
+border-top-color: var(--linie);
+background-image:
+radial-gradient(55% 60% at 50% 0%, rgba(204, 51, 0, 0.1), transparent 100%),
+linear-gradient(180deg, var(--nacht-buehne) 0, var(--buehne) clamp(3rem, 10vh, 6rem));
 }
-
-/* Knöpfe: leise Knöpfe als erhabene Fläche, Hauptknöpfe mit rotem Schlagschatten statt Schein. Nicht in der Bühne;
-   nicht im Kopf, dessen Schatten auf der Startseite sonst über die Unterkante in die Bühne fiele; der Anmeldeknopf der
-   Leiste behält seinen eigenen Schatten. */
 .knopf-leise:where(:not(.buehne, .buehne *, .gebaeudeplan, .gebaeudeplan *,
-  main[data-fahrt] :is(#start, .station), main[data-fahrt] :is(#start, .station) *,
-  main[data-fahrt] > #gespraech, main[data-fahrt] > #gespraech *)) {
-  background: var(--buehne-2);
-  box-shadow: var(--lichtkante), var(--hebung-1);
+main[data-fahrt] :is(#start, .station), main[data-fahrt] :is(#start, .station) *,
+main[data-fahrt] > #gespraech, main[data-fahrt] > #gespraech *)) {
+background: var(--buehne-2);
+box-shadow: var(--lichtkante), var(--hebung-1);
 }
-
 .knopf-leise:where(:not(.buehne, .buehne *, .gebaeudeplan, .gebaeudeplan *,
-  main[data-fahrt] :is(#start, .station), main[data-fahrt] :is(#start, .station) *,
-  main[data-fahrt] > #gespraech, main[data-fahrt] > #gespraech *)):hover {
-  box-shadow: var(--lichtkante), var(--hebung-2);
+main[data-fahrt] :is(#start, .station), main[data-fahrt] :is(#start, .station) *,
+main[data-fahrt] > #gespraech, main[data-fahrt] > #gespraech *)):hover {
+box-shadow: var(--lichtkante), var(--hebung-2);
 }
-
 .knopf:not(.knopf-leise, .knopf-weiss, .knopf-hell, .anmelde-knopf):where(:not(.kopf *, .buehne, .buehne *,
-  .gebaeudeplan, .gebaeudeplan *, main[data-fahrt] :is(#start, .station), main[data-fahrt] :is(#start, .station) *,
-  main[data-fahrt] > #gespraech, main[data-fahrt] > #gespraech *)) {
-  box-shadow: 0 0.5rem 1.25rem -0.4rem rgba(204, 51, 0, 0.55);
+.gebaeudeplan, .gebaeudeplan *, main[data-fahrt] :is(#start, .station), main[data-fahrt] :is(#start, .station) *,
+main[data-fahrt] > #gespraech, main[data-fahrt] > #gespraech *)) {
+box-shadow: 0 0.5rem 1.25rem -0.4rem rgba(204, 51, 0, 0.55);
 }
-
-/* Objektbilder mit hellem Studiogrund: im Dunkelmodus als gerahmte Karte statt heller Fläche, auch der Auftritt der
-   Startseite, der sich beim Scrollen dreht (ohne Rahmen zöge er ein helles Viereck über den dunklen Grund). Masse der
-   Leistungsbilder unverändert; der Auftritt ragt dunkel nicht über den Rand (das tat er nur, um nahtlos zu wirken). */
 html[data-farbmodus="dunkel"] :is(.leistung-bild, .auftritt-objekt) img {
-  border-radius: var(--kachel-radius);
-  box-shadow: var(--hebung-1);
+border-radius: var(--kachel-radius);
+box-shadow: var(--hebung-1);
 }
-
 @media (max-width: 40rem) {
-  html[data-farbmodus="dunkel"] .auftritt-objekt {
-    width: 100%;
-    margin-inline: 0;
-  }
+html[data-farbmodus="dunkel"] .auftritt-objekt {
+width: 100%;
+margin-inline: 0;
 }
-
-/* Angepinnter Auftritt (leistungen.css): Die Bühne ist dort oft breiter als 16:9, das Bild wird seitlich eingepasst.
-   Dunkel soll der Rahmen genau um das sichtbare Bild liegen, nicht um den breiteren Kasten: Breite aus der Höhe. */
+}
 @media (prefers-reduced-motion: no-preference) and (min-height: 30.0625rem) {
-  html[data-farbmodus="dunkel"] .auftritt-objekt img {
-    width: auto;
-    max-width: 100%;
-    margin-inline: auto;
-    aspect-ratio: 16 / 9;
-  }
+html[data-farbmodus="dunkel"] .auftritt-objekt img {
+width: auto;
+max-width: 100%;
+margin-inline: auto;
+aspect-ratio: 16 / 9;
 }
-
+}
 @media (prefers-reduced-motion: reduce) {
-  .kopf-modus,
-  .modus-schalter,
-  .modus-schalter::after {
-    transition: none;
-  }
+.kopf-modus,
+.modus-schalter,
+.modus-schalter::after {
+transition: none;
 }
-
+}
 @media (forced-colors: active) {
-  body::before {
-    display: none;
-  }
-
-  .kopf {
-    border-image: none;
-  }
-
-  .kopf-modus,
-  .modus-schalter {
-    border: 1px solid ButtonText;
-  }
-
-  :is(.unterseite-kopf, .unterseite-kopf ~ .finale, .praxis-aufruf) {
-    border: 1px solid CanvasText;
-  }
-
-  .unterseite-kopf::after {
-    display: none;
-  }
+body::before {
+display: none;
 }
-
-/* Druck: Bedienelemente bleiben am Bildschirm. Fest stehende Elemente lägen sonst auf jedem Blatt über dem Text. */
+.kopf {
+border-image: none;
+}
+.kopf-modus,
+.modus-schalter {
+border: 1px solid ButtonText;
+}
+:is(.unterseite-kopf, .unterseite-kopf ~ .finale, .praxis-aufruf) {
+border: 1px solid CanvasText;
+}
+.unterseite-kopf::after {
+display: none;
+}
+}
 @media print {
-  .buchen-leiste,
-  .einwilligung,
-  .wall,
-  .kopf .menue {
-    display: none !important;
-  }
-
-  .kopf {
-    position: static !important;
-  }
+.buchen-leiste,
+.einwilligung,
+.wall,
+.kopf .menue {
+display: none !important;
+}
+.kopf {
+position: static !important;
+transform: none !important;
+}
+body::before {
+position: absolute !important;
+}
 }

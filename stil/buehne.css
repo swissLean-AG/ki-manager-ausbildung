@@ -1,1263 +1,1009 @@
-/* Scroll-Bühne. Zwei getrennte Ebenen: hinten die Bildspur (Schlüsselbilder als <picture>,
-   mit JavaScript die Fahrt auf einer fixierten Zeichenfläche), davor Texte und Einblendungen als HTML.
-   Ohne JavaScript: gestapelte Stockwerke, je Station ein Schlüsselbild als Band, Einblendungen und Karten darunter.
-   Mit JavaScript (html.buehne-an): fixierte Bühne, jede Station hat eine Fahrstrecke (--strecke) als Scrollweg.
-   Bewegung nur über transform und opacity; reduzierte Bewegung schaltet basis.css auf sofort. */
-
 :root {
-  --strecke: 250vh;
-  --oben-frei: 3rem;
-  /* Platz der festen Leiste unten (Höhe in basis.css, wächst mit der Leiste). */
-  --unten-frei: var(--leiste-hoehe);
-  --rechts-frei: 0rem;
+--strecke: 250vh;
+--oben-frei: 3rem;
+--kopf-zeile: 4.75rem;
+--sprung-oben: 3.75rem;
+--unten-frei: var(--leiste-hoehe);
+--rechts-frei: 0rem;
 }
-
 html {
-  scroll-padding-top: 3.75rem;
-  scroll-padding-bottom: calc(var(--leiste-hoehe) + 1.25rem);
+scroll-padding-top: var(--sprung-oben);
+scroll-padding-bottom: calc(var(--leiste-hoehe) + 1.25rem);
 }
-
-/* Nur für Screenreader sichtbar (Rest des Linktexts auf schmalen Bildschirmen). */
 .lang {
-  white-space: nowrap;
+white-space: nowrap;
 }
-
-/* ---------- Bildbänder ohne JavaScript ---------- */
-
 .hero > .ebenen,
 .station > .ebenen,
 .finale > .ebenen {
-  bottom: auto;
-  height: 100svh;
+bottom: auto;
+height: 100svh;
 }
-
 .hero > .ebenen::after,
 .station > .ebenen::after,
 .finale > .ebenen::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--band-schleier);
+content: '';
+position: absolute;
+inset: 0;
+background: var(--band-schleier);
 }
-
-/* Mit JavaScript liegt hinter dem Startbild die Zeichenfläche mit demselben Bild: gleicher Schleier, kein Auslaufen
-   nach unten, damit beim Weiterscrollen keine helle Kante durch das Bild läuft. */
 @media (scripting: enabled) {
-  .hero > .ebenen::after {
-    background: var(--start-schleier);
-  }
+.hero > .ebenen::after {
+background: var(--start-schleier);
 }
-
+}
 .ebenen {
-  transition: opacity 0.5s ease;
+transition: opacity 0.5s ease;
 }
-
-/* Mit JavaScript holt die Bühne die Schlüsselbilder der Stationen selbst, wenn sie gebraucht werden. Bis zum Start
-   (seite.mjs setzt fahrt-gestartet und nimmt es nie zurück) bleiben sie verborgen; verborgene Lazy-Bilder lädt der
-   Browser nicht, so nehmen sie dem Startbild auf einer Handyleitung keine Bandbreite. Ohne JavaScript gilt das nicht. */
 @media (scripting: enabled) {
-  html:not(.fahrt-gestartet) .station > .ebenen img {
-    display: none;
-  }
+html:not(.fahrt-gestartet) .station > .ebenen img {
+display: none;
 }
-
-/* Start: Bild oben, Textkarte unten links */
+}
 .hero {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 1rem;
-  padding: 34svh 0 clamp(1.5rem, 4vh, 3rem);
-  background: var(--buehne);
+min-height: 100svh;
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+gap: 1rem;
+padding: 34svh 0 clamp(1.5rem, 4vh, 3rem);
+background: var(--buehne);
 }
-
 .hero .hero-text {
-  width: auto;
-  max-width: 46rem;
-  margin: 0 var(--rand);
-  padding: clamp(1.25rem, 3vw, 2.25rem);
-  background: var(--karte);
-  border: 1px solid var(--karte-kante);
-  border-radius: 16px;
-  box-shadow: var(--karte-schatten);
+width: auto;
+max-width: 46rem;
+margin: 0 var(--rand);
+padding: clamp(1.25rem, 3vw, 2.25rem);
+background: var(--karte);
+border: 1px solid var(--karte-kante);
+border-radius: 16px;
+box-shadow: var(--karte-schatten);
 }
-
-/* Startkarte: Vorzeile, Titel, Einleitung, drei Fakten, nächster Start, Knöpfe, Weg in die Fahrt. */
 .hero .hero-text .dachzeile {
-  margin-bottom: 0.375rem;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
+margin-bottom: 0.375rem;
+font-size: 1rem;
+font-weight: 600;
+letter-spacing: 0;
+text-transform: none;
 }
-
 .hero .hero-text h1 {
-  margin-bottom: 0.75rem;
+margin-bottom: 0.75rem;
 }
-
 .hero .hero-text .einleitung {
-  margin-bottom: 0;
-  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
-  line-height: 1.5;
-  /* Die Schlüsselwörter bleiben ganz (kein «Schnitt-stellen»). Zu lange Wörter bricht overflow-wrap aus basis.css. */
-  hyphens: manual;
+margin-bottom: 0;
+font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+line-height: 1.5;
+hyphens: manual;
 }
-
 .start-fakten {
-  margin: 0.875rem 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--linie);
+margin: 0.875rem 0 0;
+padding: 0;
+list-style: none;
+border-top: 1px solid var(--linie);
 }
-
 .start-fakten li {
-  padding: 0.4rem 0;
-  border-bottom: 1px solid var(--linie);
-  color: var(--text);
-  line-height: 1.4;
+padding: 0.4rem 0;
+border-bottom: 1px solid var(--linie);
+color: var(--text);
+line-height: 1.4;
 }
-
 .start-fakten strong {
-  font-family: var(--schrift-titel);
-  font-weight: 700;
+font-family: var(--schrift-titel);
+font-weight: 700;
 }
-
-/* Nächster Start: Zeile mit fester Mindesthöhe. Den Text setzt später ein Skript, die Zeile springt dabei nicht. */
 .start-naechster {
-  min-height: 1.5em;
-  font-size: clamp(0.9375rem, 0.85rem + 0.35vw, 1.0625rem);
-  margin: 0.875rem 0 0;
-  font-family: var(--schrift-titel);
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--text);
+min-height: 1.5em;
+font-size: clamp(0.9375rem, 0.85rem + 0.35vw, 1.0625rem);
+margin: 0.875rem 0 0;
+font-family: var(--schrift-titel);
+font-weight: 700;
+line-height: 1.5;
+color: var(--text);
 }
-
 .start-naechster::before {
-  content: '';
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-right: 0.5rem;
-  border-radius: 50%;
-  background: var(--akzent);
-  vertical-align: 0.1em;
+content: '';
+display: inline-block;
+width: 0.5rem;
+height: 0.5rem;
+margin-right: 0.5rem;
+border-radius: 50%;
+background: var(--akzent);
+vertical-align: 0.1em;
 }
-
 .hero .hero-text .knopfreihe {
-  gap: 0.5rem;
-  margin: 1rem 0 0;
+gap: 0.5rem;
+margin: 1rem 0 0;
 }
-
-/* Innenabstand knapp: Alle drei Wege passen auch mit der etwas breiteren Ersatzschrift in eine Zeile. Sonst spränge die
-   Karte um eine Knopfhöhe, sobald die Hausschrift geladen ist. */
 .hero .hero-text .knopfreihe > .knopf {
-  padding-inline: 1.125rem;
+padding-inline: 1.125rem;
 }
-
-/* Infogespräch als zweiter Knopf, das Playbook daneben als ruhiger Link. */
 .hero .hero-text .einstieg {
-  align-items: center;
-  gap: 0.25rem;
+align-items: center;
+gap: 0.25rem;
 }
-
 .hero .hero-text .einstieg li:first-child .einstieg-link {
-  justify-content: center;
-  min-height: 48px;
-  padding: 0.375rem 0.75rem;
-  border: 2px solid var(--akzent);
-  font-size: 1rem;
-  font-weight: 700;
-  text-align: center;
+justify-content: center;
+min-height: 48px;
+padding: 0.375rem 0.75rem;
+border: 2px solid var(--akzent);
+font-size: 1rem;
+font-weight: 700;
+text-align: center;
 }
-
 .hero .hero-text .einstieg li:first-child .einstieg-zeichen {
-  display: none;
+display: none;
 }
-
 .hero .hero-text .einstieg li + li .einstieg-link {
-  gap: 0.375rem;
-  padding-inline: 0.5rem;
-  border-color: transparent;
+gap: 0.375rem;
+padding-inline: 0.5rem;
+border-color: transparent;
 }
-
 .hero .hero-text .einstieg li + li .einstieg-link:hover {
-  border-color: var(--akzent-hell);
+border-color: var(--akzent-hell);
 }
-
-/* Weg in die Fahrt: der Satz zum Betrieb und die beiden Sprünge. */
 .start-fahrt {
-  margin: 0.875rem 0 0;
-  font-size: 0.9375rem;
-  line-height: 1.45;
-  color: var(--text-leise);
+margin: 0.875rem 0 0;
+font-size: 0.9375rem;
+line-height: 1.45;
+color: var(--text-leise);
 }
-
 .start-wege {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
-  margin: 0;
+display: flex;
+flex-wrap: wrap;
+gap: 0 1.25rem;
+margin: 0;
 }
-
 .start-wege a {
-  min-height: 44px;
-  margin: 0;
-  padding: 0;
+min-height: 44px;
+margin: 0;
+padding: 0;
 }
-
-/* Vertrauensfeld der Startseite: Feld mit dem offiziellen Label der swissAI Association
-   (helle Fassung, darum auf weissem Grund) und das runde Siegel "Mit swissLean-Zertifikat" in der Leuchtfarbe. Feste Masse
-   (width/height am Bild, feste Siegelgrösse), nichts lädt nach und verschiebt etwas. Weiss auf #CC3300 hat einen
-   Kontrast von 5.2:1, auf #a82a00 (Hover) 7.0:1 (WCAG AA). Lage siehe Abschnitt "Lage des Startfelds" am Dateiende.
-   Feld und Band dürfen schmaler werden als ihr Inhalt bei Normalschrift: Mit grosser Systemschrift würde das Label
-   sonst die Spalte der ganzen Startbühne verbreitern und die Seite nach rechts überlaufen lassen. */
 .hero-vertrauen-karte {
-  display: none;
+display: none;
 }
-
 .hero-vertrauen {
-  min-width: 0;
+min-width: 0;
 }
-
 .hero-vertrauen-band {
-  position: relative;
-  z-index: 1;
-  margin: 0 var(--rand);
-  padding: 1rem clamp(1.25rem, 3vw, 2.25rem);
-  background: var(--karte);
-  border: 1px solid var(--karte-kante);
-  border-radius: 16px;
-  box-shadow: var(--karte-schatten);
+position: relative;
+z-index: 1;
+margin: 0 var(--rand);
+padding: 1rem clamp(1.25rem, 3vw, 2.25rem);
+background: var(--karte);
+border: 1px solid var(--karte-kante);
+border-radius: 16px;
+box-shadow: var(--karte-schatten);
 }
-
 .hero-siegel {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1rem;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 0.75rem 1rem;
 }
-
 .swissai-feld {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.25rem;
-  max-width: 100%;
-  min-width: 0;
-  padding: 0.5rem 0.625rem 0.4375rem;
-  background: #ffffff;
-  border-radius: 12px;
-  color: #3f3f46;
+display: inline-flex;
+flex-direction: column;
+align-items: flex-start;
+gap: 0.25rem;
+max-width: 100%;
+min-width: 0;
+padding: 0.5rem 0.625rem 0.4375rem;
+background: #ffffff;
+border-radius: 12px;
+color: #3f3f46;
 }
-
 .swissai-feld img {
-  display: block;
-  width: 10.5rem;
-  max-width: 100%;
-  height: auto;
+display: block;
+width: 10.5rem;
+max-width: 100%;
+height: auto;
 }
-
 .swissai-text {
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.2;
+font-size: 0.75rem;
+font-weight: 600;
+line-height: 1.2;
 }
-
-/* Siegel: Kreis mit weissem Innenring, Text "Mit swissLean-Zertifikat". Umbruch nur an Leerzeichen und am Bindestrich,
-   keine Silbentrennung; Breite und Schrift sind so gewählt, dass jedes Wort in den Kreis passt (gemessen). */
 .zertifikat-knopf {
-  display: inline-flex;
-  flex: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 6.5rem;
-  height: 6.5rem;
-  padding: 0.375rem;
-  border-radius: 50%;
-  background: var(--akzent);
-  box-shadow: inset 0 0 0 4px var(--akzent), inset 0 0 0 5px #ffffff, 0 0 1.25rem rgba(204, 51, 0, 0.45);
-  color: var(--auf-akzent);
-  font-family: var(--schrift-text);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  line-height: 1.15;
-  text-align: center;
-  text-decoration: none;
-  hyphens: manual;
+display: inline-flex;
+flex: none;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+width: 6.5rem;
+height: 6.5rem;
+padding: 0.375rem;
+border-radius: 50%;
+background: var(--akzent);
+box-shadow: inset 0 0 0 4px var(--akzent), inset 0 0 0 5px #ffffff, 0 0 1.25rem rgba(204, 51, 0, 0.45);
+color: var(--auf-akzent);
+font-family: var(--schrift-text);
+font-size: 0.8125rem;
+font-weight: 700;
+line-height: 1.15;
+text-align: center;
+text-decoration: none;
+hyphens: manual;
 }
-
 .zertifikat-knopf:hover {
-  background: var(--akzent-dunkel);
-  box-shadow: inset 0 0 0 4px var(--akzent-dunkel), inset 0 0 0 5px #ffffff, 0 0 1.25rem rgba(204, 51, 0, 0.45);
-  color: var(--auf-akzent);
+background: var(--akzent-dunkel);
+box-shadow: inset 0 0 0 4px var(--akzent-dunkel), inset 0 0 0 5px #ffffff, 0 0 1.25rem rgba(204, 51, 0, 0.45);
+color: var(--auf-akzent);
 }
-
-/* Während einer Gleitfahrt blendet das Band mit der Startkarte aus und kehrt mit ihr zurück. */
 .halte-an .hero > .hero-vertrauen {
-  transition: opacity 0.4s ease;
+transition: opacity 0.4s ease;
 }
-
 .gleitet .hero > .hero-vertrauen {
-  opacity: 0;
+opacity: 0;
 }
-
-/* Auftakt der Fahrt am Ende des Startabschnitts: Satz und Stationsliste auf einer Karte. */
 .auftakt {
-  position: relative;
-  z-index: 1;
-  width: auto;
-  max-width: 46rem;
-  margin: 0 var(--rand);
-  padding: clamp(1.25rem, 3vw, 2rem);
-  background: var(--karte);
-  border: 1px solid var(--karte-kante);
-  border-radius: 16px;
-  box-shadow: var(--karte-schatten);
+position: relative;
+z-index: 1;
+width: auto;
+max-width: 46rem;
+margin: 0 var(--rand);
+padding: clamp(1.25rem, 3vw, 2rem);
+background: var(--karte);
+border: 1px solid var(--karte-kante);
+border-radius: 16px;
+box-shadow: var(--karte-schatten);
 }
-
 .auftakt-text {
-  margin: 0 0 0.75rem;
-  font-family: var(--schrift-titel);
-  font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.5rem);
-  font-weight: 700;
-  line-height: 1.25;
+margin: 0 0 0.75rem;
+font-family: var(--schrift-titel);
+font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.5rem);
+font-weight: 700;
+line-height: 1.25;
 }
-
 .auftakt .plan {
-  margin-top: 0;
+margin-top: 0;
 }
-
 @media (min-width: 77rem) {
-  .hero .hero-text {
-    margin-left: calc((100% - var(--breite)) / 2 + var(--rand));
-  }
+.hero .hero-text {
+margin-left: calc((100% - var(--breite)) / 2 + var(--rand));
 }
-
-/* Lage der Startkarte nach der Gestaltung im Gestaltungsbogen.
-   Querformat ab 64rem: Die Karte steht ganz im ersten Bild, senkrecht mittig unter Kopf und Plan, und rückt nach
-   links, damit rechts das Gebäude frei bleibt. Abstand links aus den gestalteten Lagen: bei 1366 px rund 50 px, bei 1440 px
-   rund 75 px, bei 1920 px rund 230 px, bei 3440 px rund 14 % der Breite, nie weniger als der Seitenrand. Auf sehr
-   breiten Bildschirmen wird die Karte breiter (40 % der Breite), die Zeilen bleiben so lang wie bisher.
-   Die Stationsliste folgt unter dem ersten Bild. */
+}
 @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
-  .hero {
-    display: grid;
-    grid-template-rows: minmax(calc(100svh - 4.75rem - var(--oben-frei)), auto) auto;
-    justify-content: stretch;
-    align-content: start;
-    row-gap: 1rem;
-    padding-top: 0;
-  }
-
-  .hero {
-    --karte-links: clamp(var(--rand), 32.7vw - 24.75rem, 14vw);
-    /* Rechte Kante der Karte, gemessen ab dem linken Rand des Abschnitts (Breite wie die Karte im Raster). */
-    --karte-rechts: calc(var(--karte-links) + min(max(46rem, 40vw - 2rem), 100% - var(--karte-links) - var(--rand)));
-  }
-
-  /* Die Karte steht mittig zwischen Kopf und fester Leiste. Reicht die Höhe nicht, wächst die Zeile und die Karte
-     beginnt direkt unter dem Kopf. */
-  .hero .hero-text {
-    grid-row: 1;
-    grid-column: 1;
-    align-self: center;
-    max-width: max(46rem, 40vw - 2rem);
-    margin-top: 0.75rem;
-    margin-left: var(--karte-links);
-    margin-bottom: calc(var(--leiste-hoehe) + 0.75rem);
-  }
-
-  .hero .auftakt {
-    grid-row: 2;
-    grid-column: 1;
-    justify-self: start;
-    max-width: max(46rem, 40vw - 2rem);
-    margin-left: var(--karte-links);
-  }
-
-  .hero .hero-text > * {
-    max-width: 41.5rem;
-  }
+.hero {
+display: grid;
+grid-template-rows: minmax(calc(100svh - var(--kopf-zeile) - var(--oben-frei)), auto) auto;
+justify-content: stretch;
+align-content: start;
+row-gap: 1rem;
+padding-top: 0;
 }
-
-/* ---------- Hausgrafik auf der Startseite ----------
-   Haus in Linien nach der Gestaltung im Gestaltungsbogen. Das Dach ist ein SVG-Umriss, die Texte sind HTML in der
-   Seitenschrift; so zeichnet Chromium sie auch beim Ein- und Ausblenden vollständig. Alle Masse in Einheiten der
-   Zeichnung (520 Einheiten = Breite der Grafik), die Grafik skaliert damit wie ein Bild und braucht kein Netz.
-   Querformat: rechts neben der Startkarte, Mitte bei rund 78 % der Breite, senkrecht mittig wie die Karte, frei vom
-   Gebäudeplan. Hochformat: zentriert über der Karte im freien Bild unter dem Plan. Wo der Platz für lesbare Schrift
-   fehlt (schmales Querformat, niedrige Bildschirme), bleibt sie weg. */
+.hero {
+--karte-breite: 46rem;
+--karte-links: clamp(var(--rand), 32.7vw - 24.75rem, 14vw);
+--karte-rechts: calc(var(--karte-links) + min(var(--karte-breite), 100% - var(--karte-links) - var(--rand)));
+}
+.hero .hero-text {
+grid-row: 1;
+grid-column: 1;
+align-self: center;
+max-width: var(--karte-breite);
+margin-top: 0.75rem;
+margin-left: var(--karte-links);
+margin-bottom: calc(var(--leiste-hoehe) + 0.75rem);
+}
+.hero .auftakt {
+grid-row: 2;
+grid-column: 1;
+justify-self: start;
+max-width: var(--karte-breite);
+margin-left: var(--karte-links);
+}
+.hero .hero-text > * {
+max-width: 41.5rem;
+}
+}
 .hausgrafik {
-  display: none;
-  container-type: inline-size;
-  --haus-hoehe: 0.962;
+display: none;
+container-type: inline-size;
+--haus-hoehe: 0.962;
 }
-
 .haus {
-  --e: calc(100cqi / 520);
-  position: relative;
-  font-family: var(--schrift-titel);
-  font-weight: 800;
-  line-height: 1.15;
-  text-align: center;
-  color: var(--text);
+--e: calc(100cqi / 520);
+position: relative;
+font-family: var(--schrift-titel);
+font-weight: 800;
+line-height: 1.15;
+text-align: center;
+color: var(--text);
 }
-
 .haus-dach {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
+display: block;
+width: 100%;
+height: auto;
+overflow: visible;
 }
-
 .haus-dach path {
-  fill: var(--haus-dach);
-  stroke: var(--akzent-hell);
-  stroke-width: 5;
-  stroke-linejoin: round;
-  stroke-linecap: round;
+fill: var(--haus-dach);
+stroke: var(--akzent-hell);
+stroke-width: 5;
+stroke-linejoin: round;
+stroke-linecap: round;
 }
-
 .haus-kasten {
-  margin: 0;
+margin: 0;
 }
-
 .haus-text {
-  display: block;
-  hyphens: manual;
+display: block;
+hyphens: manual;
 }
-
 .haus-steuerung {
-  position: absolute;
-  top: calc(108 * var(--e));
-  left: 50%;
-  translate: -50% 0;
-  padding: calc(5 * var(--e)) calc(16 * var(--e));
-  font-size: calc(22 * var(--e));
-  white-space: nowrap;
-  background: var(--haus-steuerung);
-  border: calc(2.5 * var(--e)) solid var(--haus-steuerung-rand);
-  border-radius: calc(40 * var(--e));
+position: absolute;
+top: calc(108 * var(--e));
+left: 50%;
+translate: -50% 0;
+padding: calc(5 * var(--e)) calc(16 * var(--e));
+font-size: calc(22 * var(--e));
+white-space: nowrap;
+background: var(--haus-steuerung);
+border: calc(2.5 * var(--e)) solid var(--haus-steuerung-rand);
+border-radius: calc(40 * var(--e));
 }
-
-/* Schild "KI-Modell frei wählbar" rechts oben neben dem Dach (bisher ein Kreis "KI tauschbar").
-   Zwei Zeilen auf deckendem Grund, damit der Kontrast auf jedem Bild gleich bleibt (hell #A82A00 und Text auf Weiss,
-   dunkel #ffb27a und #fff auf #3e180e, alle über 7:1). Schrift mindestens 10 px, sonst mit der Zeichnung; alle Masse des Schilds hängen an dieser einen Grösse. */
 .haus-abzeichen {
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.15em;
-  font-size: max(calc(15 * var(--e)), 10px);
-  line-height: 1.1;
-  padding: 0.4em 0.65em 0.45em;
-  background: var(--haus-schild);
-  border: 0.12em solid var(--akzent-hell);
-  border-radius: 0.45em;
-  box-shadow: 0 0.2em 0.6em rgba(0, 0, 0, 0.35);
+position: absolute;
+top: 0;
+right: 0;
+z-index: 1;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 0.15em;
+font-size: max(calc(15 * var(--e)), 10px);
+line-height: 1.1;
+padding: 0.4em 0.65em 0.45em;
+background: var(--haus-schild);
+border: 0.12em solid var(--akzent-hell);
+border-radius: 0.45em;
+box-shadow: 0 0.2em 0.6em rgba(0, 0, 0, 0.35);
 }
-
 .haus-modell {
-  font-size: 1.2em;
-  color: var(--haus-schild-text);
-  white-space: nowrap;
+font-size: 1.2em;
+color: var(--haus-schild-text);
+white-space: nowrap;
 }
-
 .haus-wahl {
-  font-weight: 650;
-  color: var(--text);
-  white-space: nowrap;
+font-weight: 650;
+color: var(--text);
+white-space: nowrap;
 }
-
 .haus-wand {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: calc(18 * var(--e)) calc(20 * var(--e));
-  margin: calc(-4 * var(--e)) calc(42 * var(--e)) 0;
-  padding: calc(25 * var(--e));
-  background: var(--haus-wand);
-  border: calc(5 * var(--e)) solid var(--akzent-hell);
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: calc(18 * var(--e)) calc(20 * var(--e));
+margin: calc(-4 * var(--e)) calc(42 * var(--e)) 0;
+padding: calc(25 * var(--e));
+background: var(--haus-wand);
+border: calc(5 * var(--e)) solid var(--akzent-hell);
 }
-
 .haus-raum {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: calc(6 * var(--e));
-  min-height: calc(100 * var(--e));
-  padding: calc(8 * var(--e)) calc(4 * var(--e));
-  font-size: calc(25 * var(--e));
-  background: var(--haus-raum);
-  border: calc(2 * var(--e)) solid var(--haus-raum-rand);
-  border-radius: calc(10 * var(--e));
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: calc(6 * var(--e));
+min-height: calc(100 * var(--e));
+padding: calc(8 * var(--e)) calc(4 * var(--e));
+font-size: calc(25 * var(--e));
+background: var(--haus-raum);
+border: calc(2 * var(--e)) solid var(--haus-raum-rand);
+border-radius: calc(10 * var(--e));
 }
-
 .haus-raum-akzent {
-  background: var(--haus-akzent-raum);
-  border-color: var(--akzent-hell);
+background: var(--haus-akzent-raum);
+border-color: var(--akzent-hell);
 }
-
 .haus-raum-breit {
-  grid-column: 1 / -1;
-  min-height: calc(96 * var(--e));
+grid-column: 1 / -1;
+min-height: calc(96 * var(--e));
 }
-
 .haus-zusatz {
-  font-size: calc(20 * var(--e));
-  font-weight: 600;
-  color: var(--haus-zusatz);
+font-size: calc(20 * var(--e));
+font-weight: 600;
+color: var(--haus-zusatz);
 }
-
 .haus-fundament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: calc(34 * var(--e));
-  margin: 0 calc(22 * var(--e));
-  font-size: calc(21 * var(--e));
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  background: var(--akzent);
-  color: var(--auf-akzent);
+display: flex;
+align-items: center;
+justify-content: center;
+height: calc(34 * var(--e));
+margin: 0 calc(22 * var(--e));
+font-size: calc(21 * var(--e));
+letter-spacing: 0.03em;
+text-transform: uppercase;
+background: var(--akzent);
+color: var(--auf-akzent);
 }
-
-/* Hochformat und schmale Bildschirme: im freien Bild über der Karte. Die Karte beginnt nie höher als 34svh unter
-   der Oberkante des Abschnitts (dessen Innenabstand oben), darüber bleibt je 1rem Luft. */
 @media (min-height: 45rem) and (max-width: 63.99rem), (min-height: 45rem) and (orientation: portrait) {
-  .hero .hausgrafik {
-    --haus-b: min((34svh - 2rem) / var(--haus-hoehe), 100vw - 2 * var(--rand), 24rem);
-    display: block;
-    position: absolute;
-    z-index: 1;
-    top: calc(1rem + (34svh - 2rem - var(--haus-b) * var(--haus-hoehe)) / 2);
-    left: 0;
-    right: 0;
-    width: var(--haus-b);
-    margin-inline: auto;
-  }
+.hero .hausgrafik {
+--haus-b: min((34svh - 2rem) / var(--haus-hoehe), 100vw - 2 * var(--rand), 24rem);
+display: block;
+position: absolute;
+z-index: 1;
+top: calc(1rem + (34svh - 2rem - var(--haus-b) * var(--haus-hoehe)) / 2);
+left: 0;
+right: 0;
+width: var(--haus-b);
+margin-inline: auto;
 }
-
-/* Querformat mit Raster: rechts neben der Karte. Unter 71.25rem reicht der Platz neben der Karte nicht für lesbare
-   Schrift, ebenso auf niedrigen Bildschirmen. */
+}
 @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
-  .hero .hausgrafik {
-    display: none;
-  }
+.hero .hausgrafik {
+display: none;
 }
-
+}
 @media (min-width: 71.25rem) and (min-aspect-ratio: 1/1) and (min-height: 34rem) {
-  .hero .hausgrafik {
-    --haus-b: min(29.3vw, 55vh, 100% - var(--karte-rechts) - 1.5rem - var(--rand) - var(--rechts-frei));
-    display: block;
-    position: relative;
-    z-index: 1;
-    top: auto;
-    grid-row: 1;
-    grid-column: 1;
-    align-self: center;
-    justify-self: start;
-    width: var(--haus-b);
-    margin: 0 0 var(--leiste-hoehe) clamp(var(--karte-rechts) + 1.5rem, 78% - var(--haus-b) / 2, 100% - var(--rand) - var(--rechts-frei) - var(--haus-b));
-  }
+.hero .hausgrafik {
+--haus-b: min(29.3vw, 55vh, 100% - var(--karte-rechts) - 1.5rem - var(--rand) - var(--rechts-frei));
+display: block;
+position: relative;
+z-index: 1;
+top: auto;
+grid-row: 1;
+grid-column: 1;
+align-self: center;
+justify-self: start;
+width: var(--haus-b);
+margin: 0 0 var(--leiste-hoehe) clamp(var(--karte-rechts) + 1.5rem, 78% - var(--haus-b) / 2, 100% - var(--rand) - var(--rechts-frei) - var(--haus-b));
 }
-
-/* Während einer Gleitfahrt blendet die Grafik mit der Startkarte aus und kehrt mit ihr zurück. */
+}
 .halte-an .hero > .hausgrafik {
-  transition: opacity 0.4s ease;
+transition: opacity 0.4s ease;
 }
-
 .gleitet .hero > .hausgrafik {
-  opacity: 0;
+opacity: 0;
 }
-
-/* Hochformat: Startkarte waagrecht mittig (Tablet hoch); auf dem Handy füllt sie die Breite wie bisher. */
 @media (orientation: portrait) {
-  .hero .hero-text {
-    margin-inline: max(var(--rand), (100% - 46rem) / 2);
-  }
+.hero .hero-text {
+margin-inline: max(var(--rand), (100% - 46rem) / 2);
 }
-
-/* Erster Bildschirm ohne Querformat-Raster (Handy, Tablet hoch, schmale Fenster): Die erste Zeile des Abschnitts ist
-   genau so hoch wie der Platz unter Kopf und Plan. Darin steht die Startkarte ganz über der festen Leiste; die
-   Stationsliste beginnt erst darunter und wird nie angeschnitten. Ist die Karte höher als der Platz (lange Texte, grosse
-   Schrift), wächst die Zeile und die Karte beginnt direkt unter Kopf und Plan.
-   Kopfhöhe: Innenabstand 2rem, Marke oder Menüknopf (mindestens 44 px, mit grosser Schrift zwei Zeilen der Marke) und
-   die leere zweite Zeile des Kopfs (Abstand 0.5rem). */
+}
 @media not all and (min-width: 64rem) and (min-aspect-ratio: 1/1) {
-  .hero {
-    --kopf-hoehe: calc(2.5rem + max(44px, 2.55rem));
-    display: grid;
-    grid-template-rows: minmax(calc(100svh - var(--kopf-hoehe) - var(--oben-frei)), auto);
-    justify-content: stretch;
-    align-content: start;
-    row-gap: 1rem;
-    padding-top: 0;
-  }
-
-  /* Handy: Karte unten über der Leiste, darüber bleibt das Bild frei. */
-  .hero .hero-text {
-    grid-row: 1;
-    align-self: end;
-    margin-top: 0.5rem;
-    margin-bottom: calc(var(--leiste-hoehe) + 0.75rem);
-  }
-
-  .hero .hero-text > :last-child {
-    margin-bottom: 0;
-  }
+.hero {
+--kopf-hoehe: calc(2.5rem + max(44px, 2.55rem));
+display: grid;
+grid-template-rows: minmax(calc(100svh - var(--kopf-hoehe) - var(--oben-frei)), auto);
+justify-content: stretch;
+align-content: start;
+row-gap: 1rem;
+padding-top: 0;
 }
-
-/* Schmale Handys (bis 376 px bei normaler Schrift): Karte etwas dichter, damit die Knöpfe über der Leiste stehen. */
+.hero .hero-text {
+grid-row: 1;
+align-self: end;
+margin-top: 0.5rem;
+margin-bottom: calc(var(--leiste-hoehe) + 0.75rem);
+}
+.hero .hero-text > :last-child {
+margin-bottom: 0;
+}
+}
 @media (max-width: 23.5rem) {
-  .hero .hero-text {
-    padding: 1rem;
-  }
-
-  .hero .hero-text .dachzeile {
-    font-size: 0.9375rem;
-  }
+.hero .hero-text {
+padding: 1rem;
 }
-
-/* Tablet hoch: Die Karte bleibt an ihrem Platz unter dem Band mit der Hausgrafik (Lage aus dem Gestaltungsbogen).
-   Die Oberkante hängt am Rand oben, nicht an der Höhe der Karte; ein kürzerer Text verschiebt sie darum nicht, und
-   ein Rand unten wie im Querformat ist hier nicht nötig. */
+.hero .hero-text .dachzeile {
+font-size: 0.9375rem;
+}
+}
 @media (min-width: 40rem) and (min-height: 45rem) and (max-width: 63.99rem), (min-width: 40rem) and (min-height: 45rem) and (orientation: portrait) {
-  .hero .hero-text {
-    align-self: start;
-    margin-top: 34svh;
-  }
+.hero .hero-text {
+align-self: start;
+margin-top: 34svh;
 }
-
-/* Handy: Über der Karte reicht der Platz nicht für eine lesbare Hausgrafik. Sie folgt direkt unter der Karte, ganz
-   und so breit wie bisher, vor der Stationsliste. */
+}
 @media (max-width: 39.99rem) and (min-height: 45rem) {
-  .hero .hausgrafik {
-    --haus-b: min(100vw - 2 * var(--rand), 24rem);
-    position: relative;
-    top: auto;
-    grid-row: 2;
-    margin-top: 1rem;
-  }
+.hero .hausgrafik {
+--haus-b: min(100vw - 2 * var(--rand), 24rem);
+position: relative;
+top: auto;
+grid-row: 2;
+margin-top: 1rem;
 }
-
-/* Querformat mit wenig Höhe und kleine Tablets hoch: Die Karte wird dichter, damit sie samt Knöpfen über der Leiste
-   endet. */
+}
 @media (min-width: 64rem) and (min-aspect-ratio: 1/1) and (max-height: 52rem), (min-width: 48rem) and (orientation: portrait) and (max-height: 68rem), (min-width: 40rem) and (max-width: 47.99rem) and (min-height: 66rem) {
-  .hero .hero-text {
-    padding-block: 1.25rem;
-  }
-
-  .hero .hero-text h1 {
-    margin-bottom: 0.5rem;
-  }
-
-  .start-fakten li {
-    padding: 0.25rem 0;
-  }
-
-  .start-fakten,
-  .start-naechster,
-  .start-fahrt {
-    margin-top: 0.5rem;
-  }
-
-  .hero .hero-text .knopfreihe {
-    margin-top: 0.625rem;
-  }
+.hero .hero-text {
+padding-block: 1.25rem;
 }
-
-/* Kleine Tablets hoch (768 x 1024): Einleitung in drei statt vier Zeilen, sonst ragt die Karte unter die Leiste. */
+.hero .hero-text h1 {
+margin-bottom: 0.5rem;
+}
+.start-fakten li {
+padding: 0.25rem 0;
+}
+.start-fakten,
+.start-naechster,
+.start-fahrt {
+margin-top: 0.5rem;
+}
+.hero .hero-text .knopfreihe {
+margin-top: 0.625rem;
+}
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) and (max-height: 44rem),
+(min-width: 64rem) and (max-width: 79.99rem) and (min-aspect-ratio: 1/1) and (max-height: 47rem) {
+.hero .hero-text {
+padding-block: 0.875rem;
+}
+.hero .hero-text .dachzeile {
+margin-bottom: 0.125rem;
+font-size: 0.9375rem;
+}
+.hero .hero-text h1 {
+margin-bottom: 0.375rem;
+font-size: 1.8125rem;
+}
+.hero .hero-text .einleitung {
+font-size: 1rem;
+line-height: 1.45;
+}
+.start-fakten li {
+padding: 0.125rem 0;
+}
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 1/1) and (max-height: 36.5rem),
+(min-width: 64rem) and (max-width: 79.99rem) and (min-aspect-ratio: 1/1) and (max-height: 39.5rem) {
+.hero .hero-text {
+padding-block: 0.375rem 0.5rem;
+}
+.hero .hero-text .dachzeile {
+margin-bottom: 0;
+}
+.hero .hero-text h1 {
+margin-bottom: 0.25rem;
+}
+.hero .hero-text .einleitung {
+line-height: 1.4;
+}
+.start-fakten li {
+padding: 0.0625rem 0;
+}
+.start-fahrt {
+margin-top: 0.25rem;
+}
+.hero .hero-text .knopfreihe {
+margin-top: 0.375rem;
+}
+}
 @media (min-width: 48rem) and (orientation: portrait) and (max-height: 68rem) {
-  .hero .hero-text .einleitung {
-    font-size: 1rem;
-  }
+.hero .hero-text .einleitung {
+font-size: 1rem;
 }
-
-/* Stationen: Schlüsselbild als Band, Karten darüber */
+}
 .station,
 .station:nth-of-type(even) {
-  padding-top: 62svh;
-  background: var(--buehne);
+padding-top: 62svh;
+background: var(--buehne);
 }
-
-/* Mit JavaScript gilt der Aufbau mit Fahrstrecken schon vor dem Start: gleiche Höhe beim Umschalten. */
 @media (scripting: enabled) {
-  .station,
-  .station:nth-of-type(even) {
-    padding-top: var(--strecke);
-    border-top: 0;
-    scroll-margin-top: calc(55vh - var(--strecke));
-  }
-
-  #chefetage {
-    padding-bottom: 45vh;
-  }
+.station,
+.station:nth-of-type(even) {
+padding-top: var(--strecke);
+border-top: 0;
+scroll-margin-top: calc(55vh - var(--strecke) - var(--kopf-fest));
 }
-
+#chefetage {
+padding-bottom: 45vh;
+}
+}
 .karte-kopf {
-  max-width: 52rem;
-  margin-bottom: 1rem;
-  padding: clamp(1rem, 2.5vw, 1.75rem);
-  background: var(--karte);
-  border-radius: 14px;
+max-width: 52rem;
+margin-bottom: 1rem;
+padding: clamp(1rem, 2.5vw, 1.75rem);
+background: var(--karte);
+border-radius: 14px;
 }
-
 .karte-kopf h2 {
-  margin-bottom: 0;
+margin-bottom: 0;
 }
-
 .station .stimme {
-  background: var(--karte);
+background: var(--karte);
 }
-
 .station-weiter a {
-  padding: 0.25rem 0.875rem;
-  background: var(--karte);
-  border-radius: 8px;
+padding: 0.25rem 0.875rem;
+background: var(--karte);
+border-radius: 8px;
 }
-
-/* Textfassung der Einblendungen für Screenreader (einblendungen.mjs), die schwebende Ebene ist aria-hidden. */
 .einblendungen-text {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
+position: absolute;
+width: 1px;
+height: 1px;
+margin: -1px;
+padding: 0;
+overflow: hidden;
+clip-path: inset(50%);
+white-space: nowrap;
+border: 0;
 }
-
-/* ---------- Einblendungen ---------- */
-
 .einblendungen {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: 0.75rem;
-  max-width: var(--breite);
-  margin: 0 auto 1.25rem;
-  padding: 0 var(--rand);
+position: relative;
+z-index: 1;
+display: grid;
+gap: 0.75rem;
+max-width: var(--breite);
+margin: 0 auto 1.25rem;
+padding: 0 var(--rand);
 }
-
 .einblendungen .einblendung {
-  margin: 0;
-  padding: 0.9rem 1.15rem;
-  background: var(--karte);
-  border: 1px solid rgba(255, 122, 69, 0.3);
-  border-radius: 12px;
-  box-shadow: var(--karte-schatten);
+margin: 0;
+padding: 0.9rem 1.15rem;
+background: var(--karte);
+border: 1px solid rgba(255, 122, 69, 0.3);
+border-radius: 12px;
+box-shadow: var(--karte-schatten);
 }
-
 .einblendung.schriftzug {
-  font-family: var(--schrift-titel);
-  font-size: clamp(1.25rem, 0.9rem + 1.8vw, 2.375rem);
-  font-weight: 700;
-  line-height: 1.15;
-  color: var(--text);
-  text-wrap: balance;
+font-family: var(--schrift-titel);
+font-size: clamp(1.25rem, 0.9rem + 1.8vw, 2.375rem);
+font-weight: 700;
+line-height: 1.15;
+color: var(--text);
+text-wrap: balance;
 }
-
 .einblendung.punkte ul {
-  margin: 0;
-  padding-left: 1.2em;
+margin: 0;
+padding-left: 1.2em;
 }
-
 .einblendung.punkte li {
-  margin: 0.2rem 0;
+margin: 0.2rem 0;
 }
-
 .einblendung.punkte li::marker {
-  color: var(--akzent-hell);
+color: var(--akzent-hell);
 }
-
 .punkte-titel {
-  margin: 0 0 0.25rem;
-  font-weight: 650;
+margin: 0 0 0.25rem;
+font-weight: 650;
 }
-
 .statistik-titel {
-  margin-bottom: 0.35rem;
-  font-family: var(--schrift-titel);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--akzent-hell);
+margin-bottom: 0.35rem;
+font-family: var(--schrift-titel);
+font-size: 0.8125rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(--akzent-hell);
 }
-
 .statistik-zeile {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: baseline;
-  gap: 0.15rem 0.75rem;
-  margin: 0.4rem 0 0;
+display: grid;
+grid-template-columns: auto 1fr;
+align-items: baseline;
+gap: 0.15rem 0.75rem;
+margin: 0.4rem 0 0;
 }
-
 .statistik-label {
-  font-size: 0.9375rem;
-  color: var(--text-leise);
+font-size: 0.9375rem;
+color: var(--text-leise);
 }
-
 .statistik-wert {
-  font-family: var(--schrift-titel);
-  font-size: 1.375rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-  text-align: right;
+font-family: var(--schrift-titel);
+font-size: 1.375rem;
+font-weight: 700;
+font-variant-numeric: tabular-nums;
+color: var(--text);
+text-align: right;
 }
-
 .statistik-nachher .statistik-wert {
-  color: var(--akzent-hell);
+color: var(--akzent-hell);
 }
-
 .statistik-balken {
-  grid-column: 1 / -1;
-  display: block;
-  height: 0.5rem;
-  border-radius: 4px;
-  background: var(--balken-leise);
-  transform-origin: left center;
-  transform: scaleX(var(--anteil, 1));
+grid-column: 1 / -1;
+display: block;
+height: 0.5rem;
+border-radius: 4px;
+background: var(--balken-leise);
+transform-origin: left center;
+transform: scaleX(var(--anteil, 1));
 }
-
 .statistik-nachher .statistik-balken {
-  background: var(--akzent-hell);
+background: var(--akzent-hell);
 }
-
 .einblendung.quelle {
-  font-size: 0.9375rem;
-  color: var(--text-leise);
+font-size: 0.9375rem;
+color: var(--text-leise);
 }
-
 .quelle-betrieb {
-  font-weight: 650;
-  color: var(--text);
+font-weight: 650;
+color: var(--text);
 }
-
-/* Mit JavaScript: eigene Ebene vor der Bildspur, nur im Fenster von/bis sichtbar.
-   Schmale Bildschirme: Jede Einblendung liegt fest am unteren Rand der Ebene. Sichtbare stapeln sich nach oben,
-   die Höhe darunter setzt einblendungen.mjs als --stapel. Verschoben wird nur über translate, ein- und
-   ausgeblendet nur über opacity, transform und visibility: Andere Karten bewegen sich dadurch nie im Layout. */
 .einblendungen-an .einblendungen {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  display: block;
-  gap: 0.5rem;
-  max-width: none;
-  margin: 0;
-  padding: calc(var(--oben-frei) + 0.75rem) calc(var(--rand) + var(--rechts-frei)) calc(var(--unten-frei) + 0.75rem) var(--rand);
-  pointer-events: none;
+position: fixed;
+inset: 0;
+z-index: 0;
+display: block;
+gap: 0.5rem;
+max-width: none;
+margin: 0;
+padding: calc(var(--oben-frei) + 0.75rem) calc(var(--rand) + var(--rechts-frei)) calc(var(--unten-frei) + 0.75rem) var(--rand);
+pointer-events: none;
 }
-
 .einblendungen-an .einblendungen .einblendung {
-  position: absolute;
-  left: var(--rand);
-  right: calc(var(--rand) + var(--rechts-frei));
-  bottom: calc(var(--unten-frei) + 0.75rem);
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(1.25rem);
-  translate: 0 calc(-1 * var(--stapel, 0px));
-  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.6s;
+position: absolute;
+left: var(--rand);
+right: calc(var(--rand) + var(--rechts-frei));
+bottom: calc(var(--unten-frei) + 0.75rem);
+visibility: hidden;
+opacity: 0;
+transform: translateY(1.25rem);
+translate: 0 calc(-1 * var(--stapel, 0px));
+transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.6s;
 }
-
 .einblendungen-an .einblendungen .einblendung.an {
-  visibility: visible;
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
+visibility: visible;
+opacity: 1;
+transform: none;
+transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
 }
-
 .einblendungen-an .statistik-balken {
-  transform: scaleX(0);
-  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
+transform: scaleX(0);
+transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
 }
-
 .einblendungen-an .statistik.an .statistik-balken {
-  transform: scaleX(var(--anteil, 1));
+transform: scaleX(var(--anteil, 1));
 }
-
 @starting-style {
-  .einblendungen-an .statistik.an .statistik-balken {
-    transform: scaleX(0);
-  }
+.einblendungen-an .statistik.an .statistik-balken {
+transform: scaleX(0);
 }
-
-/* Start: Starttext bleibt an seinem Platz in der Karte und blendet nur aus */
+}
 .einblendungen-an .hero .einblendung {
-  transition: opacity 0.5s ease, transform 0.6s ease;
+transition: opacity 0.5s ease, transform 0.6s ease;
 }
-
 .einblendungen-an .hero .einblendung:not(.an) {
-  opacity: 0;
-  transform: translateY(-1rem);
+opacity: 0;
+transform: translateY(-1rem);
 }
-
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-delay: 0s !important;
-  }
+*,
+*::before,
+*::after {
+transition-delay: 0s !important;
 }
-
+}
 @media (max-height: 30rem) {
-  .einblendungen-an .einblendungen .einblendung {
-    padding: 0.5rem 0.8rem;
-    font-size: 0.875rem;
-    line-height: 1.4;
-  }
-
-  .einblendungen-an .einblendungen .einblendung.schriftzug {
-    font-size: 1.125rem;
-  }
-
-  .einblendungen-an .einblendungen .statistik-wert {
-    font-size: 1.0625rem;
-  }
-
-  .einblendungen-an .einblendungen .statistik-zeile {
-    margin-top: 0.2rem;
-  }
+.einblendungen-an .einblendungen .einblendung {
+padding: 0.5rem 0.8rem;
+font-size: 0.875rem;
+line-height: 1.4;
 }
-
-/* Ab Desktopbreite: Positionen links, rechts, mitte, oben, unten in einem Raster ohne Überdeckung.
-   Die Regeln gelten nur für die Ebene der Stationen, nicht für die Startkarte (sonst bricht die H1 beim
-   Umschalten auf die Bühne um). */
+.einblendungen-an .einblendungen .einblendung.schriftzug {
+font-size: 1.125rem;
+}
+.einblendungen-an .einblendungen .statistik-wert {
+font-size: 1.0625rem;
+}
+.einblendungen-an .einblendungen .statistik-zeile {
+margin-top: 0.2rem;
+}
+}
 @media (min-width: 64rem) {
-  .einblendungen-an .einblendungen {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: auto 1fr auto;
-    grid-template-areas: 'oben oben oben' 'links mitte rechts' 'unten unten unten';
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .einblendungen-an .einblendungen .einblendung {
-    position: static;
-    display: none;
-    visibility: visible;
-    translate: none;
-    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), display 0.6s allow-discrete;
-  }
-
-  .einblendungen-an .einblendungen .einblendung.an {
-    display: block;
-    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), display 0.6s allow-discrete;
-  }
-
-  .einblendungen-an .einblendungen .einblendung[data-position='oben'] {
-    grid-area: oben;
-    justify-self: center;
-    max-width: 48rem;
-    text-align: center;
-  }
-
-  .einblendungen-an .einblendungen .einblendung[data-position='links'] {
-    grid-area: links;
-    justify-self: start;
-    max-width: 26rem;
-  }
-
-  .einblendungen-an .einblendungen .einblendung[data-position='rechts'] {
-    grid-area: rechts;
-    justify-self: end;
-    max-width: 26rem;
-  }
-
-  .einblendungen-an .einblendungen .einblendung[data-position='mitte'] {
-    grid-area: mitte;
-    justify-self: center;
-    max-width: 30rem;
-  }
-
-  .einblendungen-an .einblendungen .einblendung[data-position='unten'] {
-    grid-area: unten;
-    justify-self: center;
-    max-width: 42rem;
-  }
-
-  @starting-style {
-    .einblendungen-an .einblendungen .einblendung.an {
-      opacity: 0;
-      transform: translateY(1.25rem);
-    }
-  }
+.einblendungen-an .einblendungen {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+grid-template-rows: auto 1fr auto;
+grid-template-areas: 'oben oben oben' 'links mitte rechts' 'unten unten unten';
+align-items: center;
+gap: 1rem;
 }
-
-/* Reduzierte Bewegung, Save-Data oder 2g: alles steht sofort mit Endwert da, auch ohne Verzögerung.
-   Steht nach den Regeln oben und ist spezifischer, damit kein Übergang übrig bleibt. */
+.einblendungen-an .einblendungen .einblendung {
+position: static;
+display: none;
+visibility: visible;
+translate: none;
+transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), display 0.6s allow-discrete;
+}
+.einblendungen-an .einblendungen .einblendung.an {
+display: block;
+transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), display 0.6s allow-discrete;
+}
+.einblendungen-an .einblendungen .einblendung[data-position='oben'] {
+grid-area: oben;
+justify-self: center;
+max-width: 48rem;
+text-align: center;
+}
+.einblendungen-an .einblendungen .einblendung[data-position='links'] {
+grid-area: links;
+justify-self: start;
+max-width: 26rem;
+}
+.einblendungen-an .einblendungen .einblendung[data-position='rechts'] {
+grid-area: rechts;
+justify-self: end;
+max-width: 26rem;
+}
+.einblendungen-an .einblendungen .einblendung[data-position='mitte'] {
+grid-area: mitte;
+justify-self: center;
+max-width: 30rem;
+}
+.einblendungen-an .einblendungen .einblendung[data-position='unten'] {
+grid-area: unten;
+justify-self: center;
+max-width: 42rem;
+}
+@starting-style {
+.einblendungen-an .einblendungen .einblendung.an {
+opacity: 0;
+transform: translateY(1.25rem);
+}
+}
+}
 .buehne-ruhig .einblendung,
 .buehne-ruhig .einblendung.an,
 .buehne-ruhig.einblendungen-an .einblendungen .einblendung,
 .buehne-ruhig.einblendungen-an .einblendungen .einblendung.an {
-  transform: none;
-  transition: none;
+transform: none;
+transition: none;
 }
-
 .buehne-ruhig .statistik-balken {
-  transition: none;
+transition: none;
 }
-
-/* ---------- Bühne (mit JavaScript) ---------- */
-
 .buehne {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: var(--buehne);
-  pointer-events: none;
+position: fixed;
+inset: var(--kopf-fest) 0 0;
+z-index: -1;
+background: var(--buehne);
+pointer-events: none;
 }
-
 .buehne-flaeche {
-  display: block;
-  width: 100%;
-  height: 100%;
+display: block;
+width: 100%;
+height: 100%;
 }
-
 .buehne::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--fahrt-schleier);
+content: '';
+position: absolute;
+inset: 0;
+background: var(--fahrt-schleier);
 }
-
-/* Zweiter Schleier über den dunklen Bildern im All, damit die Fahrt von oben bis unten gleich hell wirkt. Er blendet
-   mit dem Abschnitt der Zeichenfläche ein und aus, nur über opacity. */
-.buehne::before {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: var(--fahrt-schleier-all);
-  opacity: 0;
-  transition: opacity 0.8s ease;
-}
-
-.buehne:has(canvas[data-abschnitt='buero-planung'])::before {
-  opacity: 0.75;
-}
-
-.buehne:has(canvas:is([data-abschnitt^='planung-'], [data-abschnitt^='werkstatt-'], [data-abschnitt^='lager-'],
-  [data-abschnitt^='baustelle-'], [data-abschnitt^='dienstleistung-'], [data-abschnitt^='chefetage-']))::before {
-  opacity: 1;
-}
-
-/* Dieselben zwei Schleier auf den Bildbändern im All: Finale, und ohne JavaScript jede Station nach dem Büro. */
-.station:where(:not(#buero)) > .ebenen::after,
-.finale > .ebenen::after {
-  background: var(--band-schleier), linear-gradient(var(--fahrt-schleier-all), var(--fahrt-schleier-all));
-}
-
 .buehne-an .hero,
 .buehne-an .station,
 .buehne-an .station:nth-of-type(even) {
-  background: transparent;
+background: transparent;
 }
-
 .buehne-an .station {
-  padding-top: var(--strecke);
-  border-top: 0;
-  /* Sprung über den Gebäudeplan landet an der Station (Karten ab Bildmitte), nicht am Anfang der Fahrstrecke. */
-  scroll-margin-top: calc(55vh - var(--strecke));
+padding-top: var(--strecke);
+border-top: 0;
+scroll-margin-top: calc(55vh - var(--strecke) - var(--kopf-fest));
 }
-
 .buehne-an .station > .ebenen {
-  opacity: 0;
+opacity: 0;
 }
-
-/* Das Startbild im HTML bleibt nach dem Umschalten stehen und wird mit dem ersten Stück Fahrt ausgeblendet
-   (Deckkraft aus buehne.mjs). Die Bühne zeichnet dort dasselbe Bild an derselben Stelle, so springt nichts. */
 .buehne-an .hero > .ebenen {
-  opacity: var(--start-deckung, 1);
-  transition: none;
+opacity: var(--start-deckung, 1);
+transition: none;
 }
-
 .buehne-an .kopf {
-  max-width: none;
-  padding-inline: max(var(--rand), calc((100% - var(--breite)) / 2 + var(--rand)));
-  background: var(--karte);
+max-width: none;
+padding-inline: max(var(--rand), calc((100% - var(--breite)) / 2 + var(--rand)));
+background: var(--karte);
 }
-
-/* Übergang von der Bühne in die ruhigen Kapitel: Chefetage läuft in den Grund der Kapitel aus */
 .buehne-an #chefetage {
-  padding-bottom: 45vh;
+padding-bottom: 45vh;
 }
-
 .buehne-an #chefetage::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 45vh;
-  background: linear-gradient(180deg, var(--fahrt-ende), var(--buehne));
-  pointer-events: none;
+content: '';
+position: absolute;
+left: 0;
+right: 0;
+bottom: 0;
+height: 22vh;
+background: linear-gradient(180deg, var(--fahrt-ende), var(--buehne));
+pointer-events: none;
 }
-
 .buehne-an .kapitel,
 .buehne-an .fuss {
-  background-color: var(--buehne);
+background-color: var(--buehne);
 }
-/* ---------- Finale ---------- */
-
 .finale {
-  padding-top: 55svh;
+padding-top: 55svh;
 }
-
-/* Querformat ab 64rem: Die Karte beginnt höher, rund ein Fünftel der Bildhöhe (Gestaltungsbogen). */
 @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
-  .finale {
-    padding-top: 36svh;
-  }
+.finale {
+padding-top: 36svh;
 }
-
+}
 .finale-flaeche {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
 }
-
 .finale > .rahmen {
-  width: calc(100% - 2 * var(--rand));
-  max-width: 68rem;
-  padding: clamp(1.25rem, 3vw, 2.5rem);
-  background: var(--karte);
-  border-radius: 16px;
-  box-shadow: var(--karte-schatten);
+width: calc(100% - 2 * var(--rand));
+max-width: 68rem;
+padding: clamp(1.25rem, 3vw, 2.5rem);
+background: var(--karte);
+border-radius: 16px;
+box-shadow: var(--karte-schatten);
 }
-
-/* ---------- Gebäudeplan ---------- */
-
 .gebaeudeplan {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 3rem;
-  background: var(--plan-grund);
-  border-bottom: 1px solid var(--linie);
+position: sticky;
+top: 0;
+z-index: 40;
+display: flex;
+align-items: center;
+justify-content: center;
+height: 3rem;
+background: var(--plan-grund);
+border-bottom: 1px solid var(--linie);
 }
-
-/* Handy: links das Feld «Zum Start» (Trefferfläche 48 x 48), daneben die sieben Stationen zu je 44 px.
-   Mit dem Feld Zum Start. Vorher 308 x 44 px. */
 .plan-svg {
-  display: block;
-  width: 356px;
-  height: 48px;
-  overflow: visible;
+display: block;
+width: 356px;
+height: 48px;
+overflow: visible;
 }
-
 .plan-dach,
 .geschoss-name {
-  display: none;
+display: none;
 }
-
 .geschoss {
-  cursor: pointer;
+cursor: pointer;
 }
-
 .geschoss:focus-visible {
-  outline: 3px solid var(--akzent-hell);
-  outline-offset: 1px;
+outline: 3px solid var(--akzent-hell);
+outline-offset: 1px;
 }
-
-/* Unsichtbare Trefferfläche 44 x 44 je Geschoss (Tippflächen mindestens 44 px). */
 .geschoss-treffer {
-  fill: transparent;
-  stroke: none;
+fill: transparent;
+stroke: none;
 }
-
 .geschoss-flaeche {
-  fill: var(--plan-feld);
-  stroke: var(--plan-rand);
-  stroke-width: 1.5;
-  transition: fill 0.4s ease, stroke 0.4s ease;
+fill: var(--plan-feld);
+stroke: var(--plan-rand);
+stroke-width: 1.5;
+transition: fill 0.4s ease, stroke 0.4s ease;
 }
-
 .piktogramm {
-  fill: none;
-  stroke: var(--text-leise);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+fill: none;
+stroke: var(--text-leise);
+stroke-width: 1.6;
+stroke-linecap: round;
+stroke-linejoin: round;
 }
-
 .geschoss:hover .geschoss-flaeche {
-  stroke: var(--akzent-hell);
+stroke: var(--akzent-hell);
 }
-
 .geschoss.besucht .geschoss-flaeche {
-  fill: var(--plan-besucht);
-  stroke: var(--akzent);
+fill: var(--plan-besucht);
+stroke: var(--akzent);
 }
-
 .geschoss.besucht .piktogramm {
-  stroke: var(--akzent-hell);
+stroke: var(--akzent-hell);
 }
-
 .geschoss.aktiv .geschoss-flaeche {
-  fill: var(--akzent);
-  stroke: var(--akzent-hell);
-  filter: drop-shadow(0 0 6px var(--plan-schein));
+fill: var(--akzent);
+stroke: var(--akzent-hell);
+filter: drop-shadow(0 0 6px var(--plan-schein));
 }
-
 .geschoss.aktiv .piktogramm {
-  stroke: #fff;
+stroke: #fff;
 }
-
 .geschoss:focus-visible .geschoss-flaeche {
-  stroke: var(--text);
-  stroke-width: 3;
+stroke: var(--text);
+stroke-width: 3;
 }
-
-/* Feld «Zum Start»: Ausgang zum Raketenstart, keine Station der Fahrt. Etwas grösser als die
-   Stationen (Fläche 48 statt 40 px, Trefferfläche 52 px, auf dem Handy 48 px) und schon in Ruhe leicht in der
-   Akzentfarbe: getönte Fläche wie ein besuchtes Stockwerk, Akzentrand, Piktogramm hell in Dunkelrot (6.0:1 zur
-   Fläche), im Dunkelmodus weiss (15.7:1).
-   Am Seitenanfang aktiv wie eine Station (navigation.mjs), dann gelten die Regeln von .geschoss.aktiv. */
 .geschoss-start .geschoss-flaeche {
-  fill: var(--plan-besucht);
-  stroke: var(--akzent-hell);
-  stroke-width: 2;
+fill: var(--plan-besucht);
+stroke: var(--akzent-hell);
+stroke-width: 2;
 }
-
 .geschoss-start .piktogramm {
-  stroke: var(--plan-zeichen);
+stroke: var(--plan-zeichen);
 }
-
 .geschoss-start.aktiv .piktogramm,
 .geschoss-start:hover .piktogramm {
-  stroke: #fff;
+stroke: #fff;
 }
-
 .geschoss-start:not(.aktiv):hover .geschoss-flaeche {
-  fill: var(--akzent-dunkel);
+fill: var(--akzent-dunkel);
 }
-
-/* Der Sprung zum Start landet ganz oben, genau wie beim ersten Öffnen (Kopf mit Menü sichtbar, Fahrt am Anfang).
-   Ohne diesen Abstand richtete der Browser die Startsektion unter dem Kopf aus (gemessen scrollY 72 px); die nächste
-   Wischbewegung fuhr dann von einer Zwischenlage los. 100vh ist immer mehr als Kopf und Scrollabstand zusammen. */
 main[data-fahrt] #start {
-  scroll-margin-top: 100vh;
+scroll-margin-top: 100vh;
 }
-
 .geschoss[data-ziel='start'] { transform: scale(0.923077); }
 .geschoss[data-ziel='buero'] { transform: translate(48px, 2px); }
 .geschoss[data-ziel='planung'] { transform: translate(92px, 2px); }
@@ -1266,293 +1012,266 @@ main[data-fahrt] #start {
 .geschoss[data-ziel='baustelle'] { transform: translate(224px, 2px); }
 .geschoss[data-ziel='dienstleistung'] { transform: translate(268px, 2px); }
 .geschoss[data-ziel='chefetage'] { transform: translate(312px, 2px); }
-
-/* Unter 360 px Breite passen acht Felder nicht mit je 44 px in die Leiste (48 + 7 x 44 = 356 px). Das Feld «Zum Start»
-   behält 48 px, die Stationen rücken auf 38 px zusammen (über WCAG 2.5.8 mit 24 px). Pixel statt rem, weil die
-   Leiste in Pixeln gezeichnet ist und eine grössere Grundschrift an ihrer Breite nichts ändert. */
 @media (max-width: 359.98px) {
-  .plan-svg {
-    width: 314px;
-  }
-
-  .geschoss[data-ziel='buero'] { transform: translate(48px, 5px) scale(0.863636); }
-  .geschoss[data-ziel='planung'] { transform: translate(86px, 5px) scale(0.863636); }
-  .geschoss[data-ziel='werkstatt'] { transform: translate(124px, 5px) scale(0.863636); }
-  .geschoss[data-ziel='lager'] { transform: translate(162px, 5px) scale(0.863636); }
-  .geschoss[data-ziel='baustelle'] { transform: translate(200px, 5px) scale(0.863636); }
-  .geschoss[data-ziel='dienstleistung'] { transform: translate(238px, 5px) scale(0.863636); }
-  .geschoss[data-ziel='chefetage'] { transform: translate(276px, 5px) scale(0.863636); }
+.plan-svg {
+width: 314px;
 }
-
-/* Desktop: schwebend am rechten Rand, Stockwerke von unten (Büro) nach oben (Chefetage) */
+.geschoss[data-ziel='buero'] { transform: translate(48px, 5px) scale(0.863636); }
+.geschoss[data-ziel='planung'] { transform: translate(86px, 5px) scale(0.863636); }
+.geschoss[data-ziel='werkstatt'] { transform: translate(124px, 5px) scale(0.863636); }
+.geschoss[data-ziel='lager'] { transform: translate(162px, 5px) scale(0.863636); }
+.geschoss[data-ziel='baustelle'] { transform: translate(200px, 5px) scale(0.863636); }
+.geschoss[data-ziel='dienstleistung'] { transform: translate(238px, 5px) scale(0.863636); }
+.geschoss[data-ziel='chefetage'] { transform: translate(276px, 5px) scale(0.863636); }
+}
+@media (max-width: 319.98px) {
+.plan-svg {
+width: 272px;
+}
+.geschoss[data-ziel='buero'] { transform: translate(48px, 8px) scale(0.727273); }
+.geschoss[data-ziel='planung'] { transform: translate(80px, 8px) scale(0.727273); }
+.geschoss[data-ziel='werkstatt'] { transform: translate(112px, 8px) scale(0.727273); }
+.geschoss[data-ziel='lager'] { transform: translate(144px, 8px) scale(0.727273); }
+.geschoss[data-ziel='baustelle'] { transform: translate(176px, 8px) scale(0.727273); }
+.geschoss[data-ziel='dienstleistung'] { transform: translate(208px, 8px) scale(0.727273); }
+.geschoss[data-ziel='chefetage'] { transform: translate(240px, 8px) scale(0.727273); }
+}
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+:root {
+--kopf-fest: 0px;
+}
+html:not(.kopf-mit) .kopf {
+position: relative;
+}
+.kopf {
+min-height: 0;
+padding-block: 1rem;
+}
+body::before {
+position: absolute;
+}
+}
+@media (min-width: 80rem) and (min-height: 34rem) {
+@supports selector(::details-content) {
+:root {
+--kopf-zeile: 0rem;
+}
+}
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 8/5) {
+.hero > .ebenen {
+height: calc(100svh - var(--kopf-zeile) - var(--oben-frei));
+}
+.hero > .ebenen img {
+object-position: 60% 0;
+}
+}
+@media (min-width: 80rem) and (max-width: 85.3rem) and (min-aspect-ratio: 8/5) {
+.hero {
+--karte-breite: 44.5rem;
+--karte-links: 1.5rem;
+}
+.hero .hero-text {
+padding-inline: 1.5rem;
+}
+}
 @media (min-width: 80rem) {
-  :root {
-    --oben-frei: 0rem;
-    --rechts-frei: 4.5rem;
-  }
-
-  html {
-    scroll-padding-top: 1rem;
-  }
-
-  .gebaeudeplan {
-    position: fixed;
-    top: 50%;
-    right: 1.25rem;
-    display: block;
-    height: auto;
-    background: none;
-    border: 0;
-    transform: translateY(-50%);
-  }
-
-  /* Feld Zum Start unter dem Büro (y 330 bis 382), vorher 330 px hoch. */
-  .plan-svg {
-    width: 52px;
-    height: 384px;
-  }
-
-  .plan-dach {
-    display: block;
-    fill: none;
-    stroke: var(--text-leise);
-    stroke-width: 2;
-    stroke-linejoin: round;
-  }
-
-  .geschoss-name {
-    display: block;
-    fill: var(--text);
-    font-family: var(--schrift-titel);
-    font-size: 14px;
-    font-weight: 600;
-    text-anchor: end;
-    paint-order: stroke;
-    stroke: var(--buehne);
-    stroke-width: 5px;
-    stroke-linejoin: round;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-  }
-
-  .geschoss-name[data-name='start'] { transform: translate(4px, 330px); }
-  .geschoss-name[data-name='buero'] { transform: translate(4px, 282px); }
-  .geschoss-name[data-name='planung'] { transform: translate(4px, 238px); }
-  .geschoss-name[data-name='werkstatt'] { transform: translate(4px, 194px); }
-  .geschoss-name[data-name='lager'] { transform: translate(4px, 150px); }
-  .geschoss-name[data-name='baustelle'] { transform: translate(4px, 106px); }
-  .geschoss-name[data-name='dienstleistung'] { transform: translate(4px, 62px); }
-  .geschoss-name[data-name='chefetage'] { transform: translate(4px, 18px); }
-
-  /* Namen nur bei Zeigen und Fokus. Die aktive Station zeigt das Symbol (aria-current); eine dauerhafte
-     Beschriftung lief in die rechte Einblendungskarte (gemessen bei 1280 und 1440 px Breite). */
-  .plan-svg:has(.geschoss[data-ziel='start']:is(:hover, :focus-visible)) .geschoss-name[data-name='start'],
-  .plan-svg:has(.geschoss[data-ziel='buero']:is(:hover, :focus-visible)) .geschoss-name[data-name='buero'],
-  .plan-svg:has(.geschoss[data-ziel='planung']:is(:hover, :focus-visible)) .geschoss-name[data-name='planung'],
-  .plan-svg:has(.geschoss[data-ziel='werkstatt']:is(:hover, :focus-visible)) .geschoss-name[data-name='werkstatt'],
-  .plan-svg:has(.geschoss[data-ziel='lager']:is(:hover, :focus-visible)) .geschoss-name[data-name='lager'],
-  .plan-svg:has(.geschoss[data-ziel='baustelle']:is(:hover, :focus-visible)) .geschoss-name[data-name='baustelle'],
-  .plan-svg:has(.geschoss[data-ziel='dienstleistung']:is(:hover, :focus-visible)) .geschoss-name[data-name='dienstleistung'],
-  .plan-svg:has(.geschoss[data-ziel='chefetage']:is(:hover, :focus-visible)) .geschoss-name[data-name='chefetage'] {
-    opacity: 1;
-  }
-
-  .geschoss[data-ziel='start'] { transform: translate(0px, 330px); }
-  .geschoss[data-ziel='buero'] { transform: translate(4px, 282px); }
-  .geschoss[data-ziel='planung'] { transform: translate(4px, 238px); }
-  .geschoss[data-ziel='werkstatt'] { transform: translate(4px, 194px); }
-  .geschoss[data-ziel='lager'] { transform: translate(4px, 150px); }
-  .geschoss[data-ziel='baustelle'] { transform: translate(4px, 106px); }
-  .geschoss[data-ziel='dienstleistung'] { transform: translate(4px, 62px); }
-  .geschoss[data-ziel='chefetage'] { transform: translate(4px, 18px); }
+:root {
+--oben-frei: var(--kopf-fest);
+--rechts-frei: 4.5rem;
+--sprung-oben: calc(var(--kopf-fest) + 1rem);
 }
-
-/* Flache Fenster unter 384 px Höhe: Plan auf drei Viertel, damit er samt Feld Zum Start im Bild bleibt. */
+.gebaeudeplan {
+position: fixed;
+top: 50%;
+right: 1.25rem;
+display: block;
+height: auto;
+background: none;
+border: 0;
+transform: translateY(-50%);
+}
+.plan-svg {
+width: 52px;
+height: 384px;
+}
+.plan-dach {
+display: block;
+fill: none;
+stroke: var(--akzent-hell);
+stroke-width: 2;
+stroke-linejoin: round;
+}
+.geschoss-name {
+display: block;
+fill: var(--text);
+font-family: var(--schrift-titel);
+font-size: 14px;
+font-weight: 600;
+text-anchor: end;
+paint-order: stroke;
+stroke: var(--buehne);
+stroke-width: 5px;
+stroke-linejoin: round;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.2s ease;
+}
+.geschoss-name[data-name='start'] { transform: translate(4px, 330px); }
+.geschoss-name[data-name='buero'] { transform: translate(4px, 282px); }
+.geschoss-name[data-name='planung'] { transform: translate(4px, 238px); }
+.geschoss-name[data-name='werkstatt'] { transform: translate(4px, 194px); }
+.geschoss-name[data-name='lager'] { transform: translate(4px, 150px); }
+.geschoss-name[data-name='baustelle'] { transform: translate(4px, 106px); }
+.geschoss-name[data-name='dienstleistung'] { transform: translate(4px, 62px); }
+.geschoss-name[data-name='chefetage'] { transform: translate(4px, 18px); }
+.plan-svg:has(.geschoss[data-ziel='start']:is(:hover, :focus-visible)) .geschoss-name[data-name='start'],
+.plan-svg:has(.geschoss[data-ziel='buero']:is(:hover, :focus-visible)) .geschoss-name[data-name='buero'],
+.plan-svg:has(.geschoss[data-ziel='planung']:is(:hover, :focus-visible)) .geschoss-name[data-name='planung'],
+.plan-svg:has(.geschoss[data-ziel='werkstatt']:is(:hover, :focus-visible)) .geschoss-name[data-name='werkstatt'],
+.plan-svg:has(.geschoss[data-ziel='lager']:is(:hover, :focus-visible)) .geschoss-name[data-name='lager'],
+.plan-svg:has(.geschoss[data-ziel='baustelle']:is(:hover, :focus-visible)) .geschoss-name[data-name='baustelle'],
+.plan-svg:has(.geschoss[data-ziel='dienstleistung']:is(:hover, :focus-visible)) .geschoss-name[data-name='dienstleistung'],
+.plan-svg:has(.geschoss[data-ziel='chefetage']:is(:hover, :focus-visible)) .geschoss-name[data-name='chefetage'] {
+opacity: 1;
+}
+.geschoss[data-ziel='start'] { transform: translate(0px, 330px); }
+.geschoss[data-ziel='buero'] { transform: translate(4px, 282px); }
+.geschoss[data-ziel='planung'] { transform: translate(4px, 238px); }
+.geschoss[data-ziel='werkstatt'] { transform: translate(4px, 194px); }
+.geschoss[data-ziel='lager'] { transform: translate(4px, 150px); }
+.geschoss[data-ziel='baustelle'] { transform: translate(4px, 106px); }
+.geschoss[data-ziel='dienstleistung'] { transform: translate(4px, 62px); }
+.geschoss[data-ziel='chefetage'] { transform: translate(4px, 18px); }
+}
 @media (min-width: 80rem) and (max-height: 383.98px) {
-  .gebaeudeplan {
-    transform: translateY(-50%) scale(0.75);
-  }
+.gebaeudeplan {
+transform: translateY(-50%) scale(0.75);
 }
-
-/* ---------- Buchen-Leiste ----------
-   Fest unten auf jeder Seite, mit dem Anmelde-Knopf: Stile in basis.css (gelten auch auf den Unterseiten). */
-
+}
 @media (forced-colors: active) {
-  .einblendung,
-  .karte-kopf,
-  .buchen-leiste {
-    border: 1px solid CanvasText;
-  }
+.einblendung,
+.karte-kopf,
+.buchen-leiste {
+border: 1px solid CanvasText;
 }
-
-/* ---------- Lage des Startfelds ----------
-   Gemessen: Die Startkarte füllt auf Handy, Tablet hoch und niedrigem Querformat den Platz zwischen
-   Kopf und Leiste schon fast ganz (Rest 0 bis 35 px). In der Karte reicht der Platz für Feld und Siegel
-   nur im Querformat mit Raster ab 55rem Höhe; dort stehen sie in der Karte. Sonst steht dasselbe Feld als eigenes Band
-   direkt unter der Karte, vor Hausgrafik und Stationsliste; die Karte bleibt ganz über der Leiste. Im HTML stehen beide
-   Fassungen, sichtbar ist je Format genau eine. */
+}
 @media not all and (min-width: 64rem) and (min-aspect-ratio: 1/1) {
-  .hero .hero-vertrauen-band {
-    grid-row: 2;
-  }
-
-  /* Die Knopfreihe bleibt unten in der Karte ohne Rand wie vor dem Paket (die verborgene Kartenfassung folgt ihr). */
-  .hero .hero-text > .knopfreihe {
-    margin-bottom: 0;
-  }
+.hero .hero-vertrauen-band {
+grid-row: 2;
 }
-
+.hero .hero-text > .knopfreihe {
+margin-bottom: 0;
+}
+}
 @media (orientation: portrait) {
-  .hero .hero-vertrauen-band {
-    margin-inline: max(var(--rand), (100% - 46rem) / 2);
-  }
+.hero .hero-vertrauen-band {
+margin-inline: max(var(--rand), (100% - 46rem) / 2);
 }
-
-/* Handy: Die Hausgrafik folgt nach dem Band (weiter unter der Karte). */
+}
 @media (max-width: 39.99rem) and (min-height: 45rem) {
-  .hero .hausgrafik {
-    grid-row: 3;
-  }
+.hero .hausgrafik {
+grid-row: 3;
 }
-
-/* Querformat mit Raster und wenig Höhe: Band in Zeile 2 unter der Karte, die Stationsliste rückt in Zeile 3. */
+}
 @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
-  .hero .hero-vertrauen-band {
-    grid-row: 2;
-    grid-column: 1;
-    justify-self: start;
-    max-width: max(46rem, 40vw - 2rem);
-    margin: 0 0 0 var(--karte-links);
-  }
-
-  .hero .auftakt {
-    grid-row: 3;
-  }
+.hero .hero-vertrauen-band {
+grid-row: 2;
+grid-column: 1;
+justify-self: start;
+max-width: var(--karte-breite);
+margin: 0 0 0 var(--karte-links);
 }
-
-/* Querformat mit Raster ab 55rem Höhe: in der Startkarte, unter dem Weg in die Fahrt. */
+.hero .auftakt {
+grid-row: 3;
+}
+}
 @media (min-width: 64rem) and (min-aspect-ratio: 1/1) and (min-height: 55rem) {
-  .hero-vertrauen-karte {
-    display: block;
-    margin-top: 0.25rem;
-  }
-
-  .hero .hero-vertrauen-band {
-    display: none;
-  }
-
-  .hero .auftakt {
-    grid-row: 2;
-  }
+.hero-vertrauen-karte {
+display: block;
+margin-top: 0.25rem;
 }
-
+.hero .hero-vertrauen-band {
+display: none;
+}
+.hero .auftakt {
+grid-row: 2;
+}
+}
 @media (max-width: 21.99rem) {
-  .start-naechster {
-    min-height: 3em;
-  }
-
-  .hero .hero-text .dachzeile {
-    font-size: clamp(0.8125rem, 4.1vw, 0.875rem);
-  }
+.start-naechster {
+min-height: 3em;
 }
-
-/* Handy: Knöpfe und nächster Start stehen vor den Fakten, damit Ausbildung, Infogespräch und Playbook über der festen
-   Leiste liegen. Fakten und Einleitung haben keinen Link; Vorlese- und Tabreihenfolge bleiben wie im Quelltext. Die
-   Karte ist hier höher als der Bildschirm: Der Startabschnitt scrollt normal, danach beginnt die Fahrt
-   (gleitfahrt.mjs). */
+.hero .hero-text .dachzeile {
+font-size: clamp(0.8125rem, 4.1vw, 0.875rem);
+}
+}
 @media (max-width: 47.99rem) {
-  .hero .hero-text {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .hero .hero-text > .knopfreihe {
-    order: 1;
-  }
-
-  /* Schriftgrad nach der Breite: Auch das längste Datum («Nächster Start: Donnerstag, 28.01.2027») steht ab 352 px in
-     einer Zeile. Darunter ist Platz für zwei Zeilen reserviert, das Datum verschiebt also nie etwas. */
-  .hero .hero-text > .start-naechster {
-    order: 2;
-    font-size: clamp(0.8125rem, 3.6vw, 1rem);
-  }
-
-  .hero .hero-text > .start-fakten {
-    order: 3;
-  }
-
-  .hero .hero-text > .start-fahrt {
-    order: 4;
-  }
-
-  .hero .hero-text > .start-wege {
-    order: 5;
-  }
-
-  .hero .hero-text .knopfreihe > .knopf {
-    flex: 1 1 100%;
-    justify-content: center;
-  }
-
-  .hero .hero-text .einstieg li:first-child .einstieg-link {
-    padding-inline: 0.5rem;
-    font-size: 0.9375rem;
-  }
+.hero .hero-text {
+display: flex;
+flex-direction: column;
 }
-
-/* Kurze Handyhöhen: Die Knopfreihe rückt auch vor die Einleitung, die Abstände werden enger, damit die Einleitung ab
-   360 x 640 ganz über der Leiste endet. Ab 727 px Höhe liegen die Schritte schon ohne diese Regel über der Leiste. */
+.hero .hero-text > .knopfreihe {
+order: 1;
+}
+.hero .hero-text > .start-naechster {
+order: 2;
+font-size: clamp(0.8125rem, 3.6vw, 1rem);
+}
+.hero .hero-text > .start-fakten {
+order: 3;
+}
+.hero .hero-text > .start-fahrt {
+order: 4;
+}
+.hero .hero-text > .start-wege {
+order: 5;
+}
+.hero .hero-text .knopfreihe > .knopf {
+flex: 1 1 100%;
+justify-content: center;
+}
+.hero .hero-text .einstieg li:first-child .einstieg-link {
+padding-inline: 0.5rem;
+font-size: 0.9375rem;
+}
+}
 @media (max-width: 47.99rem) and (max-height: 45.375rem) {
-  .hero .hero-text h1 {
-    margin-bottom: 0.5rem;
-  }
-
-  .hero .hero-text > .knopfreihe {
-    margin-top: 0.25rem;
-  }
-
-  .hero .hero-text > .start-naechster {
-    margin-top: 0.625rem;
-  }
-
-  .hero .hero-text > .einleitung {
-    order: 3;
-    margin: 0.5rem 0 0;
-  }
+.hero .hero-text h1 {
+margin-bottom: 0.5rem;
 }
-
-/* Handy quer: Karte oben dichter, damit Titel und Einleitung (bis 767 px Breite Titel und Hauptknopf) über der Leiste
-   stehen. */
+.hero .hero-text > .knopfreihe {
+margin-top: 0.25rem;
+}
+.hero .hero-text > .start-naechster {
+margin-top: 0.625rem;
+}
+.hero .hero-text > .einleitung {
+order: 3;
+margin: 0.5rem 0 0;
+}
+}
 @media (max-height: 30rem) {
-  .hero .hero-text {
-    padding-block: 1rem;
-  }
-
-  /* Titel in einer Zeile ab 568 px Breite */
-  .hero .hero-text h1 {
-    margin-bottom: 0.5rem;
-    font-size: clamp(1.3125rem, 3.7vw, 1.75rem);
-  }
+.hero .hero-text {
+padding-block: 1rem;
 }
-
-/* iPad mini hoch (744 x 1133) und ähnliche: Knöpfe in einer Reihe wie auf dem grossen Tablet und Einleitung in drei
-   Zeilen, damit die ganze Karte über der Leiste steht. */
+.hero .hero-text h1 {
+margin-bottom: 0.5rem;
+font-size: clamp(1.3125rem, 3.7vw, 1.75rem);
+}
+}
 @media (min-width: 40rem) and (max-width: 47.99rem) and (min-height: 66rem) {
-  .hero .hero-text .einleitung {
-    font-size: 1rem;
-  }
-
-  .hero .hero-text .knopfreihe > .knopf {
-    flex: 0 1 auto;
-  }
-
-  .hero .hero-text .knopfreihe > .einstieg {
-    display: flex;
-    flex-basis: auto;
-  }
-
-  .hero .hero-text .einstieg-link {
-    width: auto;
-  }
+.hero .hero-text .einleitung {
+font-size: 1rem;
+}
+.hero .hero-text .knopfreihe > .knopf {
+flex: 0 1 auto;
+}
+.hero .hero-text .knopfreihe > .einstieg {
+display: flex;
+flex-basis: auto;
+}
+.hero .hero-text .einstieg-link {
+width: auto;
+}
 }

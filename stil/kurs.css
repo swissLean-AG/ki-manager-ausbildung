@@ -1,7 +1,7 @@
-/* Kursseite /ausbildung/, aufgebaut wie ein Studienführer. Alles steht unter .kurs, damit nichts auf andere Seiten
-   wirkt. Farben nur aus basis.css. Rot ist nur Signal (Knopf, aktiver Abschnitt, nächster Start), die
-   Tönung band-schiefer heisst immer «Ergebnis». */
-.kurs { --s-klein: 0.9375rem; --s-text: 1.0625rem; --s-gross: 1.25rem; --s-h2: 1.625rem; --s-h1: 2.375rem; --s-betrag: 2.375rem; --oben: 0px; --leiste: 3.25rem; --haar: 1px solid var(--linie); --strich: 2px solid var(--text); }
+.kurs { --s-klein: 0.9375rem; --s-text: 1.0625rem; --s-gross: 1.25rem; --s-h2: 1.625rem; --s-h1: 2.375rem; --s-betrag: 2.375rem; --leiste: 3.25rem; --haar: 1px solid var(--linie); --strich: 2px solid var(--text); }
+.kurs .inhalt, .kurs .steckbrief { --oben: var(--kopf-fest); }
+.kopf-da .kurs .inhalt, .kopf-da .kurs .steckbrief { --oben: calc(2.5rem + max(44px, 2.55rem)); }
+@media (min-width: 64rem) { .kopf-da .kurs .inhalt, .kopf-da .kurs .steckbrief { --oben: 4.75rem; } }
 .kurs h1, .kurs h2, .kurs h3, .kurs p, .kurs ul, .kurs ol, .kurs dl, .kurs dd, .kurs figure, .kurs blockquote { margin: 0; }
 .kurs ul, .kurs ol { padding: 0; list-style: none; }
 .kurs video { display: block; max-width: 100%; height: auto; }
@@ -9,8 +9,6 @@
 .kurs a:not(.knopf) { color: inherit; text-decoration-color: var(--akzent); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .kurs a:not(.knopf):hover { color: var(--akzent-dunkel); }
 .kurs .verweis { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-
-/* Kopf und Fuss so breit wie die drei Spalten der Kursseite */
 .seite-ausbildung .kopf, .seite-ausbildung .fuss .rahmen { max-width: calc(var(--breite) + 12rem + 2 * var(--rand)); }
 .kurs { max-width: calc(var(--breite) + 12rem + 2 * var(--rand)); margin-inline: auto; padding: 1.5rem var(--rand) 4rem; }
 .kurs h1 { font-size: var(--s-h1); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: wrap; }
@@ -32,7 +30,7 @@
 .kurs .zusatz { display: block; margin-top: 0.25rem; }
 .kurs .steckbrief-wege { display: none; }
 .kurs .drucken { min-height: 44px; padding: 0 0.25rem; border: 0; background: none; color: var(--text); font: 600 var(--s-klein)/1.2 var(--schrift-text); text-decoration: underline; text-decoration-color: var(--akzent); text-decoration-thickness: 2px; text-underline-offset: 0.2em; cursor: pointer; }
-.kurs .inhalt { position: sticky; top: var(--oben); z-index: 20; margin: 2rem calc(-1 * var(--rand)) 0; background: var(--buehne); border-block: var(--haar); }
+.kurs .inhalt { position: sticky; top: var(--oben); z-index: 20; margin: 2rem calc(-1 * var(--rand)) 0; background: var(--buehne); border-block: var(--haar); transition: top 0.25s var(--kurve); }
 .kurs .inhalt ol { position: relative; display: flex; overflow-x: auto; padding: 0 calc(var(--rand) - 0.625rem); scrollbar-width: none; scroll-padding-inline: 2.5rem; }
 .kurs .inhalt ol::-webkit-scrollbar { display: none; }
 .kurs .inhalt li { flex: none; }
@@ -40,7 +38,7 @@
 .kurs .inhalt a::before { color: var(--text-leise); font-weight: 400; }
 .kurs .inhalt a[aria-current] { border-bottom-color: var(--akzent); font-weight: 700; }
 .kurs .inhalt a:focus-visible { outline-offset: -4px; }
-.kurs section { padding-top: 2.75rem; scroll-margin-top: calc(var(--oben) + var(--leiste) - 1rem); }
+.kurs section { padding-top: 2.75rem; scroll-margin-top: calc(var(--leiste) - 1rem); }
 .kurs h2 { font-size: var(--s-h2); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
 .kurs section > h2 { display: flex; gap: 0.75rem; padding-top: 0.75rem; border-top: var(--strich); }
 .kurs h2[id^="t"]::before { min-width: 1.25rem; color: var(--text-leise); font-weight: 400; }
@@ -80,7 +78,8 @@
 .kurs .termine td { font-variant-numeric: tabular-nums; }
 .kurs .termine td:last-child { white-space: nowrap; }
 .kurs .plan { margin-top: 2rem !important; }
-.kurs .plan > li { padding-bottom: 1.5rem; border-top: 1px solid var(--text); scroll-margin-top: calc(var(--oben) + var(--leiste) + 1rem); }
+.kurs .plan > li { padding-bottom: 1.5rem; border-top: 1px solid var(--text); scroll-margin-top: calc(var(--leiste) + 1rem); }
+@media (max-width: 63.99rem) { .kurs details[id], .kurs #branchen { scroll-margin-top: calc(var(--leiste) + 1rem); } }
 .kurs .plan h3 { display: grid; gap: 0 1rem; padding: 0.75rem 0 0.625rem; }
 .kurs .plan h3 > :first-child { color: var(--text-leise); font: 600 var(--s-klein)/1.8 var(--schrift-text); }
 .kurs .plan dl { display: grid; gap: 0.75rem; }
@@ -126,98 +125,94 @@
 .kurs .summe { margin-top: 0.375rem; font: 700 var(--s-betrag)/1.15 var(--schrift-titel); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .kurs .klein { margin-top: 0.875rem; color: var(--text-leise); font-size: var(--s-klein); }
 .kurs .summe-wort { margin: 0.5rem 0; font-size: var(--s-gross); line-height: 1.4; }
-
-/* Kurze Handyhöhen: beide Knöpfe im Kopf stehen über der festen Leiste. */
 @media (max-width: 47.99rem) and (max-height: 42rem) {
-  .kurs { padding-top: 0.5rem; }
-  .kurs .brotkrumen { margin-bottom: 0.25rem; }
-  .kurs .wege { margin-top: 0.875rem; }
+.kurs { padding-top: 0.5rem; }
+.kurs .brotkrumen { margin-bottom: 0.25rem; }
+.kurs .wege { margin-top: 0.875rem; }
 }
-
 @media (min-width: 48rem) {
-  .kurs { --s-h1: 3rem; --s-h2: 1.875rem; }
-  .kurs { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; column-gap: 2.5rem; padding-top: 2.5rem; }
-  .kurs .steckbrief { margin-top: 0; align-self: start; }
-  .kurs .inhalt { grid-column: 1 / -1; grid-row: 2 / span 2; align-self: start; margin-top: 2.5rem; }
-  .kurs .text { grid-column: 1 / -1; grid-row: 3; padding-top: calc(var(--leiste) + 2.5rem); }
-  .kurs section { padding-top: 3.5rem; scroll-margin-top: calc(var(--oben) + var(--leiste) - 1.5rem); }
-  .kurs .text > section:first-child { padding-top: 2rem; }
-  .kurs h2[id^="t"]::before { min-width: 2.25rem; }
-  .kurs .satz { padding-left: 3rem; }
-  .kurs .gegenueber { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
-  .kurs .zeilen > div, .kurs #zulassung .zeilen > div, .kurs .kontakt > div { grid-template-columns: 10rem 1fr; gap: 0 1.5rem; }
-  .kurs .stufen tbody th { width: 11.5rem; }
-  .kurs .wochenband i::before { content: "KW "; }
-  .kurs .plan h3 { grid-template-columns: 4.25rem 1fr; align-items: baseline; }
-  .kurs .plan dl { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-  .kurs .plan .steht { margin-top: -0.625rem; }
-  .kurs .personen { grid-template-columns: 1fr 1fr; gap: 2rem; }
-  .kurs .projekte article { grid-template-columns: 17rem 1fr; gap: 1.5rem; align-items: start; }
-  .kurs .kostenblatt { grid-template-columns: 1fr 18rem; }
-  .kurs .enthalten, .kurs .betrag { padding: 1.5rem; }
-  .kurs .betrag { border-top: 0; border-left: var(--haar); }
+.kurs { --s-h1: 3rem; --s-h2: 1.875rem; }
+.kurs { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; column-gap: 2.5rem; padding-top: 2.5rem; }
+.kurs .steckbrief { margin-top: 0; align-self: start; }
+.kurs .inhalt { grid-column: 1 / -1; grid-row: 2 / span 2; align-self: start; margin-top: 2.5rem; }
+.kurs .text { grid-column: 1 / -1; grid-row: 3; padding-top: calc(var(--leiste) + 2.5rem); }
+.kurs section { padding-top: 3.5rem; scroll-margin-top: calc(var(--leiste) - 1.5rem); }
+.kurs .text > section:first-child { padding-top: 2rem; }
+.kurs h2[id^="t"]::before { min-width: 2.25rem; }
+.kurs .satz { padding-left: 3rem; }
+.kurs .gegenueber { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+.kurs .zeilen > div, .kurs #zulassung .zeilen > div, .kurs .kontakt > div { grid-template-columns: 10rem 1fr; gap: 0 1.5rem; }
+.kurs .stufen tbody th { width: 11.5rem; }
+.kurs .wochenband i::before { content: "KW "; }
+.kurs .plan h3 { grid-template-columns: 4.25rem 1fr; align-items: baseline; }
+.kurs .plan dl { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.kurs .plan .steht { margin-top: -0.625rem; }
+.kurs .personen { grid-template-columns: 1fr 1fr; gap: 2rem; }
+.kurs .projekte article { grid-template-columns: 17rem 1fr; gap: 1.5rem; align-items: start; }
+.kurs .kostenblatt { grid-template-columns: 1fr 18rem; }
+.kurs .enthalten, .kurs .betrag { padding: 1.5rem; }
+.kurs .betrag { border-top: 0; border-left: var(--haar); }
 }
-
 @media (min-width: 64rem) {
-  .kurs { --s-h1: 3.5rem; }
-  .kurs { grid-template-columns: 12rem minmax(0, 1fr) 19rem; column-gap: 3rem; }
-  .kurs .titel { grid-column: 1 / 3; }
-  .kurs .inhalt { grid-column: 1; grid-row: 2; top: calc(var(--oben) + 1.5rem); margin: 4rem 0 0; max-height: calc(100vh - var(--leiste-hoehe) - var(--einwilligung-hoehe, 0px) - 3rem); overflow-y: auto; background: none; border: 0; }
-  .kurs .inhalt ol { display: block; padding: 0; overflow: visible; }
-  .kurs .inhalt a { min-height: 44px; padding: 0 0 0 0.75rem; border-bottom: 0; border-left: 3px solid var(--linie); }
-  .kurs .inhalt a::before { min-width: 1.25rem; }
-  .kurs .inhalt a[aria-current] { border-left-color: var(--akzent); }
-  .kurs .text { grid-column: 2 / 4; grid-row: 2; padding-top: 0; }
-  .kurs section, .kurs .text > section:first-child { padding-top: 4rem; scroll-margin-top: calc(var(--oben) - 2.5rem); }
-  .kurs .plan > li { scroll-margin-top: calc(var(--oben) + 1.5rem); }
+.kurs { --s-h1: 3.5rem; }
+.kurs { grid-template-columns: 12rem minmax(0, 1fr) 19rem; column-gap: 3rem; }
+.kurs .titel { grid-column: 1 / 3; }
+.kurs .inhalt { grid-column: 1; grid-row: 2; top: calc(var(--oben) + 1.5rem); margin: 4rem 0 0; max-height: calc(100vh - var(--oben) - var(--leiste-hoehe) - var(--einwilligung-hoehe, 0px) - 3rem); overflow-y: auto; background: none; border: 0; }
+.kurs .inhalt ol { display: block; padding: 0; overflow: visible; }
+.kurs .inhalt a { min-height: 44px; padding: 0 0 0 0.75rem; border-bottom: 0; border-left: 3px solid var(--linie); }
+.kurs .inhalt a::before { min-width: 1.25rem; }
+.kurs .inhalt a[aria-current] { border-left-color: var(--akzent); }
+.kurs .text { grid-column: 2 / 4; grid-row: 2; padding-top: 0; }
+.kurs section, .kurs .text > section:first-child { padding-top: 4rem; scroll-margin-top: -2.5rem; }
+.kurs .plan > li { scroll-margin-top: 1.5rem; }
 }
-
+@media (min-width: 64rem) and (max-height: 42rem) {
+.kurs .inhalt a { min-height: 2.25rem; }
+}
 @media (min-width: 80rem) {
-  .kurs { --s-h1: 4rem; }
-  .kurs .steckbrief { grid-column: 3; grid-row: 1 / span 2; position: sticky; top: calc(var(--oben) + 1.5rem); max-height: calc(100vh - var(--leiste-hoehe) - var(--einwilligung-hoehe, 0px) - 3rem); overflow-y: auto; }
-  .kurs .steckbrief-wege { display: grid; justify-items: start; gap: 0.25rem; padding: 0.875rem 0 0.25rem; border-top: var(--haar); }
-  .kurs .steckbrief-wege .knopf { width: 100%; }
-  .kurs .text { grid-column: 2; }
-  .kurs .titel { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; column-gap: 3rem; }
-  .kurs .titel-wort { display: contents; }
-  .kurs h1 { grid-column: 1 / -1; }
-  .kurs .brotkrumen { grid-column: 1 / -1; }
-  .kurs .vorspann, .kurs .start, .kurs .wege, .kurs .kostensprung { grid-column: 1; }
-  .kurs .titelbild { grid-column: 2; grid-row: 3 / span 5; margin-top: 1.5rem; }
-  .kurs .vorspann { margin-top: 1.375rem; }
-  .kurs .zwischenweg { display: none; }
+.kurs { --s-h1: 4rem; }
+.kurs .steckbrief { grid-column: 3; grid-row: 1 / span 2; position: sticky; top: calc(var(--oben) + 1.5rem); max-height: calc(100vh - var(--oben) - var(--leiste-hoehe) - var(--einwilligung-hoehe, 0px) - 3rem); overflow-y: auto; padding-bottom: 0; scroll-padding-bottom: 7.5rem; }
+.kurs .steckbrief-wege { position: sticky; bottom: 0; display: grid; justify-items: start; padding: 0.75rem 0 0.25rem; border-top: var(--haar); background: var(--buehne-2); }
+.kurs .steckbrief-wege .knopf { width: 100%; }
+.kurs .text { grid-column: 2; }
+.kurs .titel { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; column-gap: 3rem; }
+.kurs .titel-wort { display: contents; }
+.kurs h1 { grid-column: 1 / -1; }
+.kurs .brotkrumen { grid-column: 1 / -1; }
+.kurs .vorspann, .kurs .start, .kurs .wege, .kurs .kostensprung { grid-column: 1; }
+.kurs .titelbild { grid-column: 2; grid-row: 3 / span 5; margin-top: 1.5rem; }
+.kurs .vorspann { margin-top: 1.375rem; }
+.kurs .zwischenweg { display: none; }
 }
-
 @media (prefers-reduced-motion: reduce) {
 }
-
 @media print {
-  @page { size: A4; margin: 16mm 15mm; }
-  .kurs { --s-text: 10.5pt; --s-klein: 9pt; --s-gross: 12pt; --s-h2: 15pt; --s-h1: 24pt; --s-betrag: 20pt; }
-  .kurs .inhalt, .kurs .wege, .kurs .kostensprung, .kurs .steckbrief-wege, .kurs .zwischenweg, .kurs .titelbild, .kurs summary::after, .kurs .nur-schirm { display: none; }
-  .kurs .verweis, .kurs summary { min-height: 0; }
-  .kurs { display: block; padding: 1.25rem 0 0; }
-  .kurs .text { padding-top: 0; }
-  .kurs .satz > * + * { margin-top: 0.75rem; }
-  .kurs .plan { margin-top: 1.25rem !important; }
-  .kurs .plan > li { padding-bottom: 0.75rem; }
-  .kurs .zeilen > div, .kurs .ziele li, .kurs .schritte li, .kurs tbody th, .kurs td { padding-block: 0.3125rem; }
-  .kurs .fragen details p { padding-bottom: 0.5rem; }
-  .kurs .kontakt dt { line-height: 1.6; }
-  .kurs .kontakt .zusatz { margin: 0; }
-  .kurs .steckbrief { position: static; max-height: none; margin-top: 1rem; }
-  .kurs section, .kurs .text > section:first-child { padding-top: 1.5rem; }
-  .kurs h2, .kurs h3 { break-after: avoid; }
-  .kurs .plan > li, .kurs .projekte article, .kurs .kostenblatt, .kurs table, .kurs .wochenband, .kurs .schritte, .kurs .kontakt, .kurs .ziele, .kurs .zeilen > div, .kurs .personen li, .kurs tr, .kurs details { break-inside: avoid; }
-  .kurs .weitere { break-inside: auto; margin-top: 1rem !important; }
-  .kurs .weitere .projekte { padding: 0.5rem 0 1rem; }
-  .kurs .projekte article { grid-template-columns: 5.2cm 1fr; gap: 0.6cm; align-items: start; }
-  .kurs .stimme-video button { display: none; }
-  .kurs .knopf { color: var(--text); box-shadow: none; }
-  .kurs details::details-content { content-visibility: visible; }
-  .kurs .projekte { gap: 1rem; }
-  .kurs .projekte article + article { padding-top: 1rem; }
-  .kurs .plan .steht, .kurs .ergebnissatz, .kurs .zeit, .kurs .betrag, .kurs .wochenband b { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+@page { size: A4; margin: 16mm 15mm; }
+.kurs { --s-text: 10.5pt; --s-klein: 9pt; --s-gross: 12pt; --s-h2: 15pt; --s-h1: 24pt; --s-betrag: 20pt; }
+.kurs .inhalt, .kurs .wege, .kurs .kostensprung, .kurs .steckbrief-wege, .kurs .zwischenweg, .kurs .titelbild, .kurs summary::after, .kurs .nur-schirm { display: none; }
+.kurs .verweis, .kurs summary { min-height: 0; }
+.kurs { display: block; padding: 1.25rem 0 0; }
+.kurs .text { padding-top: 0; }
+.kurs .satz > * + * { margin-top: 0.75rem; }
+.kurs .plan { margin-top: 1.25rem !important; }
+.kurs .plan > li { padding-bottom: 0.75rem; }
+.kurs .zeilen > div, .kurs .ziele li, .kurs .schritte li, .kurs tbody th, .kurs td { padding-block: 0.3125rem; }
+.kurs .fragen details p { padding-bottom: 0.5rem; }
+.kurs .kontakt dt { line-height: 1.6; }
+.kurs .kontakt .zusatz { margin: 0; }
+.kurs .steckbrief { position: static; max-height: none; margin-top: 1rem; }
+.kurs section, .kurs .text > section:first-child { padding-top: 1.5rem; }
+.kurs h2, .kurs h3 { break-after: avoid; }
+.kurs .plan > li, .kurs .projekte article, .kurs .kostenblatt, .kurs table, .kurs .wochenband, .kurs .schritte, .kurs .kontakt, .kurs .ziele, .kurs .zeilen > div, .kurs .personen li, .kurs tr, .kurs details { break-inside: avoid; }
+.kurs .weitere { break-inside: auto; margin-top: 1rem !important; }
+.kurs .weitere .projekte { padding: 0.5rem 0 1rem; }
+.kurs .projekte article { grid-template-columns: 5.2cm 1fr; gap: 0.6cm; align-items: start; }
+.kurs .stimme-video button { display: none; }
+.kurs .knopf { color: var(--text); box-shadow: none; }
+.kurs details::details-content { content-visibility: visible; }
+.kurs .projekte { gap: 1rem; }
+.kurs .projekte article + article { padding-top: 1rem; }
+.kurs .plan .steht, .kurs .ergebnissatz, .kurs .zeit, .kurs .betrag, .kurs .wochenband b { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 .kurs .danach { display: block; margin-top: 0.125rem; color: var(--text-leise); font-weight: 400; }
 .kurs .danach .verweis, .kurs .fragen .verweis, .kurs .fussnote .verweis { margin-block: -0.625rem; }
@@ -251,42 +246,34 @@
 .kurs .betrag .knopf { margin-top: 0.25rem; }
 .kurs .heft > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.625rem; }
 .kurs .heft img { display: block; width: 100%; height: auto; background: var(--buehne-2); border: var(--haar); }
-
 @media (min-width: 48rem) {
-  .kurs .heft > div { max-width: 42rem; gap: 1.25rem; }
-  .kurs .weg { grid-template-columns: repeat(4, 1fr); }
-  .kurs .weg li, .kurs .weg li:last-child { padding: 0.875rem 1rem 0 0; border-left: 0; border-top: 4px solid var(--linie); }
-  .kurs .weg li.laeuft:nth-child(n) { border-top-color: var(--akzent); }
-  .kurs .branchen { grid-template-columns: 1fr 1fr; }
-  .kurs .starts { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.kurs .heft > div { max-width: 42rem; gap: 1.25rem; }
+.kurs .weg { grid-template-columns: repeat(4, 1fr); }
+.kurs .weg li, .kurs .weg li:last-child { padding: 0.875rem 1rem 0 0; border-left: 0; border-top: 4px solid var(--linie); }
+.kurs .weg li.laeuft:nth-child(n) { border-top-color: var(--akzent); }
+.kurs .branchen { grid-template-columns: 1fr 1fr; }
+.kurs .starts { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 }
-
-
 @media print {
-  .kurs .weg { grid-template-columns: repeat(4, 1fr); }
-  .kurs .weg li, .kurs .weg li:last-child { padding: 0.375rem 0.5rem 0 0; border-left: 0; border-top: 3px solid var(--linie); }
-  .kurs .weg li.laeuft:nth-child(n) { border-top-color: var(--akzent); }
-  .kurs .branchen { grid-template-columns: 1fr 1fr; }
-  .kurs .branchen > div { padding: 0.25rem 0; break-inside: avoid; }
-  .kurs .starts { grid-template-columns: repeat(3, 1fr); }
-  .kurs .weg, .kurs .starts { break-inside: avoid; }
-  .kurs .betrag .knopf { display: none; }
+.kurs .weg { grid-template-columns: repeat(4, 1fr); }
+.kurs .weg li, .kurs .weg li:last-child { padding: 0.375rem 0.5rem 0 0; border-left: 0; border-top: 3px solid var(--linie); }
+.kurs .weg li.laeuft:nth-child(n) { border-top-color: var(--akzent); }
+.kurs .branchen { grid-template-columns: 1fr 1fr; }
+.kurs .branchen > div { padding: 0.25rem 0; break-inside: avoid; }
+.kurs .starts { grid-template-columns: repeat(3, 1fr); }
+.kurs .weg, .kurs .starts { break-inside: avoid; }
+.kurs .betrag .knopf { display: none; }
 }
-
-/* Grosse Systemschrift auf schmalen Handys: kein waagrechter Überlauf. Die Breite zählt in Schriftgrössen,
-   bei normaler Schrift gilt der Block nie. */
 @media (max-width: 16.5em) {
-  .kurs { --s-h2: 1.25rem; overflow-wrap: anywhere; hyphens: auto; }
-  .kurs .ganz { overflow-wrap: anywhere; }
-  .kurs .projekte article { grid-template-columns: minmax(0, 1fr); }
-  .kurs .steckbrief dl > div, .kurs .zeilen > div, .kurs #zulassung .zeilen > div, .kurs .kontakt > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .kurs .personen li { grid-template-columns: 4rem minmax(0, 1fr); }
-  .kurs .personen img { width: 4rem; }
-  .kurs table { font-size: 0.8125rem; }
-  .kurs .termine td:first-child, .kurs .termine th:first-child { width: auto; }
+.kurs { --s-h2: 1.25rem; overflow-wrap: anywhere; hyphens: auto; }
+.kurs .ganz { overflow-wrap: anywhere; }
+.kurs .projekte article { grid-template-columns: minmax(0, 1fr); }
+.kurs .steckbrief dl > div, .kurs .zeilen > div, .kurs #zulassung .zeilen > div, .kurs .kontakt > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.kurs .personen li { grid-template-columns: 4rem minmax(0, 1fr); }
+.kurs .personen img { width: 4rem; }
+.kurs table { font-size: 0.8125rem; }
+.kurs .termine td:first-child, .kurs .termine th:first-child { width: auto; }
 }
-
-/* Ziffern der Sprungliste zählt der Stil: Im Text stünde sonst eine Zahl direkt neben «Kosten» (Prüftor, Regel preis). */
 .kurs .inhalt ol { counter-reset: abschnitt; }
 .kurs .inhalt li { counter-increment: abschnitt; }
 .kurs .inhalt a::before { content: counter(abschnitt); }

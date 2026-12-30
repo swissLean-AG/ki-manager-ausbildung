@@ -22,6 +22,8 @@
 //   den Bildschirm deckt; das Finale (finale.mjs) setzt an dieser Stelle fort.
 // - Am Anfang zeichnet die Bühne genau dort, wo das Startbild im HTML liegt, und weitet sich mit dem ersten Stück
 //   Fahrt auf den ganzen Bildschirm; das Startbild blendet im selben Stück aus. So springt beim Umschalten nichts.
+// - Auf breiten Fenstern (BREIT_AB) zeichnet sie jedes Bild als Breitbild (breitbild.mjs, nur dort geladen), damit das
+//   Motiv ganz im Bild bleibt. Die Zeichenfläche beginnt unter dem festen Kopf (buehne.css).
 // - Ändert sich die Fenstergrösse, wählt die Bühne die passende Bildvariante neu; bis die neuen Bilder da sind,
 //   zeigt sie die bisherigen. Ändert sich die Breite (Drehen, Fenster), bleibt die Stelle in der Fahrt erhalten.
 //
@@ -30,6 +32,7 @@
 // data-geladen (vollständig geladene Abschnitte).
 import { klemme, beiBewegung } from './fortschritt.mjs';
 
+const BREIT_AB = '(min-width: 64rem) and (min-aspect-ratio: 8/5)'; // wie in breitbild.mjs
 export const REIHE = ['start', 'buero', 'planung', 'werkstatt', 'lager', 'baustelle', 'dienstleistung', 'chefetage'];
 // Gleichzeitige Anfragen der Bühne insgesamt (aktueller und nächster Abschnitt zusammen). Sechs statt vier
 // verkürzen den Leerlauf der Leitung zwischen den Anfragen.
@@ -134,8 +137,9 @@ export function lageAus(y, anker) {
 }
 
 // Anker der Fahrt als Scrolllagen: Seitenanfang, je Station der Moment, in dem ihre Kopfkarte in der Bildschirmmitte
-// steht, zuletzt die Lage, in der das Kapitel Ausbildung den Bildschirm deckt (Ende der Fahrt). Eine Quelle für
-// Bühne, Halte und Gleitfahrt.
+// steht, zuletzt die Lage, in der das Kapitel Ausbildung den Bildschirm deckt (Ende der Fahrt). Mit festem Kopf deckt es
+// ihn, sobald es dessen Unterkante erreicht; genau dort landet auch der Sprung #ausbildung (scroll-padding-top der Seite
+// plus scroll-margin-top des Kapitels, ohne festen Kopf zusammen 0). Eine Quelle für Bühne, Halte und Gleitfahrt.
 export function fahrtAnker(stationen = REIHE.map((id) => document.getElementById(id)), abdeckung = document.getElementById('ausbildung')) {
   const y = window.scrollY;
   const halb = window.innerHeight * 0.5;
@@ -144,9 +148,12 @@ export function fahrtAnker(stationen = REIHE.map((id) => document.getElementById
     const s = stationen[k];
     a.push(Math.max(a[k - 1], s.getBoundingClientRect().top + y + (parseFloat(getComputedStyle(s).paddingTop) || 0) - halb));
   }
-  if (abdeckung) a.push(Math.max(a[a.length - 1], abdeckung.getBoundingClientRect().top + y));
+  if (abdeckung) a.push(Math.max(a[a.length - 1], abdeckung.getBoundingClientRect().top + y - landung(abdeckung)));
   return a;
 }
+
+const landung = (ziel) =>
+  (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(ziel).scrollMarginTop) || 0);
 
 // Scrollposition zu Abschnitt k und Anteil p (Umkehrung von lageAus).
 export function yAus(k, p, anker) {
@@ -274,6 +281,25 @@ export function starteBuehne(wurzel, optionen = {}) {
   // Anteil der Fahrt im Abschnitt k: beim Vorlauf in das Finale nur bis FINALE_VORLAUF.
   const anteil = (k, p) => (k === LETZTE ? FINALE_VORLAUF * klemme(p) : klemme(p));
   const bildAus = (e, i) => e.bilder[i] || e.ersatz?.[i] || null;
+  const breit = window.matchMedia(BREIT_AB);
+  let breitbild = optionen.breitbild ?? null;
+  // Wird das Fenster erst später breit, kommt das Modul nach; bis dahin zeichnet die Bühne wie auf schmalen Fenstern.
+  const holeBreitbild = () => {
+    if (!breit.matches || breitbild) return;
+    import('./breitbild.mjs').then((m) => {
+      breitbild = m;
+      letzterZustand = '';
+      if (!gestoppt) plan.plane();
+    }, () => {});
+  };
+
+  // Ein Bild an der Stelle q des Abschnitts k: auf breiten Fenstern als Breitbild, sonst deckend und mittig.
+  function male(bild, alpha, rahmen, k, q) {
+    if (!breit.matches || !breitbild) return zeichneDeckend(ctx, bild, alpha, rahmen);
+    const feld = rahmen ? rahmen.w / rahmen.h : canvas.width / canvas.height;
+    const ausschnitt = breitbild.ausschnittBei(REIHE[k], REIHE[k + 1] ?? 'finale', q, feld, RAND);
+    return breitbild.zeichneBreit(ctx, bild, alpha, rahmen, ausschnitt);
+  }
 
   function miss() {
     const breite = Math.round(canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2));
@@ -494,12 +520,18 @@ export function starteBuehne(wurzel, optionen = {}) {
     const s = klemme(q / RAND);
     if (s >= 1) return null;
     const r = startEbenen.getBoundingClientRect();
+    const oben = canvas.getBoundingClientRect().top; // unter dem festen Kopf beginnt die Zeichenfläche tiefer
     const f = canvas.width / (canvas.clientWidth || 1);
     const vw = canvas.clientWidth;
     const vh = canvas.clientHeight;
     const mix = (a, b) => (a * (1 - s) + b * s) * f;
-    return { x: mix(r.left, 0), y: mix(r.top, 0), w: mix(r.width, vw), h: mix(r.height, vh) };
+    return { x: mix(r.left, 0), y: mix(r.top - oben, 0), w: mix(r.width, vw), h: mix(r.height, vh) };
   }
+
+  // Füllt das Startbild die Zeichenfläche genau (breites Fenster mit festem Kopf), ersetzt die Bühne es sofort und bleibt
+  // stehen; Karte und Hausgrafik scrollen darüber weg. Mitgescrollt lägen beim Ausblenden zwei Raketen übereinander.
+  const startFuellt = (k, q) =>
+    k === 0 && q < RAND && breit.matches && !!breitbild && !!startEbenen && Math.abs(startEbenen.offsetHeight - canvas.clientHeight) <= 1;
 
   let deckung = '';
   function setzeStartDeckung(wert) {
@@ -540,9 +572,10 @@ export function starteBuehne(wurzel, optionen = {}) {
         if (index >= 0) haupt = bildAus(eintrag, index);
       }
     }
-    const rahmen = startRahmen(k, q);
+    const fuellt = startFuellt(k, q);
+    const rahmen = fuellt ? null : startRahmen(k, q);
     const id = idFuer(k);
-    const zustand = `${id}|${index}|${haupt?.src ?? ''}|${neben ? 1 : 0}|${q.toFixed(3)}|${bereit.has(a)}|${b ? bereit.has(b) : ''}|${canvas.width}x${canvas.height}|${rahmen ? Math.round(rahmen.y) : ''}`;
+    const zustand = `${id}|${index}|${haupt?.src ?? ''}|${neben ? 1 : 0}|${q.toFixed(3)}|${bereit.has(a)}|${b ? bereit.has(b) : ''}|${canvas.width}x${canvas.height}|${rahmen ? Math.round(rahmen.y) : ''}|${breit.matches && !!breitbild}`;
     if (zustand === letzterZustand) return;
     // Im Startrahmen bleibt Fläche frei: dort Grund, aber nur wenn danach wirklich ein Bild gezeichnet wird
     // (der Rahmen besteht nur am Anfang der ersten Fahrt, gezeichnet wird dann das Fahrtbild oder das Startbild).
@@ -553,26 +586,29 @@ export function starteBuehne(wurzel, optionen = {}) {
     let gezeichnet = false;
     let quelle = '';
     if (haupt) {
-      gezeichnet = zeichneDeckend(ctx, haupt, 1, rahmen);
+      gezeichnet = male(haupt, 1, rahmen, k, q);
       quelle = haupt.src;
-      if (neben) zeichneDeckend(ctx, neben, t, rahmen);
+      if (neben) male(neben, t, rahmen, k, q);
       const alphaA = klemme(1 - q / RAND);
       const alphaB = klemme((q - (1 - RAND)) / RAND);
-      if (alphaA > 0 && bereit.has(a)) zeichneDeckend(ctx, a, alphaA, rahmen);
-      if (alphaB > 0 && b && bereit.has(b)) zeichneDeckend(ctx, b, alphaB);
+      if (alphaA > 0 && bereit.has(a)) male(a, alphaA, rahmen, k, 0);
+      if (alphaB > 0 && b && bereit.has(b)) male(b, alphaB, null, k, 1);
     } else {
-      // Überblendung der Schlüsselbilder (reduziert, fehlender Abschnitt, Fahrtbilder noch nicht da).
+      // Überblendung der Schlüsselbilder (reduziert, fehlender Abschnitt, Fahrtbilder noch nicht da). Auf breiten Fenstern
+      // steht die Rakete am Start rechts der Mitte, im Büro in der Mitte: Überblendet wären es zwei nebeneinander, darum
+      // wechselt das Bild dort auf halbem Weg.
       const aOk = bereit.has(a);
       const bOk = !!b && bereit.has(b);
-      if (aOk && (q < 1 || !bOk)) {
-        gezeichnet = zeichneDeckend(ctx, a, 1, rahmen);
+      const wechselt = k === 0 && breit.matches && bOk;
+      if (aOk && (q < 1 || !bOk) && !(wechselt && q >= 0.5)) {
+        gezeichnet = male(a, 1, rahmen, k, 0);
         quelle = a.currentSrc || a.src;
-        if (bOk && q > 0) {
-          zeichneDeckend(ctx, b, q, rahmen);
+        if (bOk && q > 0 && !wechselt) {
+          male(b, q, rahmen, k, 1);
           if (q >= 0.5) quelle = b.currentSrc || b.src;
         }
       } else if (bOk && q >= 0.5) {
-        gezeichnet = zeichneDeckend(ctx, b, 1, rahmen);
+        gezeichnet = male(b, 1, rahmen, k, 1);
         quelle = b.currentSrc || b.src;
       }
     }
@@ -585,18 +621,42 @@ export function starteBuehne(wurzel, optionen = {}) {
     canvas.dataset.bild2 = neben ? neben.src.replace(location.origin, '') : '';
     canvas.dataset.fortschritt = q.toFixed(3);
     // Das Startbild im HTML blendet erst aus, wenn die Bühne an seiner Stelle dasselbe zeigt.
-    setzeStartDeckung(k === 0 ? klemme(1 - q / RAND).toFixed(3) : '0');
+    setzeStartDeckung(k === 0 && !fuellt ? klemme(1 - q / RAND).toFixed(3) : '0');
     if (!html.classList.contains('buehne-bereit')) html.classList.add('buehne-bereit');
   }
 
-  // Stelle in der Fahrt, zuletzt beim Scrollen gemessen, mit der Fensterbreite dazu.
+  // Stelle, zuletzt beim Scrollen gemessen, mit der Fenstergrösse dazu (clientWidth bleibt beim Zoomen mit zwei Fingern
+  // gleich). Unterhalb der Fahrt zählt das Kapitel am oberen Rand und die Tiefe darin, sonst spränge die Seite zurück.
   let stelle = null;
+  const danach = [];
+  for (let e = abdeckung; e; e = e.nextElementSibling) danach.push(e);
   const merkeStelle = () => {
-    const l = lage();
-    stelle = { ...l, breite: window.innerWidth };
+    const a = anker();
+    stelle = { ...lage(), kapitel: null, breite: html.clientWidth, hoehe: html.clientHeight };
+    if (window.scrollY <= a[a.length - 1]) return;
+    for (const e of danach) {
+      const { top, height } = e.getBoundingClientRect();
+      if (stelle.kapitel && top > 0) break;
+      if (height) Object.assign(stelle, { kapitel: e, tiefe: -top, anteil: -top / height });
+    }
+  };
+  // Fenster geändert (Drehen, Grösse): Die Fahrstrecke hängt an der Bildschirmhöhe, dieselbe Scrollposition läge sonst in
+  // einem anderen Abschnitt. Vor dem nächsten Bild zur gemerkten Stelle zurück. Die Höhe zählt nur mit Maus: Am Handy
+  // ändert sie sich beim Scrollen ständig mit der Adresszeile.
+  const maus = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const haltStelle = () => {
+    if (!stelle || (stelle.breite === html.clientWidth && (!maus.matches || stelle.hoehe === html.clientHeight))) return;
+    // Neue Breite: Texte brechen anders um, dort zählt der Anteil am Kapitel, sonst die Tiefe in Pixeln.
+    const r = stelle.kapitel?.getBoundingClientRect();
+    if (r && stelle.breite !== html.clientWidth) stelle.tiefe = stelle.anteil * r.height;
+    const ziel = r ? window.scrollY + r.top + stelle.tiefe : yAus(stelle.k, stelle.p, anker());
+    if (Math.abs(ziel - window.scrollY) > 1) window.scrollTo({ top: ziel, behavior: 'instant' });
+    wendeY = window.scrollY;
+    stelle = { ...stelle, breite: html.clientWidth, hoehe: html.clientHeight };
   };
 
   const plan = beiBewegung(() => {
+    haltStelle(); // Safari meldet das Scrollen vor der neuen Grösse
     merkeRichtung();
     miss();
     const laeuft = folgeLage();
@@ -607,15 +667,8 @@ export function starteBuehne(wurzel, optionen = {}) {
     if (laeuft) plan.plane();
   });
 
-  // Breite geändert (Drehen, Fenster): Die Fahrstrecke hängt an der Bildschirmhöhe, dieselbe Scrollposition
-  // läge sonst in einem anderen Abschnitt. Vor dem nächsten Bild zur gemerkten Stelle zurück.
   const groesse = () => {
-    if (stelle && stelle.breite !== window.innerWidth) {
-      const ziel = yAus(stelle.k, stelle.p, anker());
-      if (Math.abs(ziel - window.scrollY) > 1) window.scrollTo({ top: ziel, behavior: 'instant' });
-      wendeY = window.scrollY;
-      stelle = { ...stelle, breite: window.innerWidth };
-    }
+    haltStelle();
     clearTimeout(varianteZeit);
     varianteZeit = setTimeout(pruefeVarianten, 150);
   };
@@ -628,6 +681,14 @@ export function starteBuehne(wurzel, optionen = {}) {
     plan.plane();
   };
   hochformat.addEventListener('change', wechsel);
+  breit.addEventListener('change', holeBreitbild);
+  holeBreitbild();
+  // Wechselt das Startbild mit dem Fenster zwischen 3:2 und Breitbild, neu zeichnen, sobald es da ist.
+  const startNeu = () => {
+    letzterZustand = '';
+    plan.plane();
+  };
+  schluessel[0]?.addEventListener('load', startNeu);
 
   // Das Startbild ist beim Umschalten schon sichtbar, also geladen und decodiert: sofort zeichnen, ohne auf
   // ein weiteres decode() zu warten, damit die Bühne im selben Durchlauf steht.
@@ -653,6 +714,8 @@ export function starteBuehne(wurzel, optionen = {}) {
       clearTimeout(varianteZeit);
       window.removeEventListener('resize', groesse);
       hochformat.removeEventListener('change', wechsel);
+      breit.removeEventListener('change', holeBreitbild);
+      schluessel[0]?.removeEventListener('load', startNeu);
       for (const e of cache.values()) verwirf(e);
       cache.clear();
       ersatz.clear();

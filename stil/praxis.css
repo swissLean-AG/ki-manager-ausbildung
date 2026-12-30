@@ -1,107 +1,87 @@
-/* Praxis-Bereich: Darstellung der Praxis-Bausteine. Nur Klassen mit Präfix praxis- (nie die ID praxis, die tragen
-   schon die Leistungsseiten). Der Bau legt diese Datei erst mit dem ersten Artikel als stil/praxis.css ab.
-   Farben aus den Tokens von basis.css (hell als Standard, dunkel auf Wunsch); Verweise in --akzent-hell für
-   ausreichenden Kontrast in beiden Modi. */
-
 .praxis-haupt {
-  padding-top: clamp(1.5rem, 4vw, 3rem);
-  padding-bottom: clamp(2rem, 5vw, 4rem);
-  overflow-wrap: break-word;
+padding-top: clamp(1.5rem, 4vw, 3rem);
+padding-bottom: clamp(2rem, 5vw, 4rem);
+overflow-wrap: break-word;
 }
-
-/* Standzeile wie auf den übrigen Seiten, auf dunklem Grund in der leisen Textfarbe. */
 .praxis-haupt .stand {
-  margin: 0 0 1rem;
-  font-size: 0.875rem;
-  color: var(--text-leise);
+margin: 0 0 1rem;
+font-size: 0.875rem;
+color: var(--text-leise);
 }
-
-/* Kostenhinweis im Aufruf. */
 .praxis-kosten {
-  color: var(--text-leise);
-  margin: 0 0 1rem;
+color: var(--text-leise);
+margin: 0 0 1rem;
 }
-
 .praxis-brotkrumen {
-  max-width: var(--breite);
-  margin: 0 auto 1.25rem;
-  padding: 0 var(--rand);
+max-width: var(--breite);
+margin: 0 auto 1.25rem;
+padding: 0 var(--rand);
 }
-
-/* Nur Textverweise; die Knöpfe (.knopf) behalten ihre Farben aus basis.css. */
 .praxis-haupt a:not(.knopf) {
-  color: var(--akzent-hell);
-  text-underline-offset: 0.15em;
+color: var(--akzent-hell);
+text-underline-offset: 0.15em;
 }
 .praxis-haupt a:not(.knopf):hover {
-  color: var(--text);
+color: var(--text);
 }
-
 .praxis-h1 {
-  font-family: var(--schrift-titel);
-  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
-  line-height: 1.15;
-  margin: 0 0 0.75rem;
-  hyphens: manual;
+font-family: var(--schrift-titel);
+font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+line-height: 1.15;
+margin: 0 0 0.75rem;
+hyphens: manual;
 }
-
 .praxis-meta {
-  color: var(--text-leise);
-  font-size: 0.95rem;
-  margin: 0 0 1.5rem;
+color: var(--text-leise);
+font-size: 0.95rem;
+margin: 0 0 1.5rem;
 }
-
 .praxis-titelbild {
-  margin: 0 0 1.5rem;
+margin: 0 0 1.5rem;
 }
 .praxis-titelbild img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  border-radius: 0.5rem;
-  background: var(--linie);
+display: block;
+width: 100%;
+height: auto;
+aspect-ratio: 16 / 9;
+border-radius: 0.5rem;
+background: var(--linie);
 }
 .praxis-bildnachweis {
-  color: var(--text-leise);
-  font-size: 0.85rem;
-  margin-top: 0.4rem;
+color: var(--text-leise);
+font-size: 0.85rem;
+margin-top: 0.4rem;
 }
-
-/* .antwort aus leistungen.css ist für den hellen Grund gefärbt; auf dem dunklen Grund der Praxis-Seiten heller Text. */
 .praxis-antwort {
-  color: var(--text);
-  max-width: none;
-  font-size: 1.15rem;
-  line-height: 1.6;
-  margin: 0 0 2rem;
+color: var(--text);
+max-width: none;
+font-size: 1.15rem;
+line-height: 1.6;
+margin: 0 0 2rem;
 }
-
-/* «Auf einen Blick» als erhabene Kachel. */
 .praxis-blick {
-  background: var(--kachel-flaeche);
-  border: 1px solid var(--kachel-rand);
-  border-left: 4px solid var(--akzent);
-  border-radius: var(--kachel-radius);
-  box-shadow: var(--lichtkante), var(--hebung-1);
-  padding: 1rem 1.25rem;
-  margin: 0 0 2.5rem;
+background: var(--kachel-flaeche);
+border: 1px solid var(--kachel-rand);
+border-left: 4px solid var(--akzent);
+border-radius: var(--kachel-radius);
+box-shadow: var(--lichtkante), var(--hebung-1);
+padding: 1rem 1.25rem;
+margin: 0 0 2.5rem;
 }
 .praxis-blick h2 {
-  font-size: 1.15rem;
-  margin: 0 0 0.5rem;
+font-size: 1.15rem;
+margin: 0 0 0.5rem;
 }
 .praxis-blick ul {
-  margin: 0;
-  padding-left: 1.2rem;
+margin: 0;
+padding-left: 1.2rem;
 }
 .praxis-blick li + li {
-  margin-top: 0.35rem;
+margin-top: 0.35rem;
 }
 .praxis-fall {
-  font-weight: 600;
+font-weight: 600;
 }
-
 .praxis-abschnitt h2,
 .praxis-bewusst-nicht h2,
 .praxis-fragen h2,
@@ -109,38 +89,35 @@
 .praxis-rubriken h2,
 .praxis-neueste h2,
 .praxis-aufruf h2 {
-  font-family: var(--schrift-titel);
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem);
-  line-height: 1.25;
-  margin: 2.25rem 0 0.75rem;
+font-family: var(--schrift-titel);
+font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem);
+line-height: 1.25;
+margin: 2.25rem 0 0.75rem;
 }
 .praxis-abschnitt p,
 .praxis-bewusst-nicht p,
 .praxis-fragen p,
 .praxis-profil p {
-  line-height: 1.65;
-  margin: 0 0 1rem;
+line-height: 1.65;
+margin: 0 0 1rem;
 }
-
 .praxis-beobachtung {
-  margin: 1.5rem 0;
-  padding: 1rem 1.25rem;
-  border-radius: 0.5rem;
-  background: var(--schein);
-  border-left: 4px solid var(--akzent-hell);
+margin: 1.5rem 0;
+padding: 1rem 1.25rem;
+border-radius: 0.5rem;
+background: var(--schein);
+border-left: 4px solid var(--akzent-hell);
 }
 .praxis-beobachtung p {
-  margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.6;
+margin: 0;
+font-size: 1.05rem;
+line-height: 1.6;
 }
-
 .praxis-bewusst-nicht {
-  margin-top: 2.5rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid var(--linie);
+margin-top: 2.5rem;
+padding-top: 0.5rem;
+border-top: 1px solid var(--linie);
 }
-
 .praxis-aufruf,
 .praxis-fragen,
 .praxis-autorkasten,
@@ -149,468 +126,403 @@
 .praxis-neueste,
 .praxis-profil,
 .praxis-kopf {
-  margin-top: 2rem;
+margin-top: 2rem;
 }
 .praxis-fragen h3 {
-  font-size: 1.05rem;
-  margin: 1.25rem 0 0.35rem;
+font-size: 1.05rem;
+margin: 1.25rem 0 0.35rem;
 }
-
 .praxis-autor-raster {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  align-items: flex-start;
+display: flex;
+flex-wrap: wrap;
+gap: 1rem;
+align-items: flex-start;
 }
-/* Grosse Systemschrift auf schmalen Bildschirmen: Der Text rückt unter das Porträt, statt mit
-   langen Wörtern wie "Stellvertretender" über den Rand zu laufen. */
 .praxis-autor-raster > div {
-  flex: 1 1 10rem;
-  min-width: 0;
+flex: 1 1 10rem;
+min-width: 0;
 }
 .praxis-portraet {
-  flex: 0 0 auto;
-  border-radius: 50%;
+flex: 0 0 auto;
+border-radius: 50%;
 }
 .praxis-autorkasten {
-  border-top: 1px solid var(--linie);
-  padding-top: 1.5rem;
+border-top: 1px solid var(--linie);
+padding-top: 1.5rem;
 }
 .praxis-autorkasten p {
-  margin: 0 0 0.4rem;
+margin: 0 0 0.4rem;
 }
 .praxis-autor-name {
-  font-weight: 700;
+font-weight: 700;
 }
-/* Tippflächen mindestens 44 x 44 px: kurze Brotkrumen wie "Praxis" und "Tipps" und der
-   Autorname im Autorkasten. */
 .praxis-brotkrumen a {
-  min-width: 44px;
-  justify-content: center;
+min-width: 44px;
+justify-content: center;
 }
 .praxis-autor-name a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+display: inline-flex;
+align-items: center;
+min-height: 44px;
 }
 .praxis-autor-rolle,
 .praxis-datum,
 .praxis-ki-hinweis {
-  color: var(--text-leise);
-  font-size: 0.95rem;
+color: var(--text-leise);
+font-size: 0.95rem;
 }
-
 .praxis-liste {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+list-style: none;
+margin: 0;
+padding: 0;
+display: grid;
+gap: 1rem;
+grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
 }
 .praxis-kachel a {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  height: 100%;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--linie);
-  border-radius: 0.5rem;
-  color: var(--text);
-  text-decoration: none;
+display: flex;
+flex-direction: column;
+gap: 0.4rem;
+height: 100%;
+padding: 1rem 1.25rem;
+border: 1px solid var(--linie);
+border-radius: 0.5rem;
+color: var(--text);
+text-decoration: none;
 }
 .praxis-kachel a:hover,
 .praxis-kachel a:focus-visible {
-  border-color: var(--akzent-hell);
+border-color: var(--akzent-hell);
 }
 .praxis-kachel-titel {
-  font-family: var(--schrift-titel);
-  font-size: 1.1rem;
-  line-height: 1.3;
-  margin: 0;
+font-family: var(--schrift-titel);
+font-size: 1.1rem;
+line-height: 1.3;
+margin: 0;
 }
 .praxis-kachel-text {
-  color: var(--text);
-  line-height: 1.5;
+color: var(--text);
+line-height: 1.5;
 }
 .praxis-kachel-meta {
-  color: var(--text-leise);
-  font-size: 0.9rem;
+color: var(--text-leise);
+font-size: 0.9rem;
 }
 .praxis-einleitung {
-  max-width: 46rem;
+max-width: 46rem;
 }
 .praxis-profile {
-  padding-left: 1.2rem;
+padding-left: 1.2rem;
 }
-
-/* Tabelle im Artikel. Der Rahmen scrollt waagrecht, die Seite nie (320 px ohne Überlauf). Der
-   Bereich ist per Tastatur erreichbar (tabindex), der Fokus deshalb sichtbar. */
 .praxis-tabelle {
-  margin: 1.5rem 0 2rem;
-  max-width: 100%;
-  overflow-x: auto;
-  border: 1px solid var(--linie);
-  border-radius: 0.5rem;
+margin: 1.5rem 0 2rem;
+max-width: 100%;
+overflow-x: auto;
+border: 1px solid var(--linie);
+border-radius: 0.5rem;
 }
 .praxis-tabelle:focus-visible {
-  outline: 2px solid var(--akzent-hell);
-  outline-offset: 2px;
+outline: 2px solid var(--akzent-hell);
+outline-offset: 2px;
 }
 .praxis-tabelle table {
-  width: 100%;
-  min-width: 28rem;
-  border-collapse: collapse;
-  font-size: 0.95rem;
-  line-height: 1.45;
+width: 100%;
+min-width: 28rem;
+border-collapse: collapse;
+font-size: 0.95rem;
+line-height: 1.45;
 }
 .praxis-tabelle caption {
-  caption-side: top;
-  text-align: left;
-  font-weight: 600;
-  padding: 0.75rem 1rem 0.5rem;
+caption-side: top;
+text-align: left;
+font-weight: 600;
+padding: 0.75rem 1rem 0.5rem;
 }
 .praxis-tabelle th,
 .praxis-tabelle td {
-  text-align: left;
-  vertical-align: top;
-  padding: 0.55rem 1rem;
-  border-top: 1px solid var(--linie);
-  overflow-wrap: normal;
-  hyphens: auto;
+text-align: left;
+vertical-align: top;
+padding: 0.55rem 1rem;
+border-top: 1px solid var(--linie);
+overflow-wrap: normal;
+hyphens: auto;
 }
 .praxis-tabelle thead th {
-  color: var(--text-leise);
-  font-weight: 600;
-  border-top: 0;
+color: var(--text-leise);
+font-weight: 600;
+border-top: 0;
 }
 .praxis-tabelle tbody th {
-  font-weight: 600;
+font-weight: 600;
 }
-
-/* Begriffsliste. */
 .praxis-begriffe h2 {
-  font-family: var(--schrift-titel);
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem);
-  line-height: 1.25;
-  margin: 2.25rem 0 0.75rem;
+font-family: var(--schrift-titel);
+font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem);
+line-height: 1.25;
+margin: 2.25rem 0 0.75rem;
 }
 .praxis-begriffsliste {
-  margin: 0 0 2rem;
+margin: 0 0 2rem;
 }
 .praxis-begriffsliste dt {
-  font-weight: 600;
-  margin-top: 1rem;
+font-weight: 600;
+margin-top: 1rem;
 }
 .praxis-begriffsliste dd {
-  margin: 0.25rem 0 0;
-  line-height: 1.6;
+margin: 0.25rem 0 0;
+line-height: 1.6;
 }
-
-/* ---------- Magazinstil: Kopf, Ressortzeilen, Karten mit Titelbild ----------
-   Jede Karte ist eine Titelseite: eigenes Bild oben, darüber ein Reiter in der Farbe der Rubrik, der beim Zeigen zum
-   vollen Band wächst, während das Bild heller wird. Die Rubrik steht immer auch als Text in der Karte, die Farbe trägt
-   nie allein eine Information. Bewegung nur bei Geräten mit Zeiger und ohne Wunsch nach reduzierter Bewegung. */
-
 .praxis-kopf:not(.praxis-autor-kopf) .praxis-h1 {
-  font-size: clamp(3rem, 1.6rem + 6vw, 6.5rem);
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+font-size: clamp(3rem, 1.6rem + 6vw, 6.5rem);
+font-weight: 800;
+line-height: 0.92;
+letter-spacing: -0.035em;
 }
-
 .praxis-kopf:not(.praxis-autor-kopf) .praxis-h1::after {
-  content: '';
-  display: block;
-  width: 4.5rem;
-  height: 6px;
-  margin-top: 1.1rem;
-  background: var(--akzent);
+content: '';
+display: block;
+width: 4.5rem;
+height: 6px;
+margin-top: 1.1rem;
+background: var(--akzent);
 }
-
 .praxis-kopf .einleitung {
-  max-width: 40rem;
-  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-  line-height: 1.5;
-  color: var(--text);
+max-width: 40rem;
+font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+line-height: 1.5;
+color: var(--text);
 }
-
-/* Rubrik-Reiter: farbiger Reiter, der auf einer Akzentlinie über den Karten sitzt. Fest RotOrange mit weisser Schrift
-   in allen Modi (5.2:1), wie das Abschlussband. */
 .praxis-haupt h2:has(+ .praxis-liste) {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  margin: 2.5rem 0 0;
-  padding: 0.55rem 1.1rem 0.45rem;
-  border-radius: var(--kachel-radius) var(--kachel-radius) 0 0;
-  background: #CC3300;
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #FFFFFF;
+display: block;
+width: fit-content;
+max-width: 100%;
+margin: 2.5rem 0 0;
+padding: 0.55rem 1.1rem 0.45rem;
+border-radius: var(--kachel-radius) var(--kachel-radius) 0 0;
+background: #CC3300;
+font-size: 0.875rem;
+font-weight: 700;
+letter-spacing: 0.16em;
+text-transform: uppercase;
+color: #FFFFFF;
 }
-
 .praxis-haupt h2 + .praxis-liste {
-  padding-top: 1.5rem;
-  border-top: 3px solid #CC3300;
+padding-top: 1.5rem;
+border-top: 3px solid #CC3300;
 }
-
 .praxis-haupt .praxis-liste {
-  gap: 2rem 1.5rem;
+gap: 2rem 1.5rem;
 }
-
 .praxis-haupt .praxis-kachel a {
-  position: relative;
-  overflow: hidden;
-  gap: 0.6rem;
-  padding: 0 0 1.5rem;
-  color: var(--text);
-  background: var(--karte-grund);
-  border-radius: var(--kachel-radius);
-  box-shadow: var(--karte-tiefe);
-  transform: translateY(var(--y, 0));
-  transition: transform 0.3s var(--kurve), box-shadow 0.3s var(--kurve), border-color 0.3s var(--kurve);
+position: relative;
+overflow: hidden;
+gap: 0.6rem;
+padding: 0 0 1.5rem;
+color: var(--text);
+background: var(--karte-grund);
+border-radius: var(--kachel-radius);
+box-shadow: var(--karte-tiefe);
+transform: translateY(var(--y, 0));
+transition: transform 0.3s var(--kurve), box-shadow 0.3s var(--kurve), border-color 0.3s var(--kurve);
 }
-
 .praxis-kachel a > :not(.praxis-kachel-bild) {
-  margin-inline: var(--m, 1.5rem);
+margin-inline: var(--m, 1.5rem);
 }
-
 .praxis-kachel a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 1;
-  width: 100%;
-  height: 5px;
-  background: var(--r, var(--akzent));
-  transform: scaleX(var(--w, 0.2));
-  transform-origin: left;
-  transition: transform 0.45s var(--kurve);
+content: '';
+position: absolute;
+left: 0;
+top: 0;
+z-index: 1;
+width: 100%;
+height: 5px;
+background: var(--r, var(--akzent));
+transform: scaleX(var(--w, 0.2));
+transform-origin: left;
+transition: transform 0.45s var(--kurve);
 }
-
 .praxis-kachel-bild {
-  display: block;
-  aspect-ratio: 16 / 9;
-  margin-bottom: 0.6rem;
-  overflow: hidden;
-  background: var(--bild-platz);
+display: block;
+aspect-ratio: 16 / 9;
+margin-bottom: 0.6rem;
+overflow: hidden;
+background: var(--bild-platz);
 }
-
 .praxis-kachel-bild img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: var(--o, 0.84);
-  transition: opacity 0.45s var(--kurve);
+display: block;
+width: 100%;
+height: 100%;
+object-fit: cover;
+opacity: var(--o, 0.84);
+transition: opacity 0.45s var(--kurve);
 }
-
 .praxis-haupt .praxis-kachel-titel {
-  font-size: var(--t, 1.3rem);
-  line-height: var(--l, 1.22);
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-  text-decoration: var(--u, none);
-  text-underline-offset: 0.2em;
+font-size: var(--t, 1.3rem);
+line-height: var(--l, 1.22);
+letter-spacing: -0.01em;
+text-wrap: balance;
+text-decoration: var(--u, none);
+text-underline-offset: 0.2em;
 }
-
 .praxis-haupt .praxis-kachel-text {
-  font-size: var(--x, 1rem);
-  color: var(--text-leise);
+font-size: var(--x, 1rem);
+color: var(--text-leise);
 }
-
 .praxis-haupt .praxis-kachel-meta {
-  margin-top: var(--k, 0);
-  font: 700 0.75rem/1.3 var(--schrift-titel);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-leise);
+margin-top: var(--k, 0);
+font: 700 0.75rem/1.3 var(--schrift-titel);
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(--text-leise);
 }
-
 .praxis-kachel-meta::before {
-  content: '';
-  display: inline-block;
-  width: 0.6rem;
-  height: 0.6rem;
-  margin-right: 0.5rem;
-  background: var(--r, var(--akzent));
+content: '';
+display: inline-block;
+width: 0.6rem;
+height: 0.6rem;
+margin-right: 0.5rem;
+background: var(--r, var(--akzent));
 }
-
-/* Farben der Rubriken: Tipps und alle übrigen RotOrange, Fragen aus dem Kurs Hellorange, Zahlen Orangegold (Weiss
-   wäre auf der hellen Karte unsichtbar). */
 .praxis-kachel [data-rubrik='fragen-aus-dem-kurs'] {
-  --r: var(--rubrik-kurs);
+--r: var(--rubrik-kurs);
 }
-
 .praxis-kachel [data-rubrik='zahlen'] {
-  --r: var(--rubrik-zahlen);
+--r: var(--rubrik-zahlen);
 }
-
-/* Rubriken als Ressorts mit grosser Ordnungsziffer. */
 .praxis-rubriken .praxis-liste {
-  counter-reset: ressort;
+counter-reset: ressort;
 }
-
 .praxis-haupt .praxis-rubrik-kachel a {
-  counter-increment: ressort;
-  padding: 2.4rem 1.5rem 1.6rem;
-  --m: 0;
+counter-increment: ressort;
+padding: 2.4rem 1.5rem 1.6rem;
+--m: 0;
 }
-
 .praxis-rubrik-kachel a::before {
-  content: counter(ressort, decimal-leading-zero) / '';
-  position: absolute;
-  right: 1.25rem;
-  top: 1.1rem;
-  font: 800 3.5rem/1 var(--schrift-titel);
-  letter-spacing: -0.04em;
-  color: var(--akzent-hell);
+content: counter(ressort, decimal-leading-zero) / '';
+position: absolute;
+right: 1.25rem;
+top: 1.1rem;
+font: 800 3.5rem/1 var(--schrift-titel);
+letter-spacing: -0.04em;
+color: var(--akzent-hell);
 }
-
 .praxis-rubrik-kachel .praxis-kachel-titel {
-  padding-right: 4.5rem;
-  --t: 1.45rem;
+padding-right: 4.5rem;
+--t: 1.45rem;
 }
-
-/* Leitartikel: die neueste Karte breit über die ganze Zeile, Bild links, Text rechts. */
 @media (min-width: 64rem) {
-  .praxis-neueste li:first-child {
-    grid-column: 1 / -1;
-  }
-
-  .praxis-neueste li:first-child a {
-    display: grid;
-    grid-template: 'bild meta' auto 'bild titel' auto 'bild text' 1fr / minmax(0, 1.3fr) minmax(0, 1fr);
-    padding: 0;
-    --m: 2.25rem;
-    --k: 2.6rem;
-    --t: clamp(1.6rem, 1rem + 1vw, 2rem);
-    --l: 1.1;
-    --x: 1.125rem;
-  }
-
-  .praxis-neueste li:first-child .praxis-kachel-bild {
-    grid-area: bild;
-    aspect-ratio: auto;
-    min-height: 23rem;
-    margin: 0;
-  }
-
-  .praxis-neueste li:first-child .praxis-kachel-meta {
-    grid-area: meta;
-  }
-
-  .praxis-neueste li:first-child .praxis-kachel-titel {
-    grid-area: titel;
-  }
-
-  .praxis-neueste li:first-child .praxis-kachel-text {
-    grid-area: text;
-  }
+.praxis-neueste li:first-child {
+grid-column: 1 / -1;
 }
-
+.praxis-neueste li:first-child a {
+display: grid;
+grid-template: 'bild meta' auto 'bild titel' auto 'bild text' 1fr / minmax(0, 1.3fr) minmax(0, 1fr);
+padding: 0;
+--m: 2.25rem;
+--k: 2.6rem;
+--t: clamp(1.6rem, 1rem + 1vw, 2rem);
+--l: 1.1;
+--x: 1.125rem;
+}
+.praxis-neueste li:first-child .praxis-kachel-bild {
+grid-area: bild;
+aspect-ratio: auto;
+min-height: 23rem;
+margin: 0;
+}
+.praxis-neueste li:first-child .praxis-kachel-meta {
+grid-area: meta;
+}
+.praxis-neueste li:first-child .praxis-kachel-titel {
+grid-area: titel;
+}
+.praxis-neueste li:first-child .praxis-kachel-text {
+grid-area: text;
+}
+}
 .praxis-kachel a:is(:hover, :focus-visible) {
-  --w: 1;
-  --o: 1;
-  --u: underline 2px var(--akzent-hell);
-  border-color: var(--karte-hover-rand);
-  box-shadow: var(--karte-tiefe-hoch);
+--w: 1;
+--o: 1;
+--u: underline 2px var(--akzent-hell);
+border-color: var(--karte-hover-rand);
+box-shadow: var(--karte-tiefe-hoch);
 }
-
 .praxis-kachel a:focus-visible {
-  outline: 2px solid var(--akzent-hell);
-  outline-offset: 3px;
-  --y: -4px;
+outline: 2px solid var(--akzent-hell);
+outline-offset: 3px;
+--y: -4px;
 }
-
 @media (hover: hover) {
-  .praxis-kachel a:hover {
-    --y: -4px;
-  }
+.praxis-kachel a:hover {
+--y: -4px;
 }
-
+}
 @media (prefers-reduced-motion: reduce) {
-  .praxis-kachel a {
-    --y: 0 !important;
-  }
+.praxis-kachel a {
+--y: 0 !important;
 }
-
-/* ---------- Artikel: Infogespräch im Kopf, Playbook nach dem zweiten Abschnitt ---------- */
-
+}
 .praxis-gespraech {
-  margin: -0.75rem 0 0.5rem;
+margin: -0.75rem 0 0.5rem;
 }
-
 .praxis-haupt .praxis-gespraech a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  font-weight: 600;
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+min-height: 44px;
+font-weight: 600;
 }
-
 .praxis-gespraech-zeichen {
-  flex: none;
-  width: 1.125rem;
-  height: 1.125rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+flex: none;
+width: 1.125rem;
+height: 1.125rem;
+fill: none;
+stroke: currentColor;
+stroke-width: 1.8;
+stroke-linecap: round;
+stroke-linejoin: round;
 }
-
 .praxis-playbook {
-  position: relative;
-  margin: 2rem 0;
-  padding: 1.4rem 1.5rem 0.9rem;
-  background: var(--karte-grund);
-  border-radius: var(--kachel-radius);
-  box-shadow: var(--karte-tiefe);
+position: relative;
+margin: 2rem 0;
+padding: 1.4rem 1.5rem 0.9rem;
+background: var(--karte-grund);
+border-radius: var(--kachel-radius);
+box-shadow: var(--karte-tiefe);
 }
-
 .praxis-playbook::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 3rem;
-  height: 4px;
-  background: var(--akzent);
+content: '';
+position: absolute;
+left: 0;
+top: 0;
+width: 3rem;
+height: 4px;
+background: var(--akzent);
 }
-
 .praxis-playbook p {
-  margin: 0 0 0.5rem;
-  line-height: 1.55;
+margin: 0 0 0.5rem;
+line-height: 1.55;
 }
-
 .praxis-playbook .praxis-playbook-dach {
-  font: 700 0.75rem/1.3 var(--schrift-titel);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--akzent-hell);
+font: 700 0.75rem/1.3 var(--schrift-titel);
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(--akzent-hell);
 }
-
 .praxis-playbook .praxis-playbook-titel {
-  font: 700 1.25rem/1.3 var(--schrift-titel);
+font: 700 1.25rem/1.3 var(--schrift-titel);
 }
-
 .praxis-playbook-weiter a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 600;
+display: inline-flex;
+align-items: center;
+min-height: 44px;
+font-weight: 600;
 }
-
 .praxis-playbook .praxis-playbook-passend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: 0.5rem;
-  border-top: 1px solid var(--linie);
-  padding-top: 0.35rem;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+column-gap: 0.5rem;
+border-top: 1px solid var(--linie);
+padding-top: 0.35rem;
 }

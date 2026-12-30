@@ -20,9 +20,12 @@ let module = null;
 let halte = null; // läuft nur mit Bewegung; bei reduzierter Bewegung stehen die Halte im Fluss
 let fahrtAnker = null;
 
+// Das Breitbild brauchen nur breite Fenster (Bedingung wie BREIT_AB in breitbild.mjs), Handys laden es nicht.
+const holeBreitbild = () =>
+  window.matchMedia('(min-width: 64rem) and (min-aspect-ratio: 8/5)').matches ? import('./breitbild.mjs').catch(() => null) : null;
 const ladeModule = () =>
-  (module ??= Promise.all([import('./buehne.mjs'), import('./einblendungen.mjs'), import('./halte.mjs'), import('./finale.mjs')]).then(
-    ([buehne, einblendungen, halt, finale]) => ({ ...buehne, ...einblendungen, ...halt, ...finale }),
+  (module ??= Promise.all([import('./buehne.mjs'), import('./einblendungen.mjs'), import('./halte.mjs'), import('./finale.mjs'), holeBreitbild()]).then(
+    ([buehne, einblendungen, halt, finale, breitbild]) => ({ ...buehne, ...einblendungen, ...halt, ...finale, breitbild }),
   ));
 
 // Menü, Leistungs-Abschnitt und Zeile «Nächster Start»: Alle funktionieren ohne Skript (details, Endlage des Objekts, Satz
@@ -45,7 +48,7 @@ async function starte() {
   const m = await ladeModule();
   const reduziert = m.reduziertGewuenscht();
   const mitte = merkeMitte(); // unmittelbar vor dem Umschalten, im selben Durchlauf
-  m.starteBuehne(wurzel, { reduziert });
+  m.starteBuehne(wurzel, { reduziert, breitbild: m.breitbild });
   m.starteEinblendungen(document, { reduziert });
   fahrtAnker = m.fahrtAnker;
   if (!reduziert) halte = m.starteHalte({ anker: () => m.fahrtAnker(), gleitet: () => gleitfahrt.laeuft() });

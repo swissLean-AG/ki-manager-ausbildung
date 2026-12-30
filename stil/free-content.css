@@ -1,256 +1,232 @@
-/* Free Content: Übersicht der kostenlosen Unterlagen und Seite je Unterlage. Nur Klassen mit Präfix fc-. Farben aus
-   den Tokens der Grundgestaltung (hell als Standard, dunkel auf Wunsch); Textverweise in --akzent-hell für
-   ausreichenden Kontrast in beiden Modi. */
-
 .fc-haupt {
-  padding-top: clamp(1.5rem, 4vw, 3rem);
-  padding-bottom: clamp(2rem, 5vw, 4rem);
-  overflow-wrap: break-word;
+padding-top: clamp(1.5rem, 4vw, 3rem);
+padding-bottom: clamp(2rem, 5vw, 4rem);
+overflow-wrap: break-word;
 }
-
 .fc-haupt .stand {
-  margin: 0 0 1rem;
-  font-size: 0.875rem;
-  color: var(--text-leise);
+margin: 0 0 1rem;
+font-size: 0.875rem;
+color: var(--text-leise);
 }
-
 .fc-brotkrumen {
-  max-width: var(--breite);
-  margin: 0 auto 1.25rem;
-  padding: 0 var(--rand);
+max-width: var(--breite);
+margin: 0 auto 1.25rem;
+padding: 0 var(--rand);
 }
 .fc-brotkrumen a {
-  min-width: 44px;
-  justify-content: center;
+min-width: 44px;
+justify-content: center;
 }
-
 .fc-haupt a:not(.knopf) {
-  color: var(--akzent-hell);
-  text-underline-offset: 0.15em;
+color: var(--akzent-hell);
+text-underline-offset: 0.15em;
 }
 .fc-haupt a:not(.knopf):hover {
-  color: var(--text);
+color: var(--text);
 }
-
 .fc-h1 {
-  font-family: var(--schrift-titel);
-  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
-  line-height: 1.15;
-  margin: 0 0 0.75rem;
-  hyphens: manual;
+font-family: var(--schrift-titel);
+font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+line-height: 1.15;
+margin: 0 0 0.75rem;
+hyphens: manual;
 }
-
 .fc-einleitung {
-  max-width: 46rem;
+max-width: 46rem;
 }
-
 .fc-typ {
-  display: block;
-  font-family: var(--schrift-titel);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--akzent-hell);
-  margin: 0 0 0.5rem;
+display: block;
+font-family: var(--schrift-titel);
+font-size: 0.8125rem;
+font-weight: 700;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: var(--akzent-hell);
+margin: 0 0 0.5rem;
 }
-
 .fc-bereich h2,
 .fc-aufruf h2 {
-  font-family: var(--schrift-titel);
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem);
-  line-height: 1.25;
-  margin: 2.25rem 0 0.75rem;
+font-family: var(--schrift-titel);
+font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem);
+line-height: 1.25;
+margin: 2.25rem 0 0.75rem;
 }
 .fc-bereich p {
-  line-height: 1.65;
-  margin: 0 0 1rem;
-  max-width: 46rem;
+line-height: 1.65;
+margin: 0 0 1rem;
+max-width: 46rem;
 }
-
 .fc-aufruf,
 .fc-bereich,
 .fc-kopf {
-  margin-top: 2rem;
+margin-top: 2rem;
 }
-
-/* Übersicht: Kacheln mit Cover, Typ, Titel, Kurztext, Seitenzahl und dem Knopf «Herunterladen». Ein Link je Kachel, der
-   Knopf; sein Pseudoelement deckt die ganze Kachel ab (ganz klickbar, kein Link im Link). Mobile First: Handy
-   untereinander, das Cover über dem Text; ab 36rem steht das Cover links neben dem Text; ab 64rem (Desktop) stehen zwei
-   Unterlagen nebeneinander. Farben nur aus den Variablen der Grundgestaltung, also in Hell und Dunkel gleich gebaut. */
 .fc-liste {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: minmax(0, 1fr);
+list-style: none;
+margin: 0;
+padding: 0;
+display: grid;
+gap: 1.25rem;
+grid-template-columns: minmax(0, 1fr);
 }
 .fc-kachel {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: stretch;
-  padding: 1.25rem;
-  background: var(--kachel-flaeche);
-  border: 1px solid var(--kachel-rand);
-  border-radius: var(--kachel-radius);
-  box-shadow: var(--lichtkante), var(--hebung-1);
-  color: var(--text);
-  transform: translateY(var(--y, 0));
-  transition: transform 0.3s var(--kurve), box-shadow 0.3s var(--kurve), border-color 0.3s var(--kurve);
+position: relative;
+display: grid;
+grid-template-columns: minmax(0, 1fr);
+gap: 1.25rem;
+align-items: stretch;
+padding: 1.25rem;
+background: var(--kachel-flaeche);
+border: 1px solid var(--kachel-rand);
+border-radius: var(--kachel-radius);
+box-shadow: var(--lichtkante), var(--hebung-1);
+color: var(--text);
+transform: translateY(var(--y, 0));
+transition: transform 0.3s var(--kurve), box-shadow 0.3s var(--kurve), border-color 0.3s var(--kurve);
 }
 .fc-kachel:hover,
 .fc-kachel:focus-within {
-  border-color: var(--karte-hover-rand);
-  box-shadow: var(--karte-tiefe-hoch);
+border-color: var(--karte-hover-rand);
+box-shadow: var(--karte-tiefe-hoch);
 }
 .fc-kachel:focus-within {
-  --y: -4px;
+--y: -4px;
 }
 @media (hover: hover) {
-  .fc-kachel:hover {
-    --y: -4px;
-  }
+.fc-kachel:hover {
+--y: -4px;
+}
 }
 @media (prefers-reduced-motion: reduce) {
-  .fc-kachel {
-    --y: 0 !important;
-  }
+.fc-kachel {
+--y: 0 !important;
+}
 }
 .fc-kachel-bild {
-  display: block;
-  align-self: center;
-  width: min(100%, 9.5rem);
+display: block;
+align-self: center;
+width: min(100%, 9.5rem);
 }
 .fc-kachel-bild img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 0.25rem;
-  box-shadow: 0 0.5rem 1.5rem var(--schatten-weich);
+display: block;
+width: 100%;
+height: auto;
+border-radius: 0.25rem;
+box-shadow: 0 0.5rem 1.5rem var(--schatten-weich);
 }
 .fc-kachel-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
-  min-width: 0;
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+gap: 0.5rem;
+min-width: 0;
 }
 .fc-kachel-text > * {
-  margin: 0;
+margin: 0;
 }
 .fc-kachel-titel {
-  font-family: var(--schrift-titel);
-  font-size: 1.2rem;
-  line-height: 1.3;
+font-family: var(--schrift-titel);
+font-size: 1.2rem;
+line-height: 1.3;
 }
 .fc-kachel-kurz {
-  display: block;
-  line-height: 1.5;
+display: block;
+line-height: 1.5;
 }
 .fc-seiten {
-  display: block;
-  color: var(--text-leise);
-  font-size: 0.9rem;
+display: block;
+color: var(--text-leise);
+font-size: 0.9rem;
 }
 .fc-kachel-text .fc-seiten {
-  margin-bottom: 0.5rem;
+margin-bottom: 0.5rem;
 }
-/* Typ und Titel stehen oben, der Knopf unten: bei zwei Kacheln nebeneinander sitzen die Knöpfe auf gleicher Höhe. */
 .fc-kachel-knopf {
-  align-self: stretch;
-  margin-top: auto;
+align-self: stretch;
+margin-top: auto;
 }
 .fc-kachel-knopf::after {
-  content: '';
-  position: absolute;
-  inset: 0;
+content: '';
+position: absolute;
+inset: 0;
 }
-
 .fc-nutzen {
-  margin: 0 0 0.75rem;
-  padding-left: 1.2rem;
-  line-height: 1.5;
+margin: 0 0 0.75rem;
+padding-left: 1.2rem;
+line-height: 1.5;
 }
 .fc-nutzen li + li {
-  margin-top: 0.3rem;
+margin-top: 0.3rem;
 }
-
 @media (min-width: 36rem) {
-  .fc-kachel {
-    grid-template-columns: minmax(6.5rem, 10rem) minmax(0, 1fr);
-    gap: 1.25rem 1.5rem;
-  }
-  .fc-kachel-bild {
-    width: 100%;
-  }
-  .fc-kachel-knopf {
-    align-self: flex-start;
-  }
+.fc-kachel {
+grid-template-columns: minmax(6.5rem, 10rem) minmax(0, 1fr);
+gap: 1.25rem 1.5rem;
+}
+.fc-kachel-bild {
+width: 100%;
+}
+.fc-kachel-knopf {
+align-self: flex-start;
+}
 }
 @media (min-width: 64rem) {
-  .fc-liste {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.fc-liste {
+grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-
-/* Seite je Unterlage: Text und Knopf links, Cover rechts; schmal untereinander. */
+}
 .fc-raster {
-  display: grid;
-  gap: 1.5rem 3rem;
-  align-items: start;
+display: grid;
+gap: 1.5rem 3rem;
+align-items: start;
 }
 @media (min-width: 48rem) {
-  .fc-raster {
-    grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem);
-  }
+.fc-raster {
+grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem);
+}
 }
 .fc-cover {
-  margin: 0;
+margin: 0;
 }
 .fc-cover img {
-  display: block;
-  width: 100%;
-  max-width: 22rem;
-  height: auto;
-  border-radius: 0.375rem;
-  box-shadow: 0 1rem 2.5rem var(--schatten-weich);
+display: block;
+width: 100%;
+max-width: 22rem;
+height: auto;
+border-radius: 0.375rem;
+box-shadow: 0 1rem 2.5rem var(--schatten-weich);
 }
 .fc-bildnachweis {
-  margin-top: 0.5rem;
-  font-size: 0.8125rem;
-  color: var(--text-leise);
+margin-top: 0.5rem;
+font-size: 0.8125rem;
+color: var(--text-leise);
 }
 .fc-raster .fc-nutzen {
-  font-size: 1.05rem;
+font-size: 1.05rem;
 }
 .fc-knopf-zeile {
-  margin: 1.5rem 0 0.75rem;
+margin: 1.5rem 0 0.75rem;
 }
 .fc-hinweis {
-  margin: 0 0 1rem;
+margin: 0 0 1rem;
 }
-
-/* Übersicht: Text je Unterlage unter den Kacheln; Unterlagen-Seite: Verweise auf die übrigen Unterlagen. */
 .fc-wahl h3 {
-  font-family: var(--schrift-titel);
-  font-size: 1.15rem;
-  line-height: 1.3;
-  margin: 1.75rem 0 0.5rem;
+font-family: var(--schrift-titel);
+font-size: 1.15rem;
+line-height: 1.3;
+margin: 1.75rem 0 0.5rem;
 }
 .fc-bereich .fc-weiter {
-  margin: 0;
+margin: 0;
 }
 .fc-weiter a,
 .fc-weitere-liste a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+display: inline-flex;
+align-items: center;
+min-height: 44px;
 }
 .fc-weitere-liste {
-  margin: 0;
-  padding-left: 1.2rem;
-  line-height: 1.5;
+margin: 0;
+padding-left: 1.2rem;
+line-height: 1.5;
 }
