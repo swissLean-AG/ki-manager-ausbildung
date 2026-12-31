@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com/gtag/js https://www.googletagmanager.com/gtag/destination https://www.googleadservices.com https://www.google.com https://www.clarity.ms/tag/ztt1qiy1zw https://scripts.clarity.ms; style-src 'self'; img-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch https://pagead2.googlesyndication.com https://*.analytics.google.com; font-src 'self'; media-src 'self'; connect-src https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.ch https://pagead2.googlesyndication.com https://ad.doubleclick.net https://*.clarity.ms https://*.analytics.google.com; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; child-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#CC3300">
+<title>Prompt Engineering einfach erklärt: warum Kontext zählt</title>
+<meta name="description" content="Was Prompt Engineering ist, einfach erklärt: vier Bausteine einer guten Arbeitsanweisung an die KI und warum Kontext im Schweizer KMU mehr zählt als Tricks.">
+<link rel="canonical" href="https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/">
+<link rel="alternate" type="application/rss+xml" title="Praxis" href="/praxis/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="KI-Manager-Ausbildung">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Prompt Engineering einfach erklärt: warum Kontext zählt">
+<meta property="og:description" content="Was Prompt Engineering ist, einfach erklärt: vier Bausteine einer guten Arbeitsanweisung an die KI und warum Kontext im Schweizer KMU mehr zählt als Tricks.">
+<meta property="og:url" content="https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/">
+<meta property="og:image" content="https://ki-manager-ausbildung.ch/bilder/praxis/prompt-engineering-einfach-erklaert-og-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ein Steinblock auf Böcken in einer Werkstatt, in einer schmalen Fuge leuchtet ein Glühfaden bis zu einer flachen Stahlschiene, eine zweite Fuge bleibt leer, mit dem Logo der swissLean AG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/schrift/montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/schrift/sourcesans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stil/basis.css">
+<link rel="stylesheet" href="/stil/leistungen.css">
+<link rel="stylesheet" href="/stil/praxis.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ki-manager-ausbildung.ch/#organisation",
+      "name": "swissLean AG",
+      "url": "https://swiss-lean.ch/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ki-manager-ausbildung.ch/bilder/swisslean-logo.png",
+        "width": 608,
+        "height": 162,
+        "creator": {
+          "@type": "Organization",
+          "@id": "https://ki-manager-ausbildung.ch/#organisation",
+          "name": "swissLean AG"
+        },
+        "copyrightNotice": "© swissLean AG",
+        "license": "https://ki-manager-ausbildung.ch/impressum/#bildrechte",
+        "acquireLicensePage": "https://ki-manager-ausbildung.ch/impressum/#bildrechte"
+      },
+      "email": "stefan.bischof@swiss-lean.ch",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Infogespräch und Kontakt",
+        "email": "stefan.bischof@swiss-lean.ch",
+        "availableLanguage": "de",
+        "areaServed": "CH"
+      },
+      "vatID": "CHE-327.394.130 MWST",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "UID",
+        "value": "CHE-327.394.130"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/swisslean",
+        "https://www.facebook.com/swisslean",
+        "https://www.youtube.com/@swisslean",
+        "https://www.instagram.com/swisslean/"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Churerstrasse 88",
+        "postalCode": "8808",
+        "addressLocality": "Pfäffikon SZ",
+        "addressCountry": "CH"
+      },
+      "memberOf": {
+        "@type": "Organization",
+        "name": "swissAI Association",
+        "url": "https://www.swissai.ch/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#seite",
+      "url": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/",
+      "name": "Prompt Engineering einfach erklärt: warum Kontext zählt",
+      "description": "Was Prompt Engineering ist, einfach erklärt: vier Bausteine einer guten Arbeitsanweisung an die KI und warum Kontext im Schweizer KMU mehr zählt als Tricks.",
+      "inLanguage": "de-CH",
+      "dateModified": "2026-12-31",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://ki-manager-ausbildung.ch/#organisation",
+        "name": "swissLean AG"
+      },
+      "mainEntity": {
+        "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#artikel"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#artikel",
+      "headline": "Prompt Engineering einfach erklärt: warum Kontext zählt",
+      "description": "Was Prompt Engineering ist, einfach erklärt: vier Bausteine einer guten Arbeitsanweisung an die KI und warum Kontext im Schweizer KMU mehr zählt als Tricks.",
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://ki-manager-ausbildung.ch/bilder/praxis/prompt-engineering-einfach-erklaert-1600.webp",
+          "contentUrl": "https://ki-manager-ausbildung.ch/bilder/praxis/prompt-engineering-einfach-erklaert-1600.webp",
+          "width": 1600,
+          "height": 900,
+          "creditText": "KI-generiert",
+          "creator": {
+            "@type": "Organization",
+            "@id": "https://ki-manager-ausbildung.ch/#organisation",
+            "name": "swissLean AG"
+          },
+          "license": "https://ki-manager-ausbildung.ch/impressum/#bildrechte",
+          "acquireLicensePage": "https://ki-manager-ausbildung.ch/impressum/#bildrechte",
+          "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://ki-manager-ausbildung.ch/bilder/praxis/prompt-engineering-einfach-erklaert-1x1-1200.webp",
+          "contentUrl": "https://ki-manager-ausbildung.ch/bilder/praxis/prompt-engineering-einfach-erklaert-1x1-1200.webp",
+          "width": 1200,
+          "height": 1200,
+          "creditText": "KI-generiert",
+          "creator": {
+            "@type": "Organization",
+            "@id": "https://ki-manager-ausbildung.ch/#organisation",
+            "name": "swissLean AG"
+          },
+          "license": "https://ki-manager-ausbildung.ch/impressum/#bildrechte",
+          "acquireLicensePage": "https://ki-manager-ausbildung.ch/impressum/#bildrechte",
+          "digitalSourceType": "https://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
+        }
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://ki-manager-ausbildung.ch/#stefan-bischof",
+        "name": "Stefan Bischof",
+        "url": "https://ki-manager-ausbildung.ch/ueber/stefan-bischof/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://ki-manager-ausbildung.ch/#organisation",
+        "name": "swissLean AG"
+      },
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "inLanguage": "de-CH",
+      "mainEntityOfPage": {
+        "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#seite"
+      },
+      "isPartOf": {
+        "@id": "https://ki-manager-ausbildung.ch/praxis/#blog"
+      },
+      "articleSection": "Tipps",
+      "wordCount": 2574
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://ki-manager-ausbildung.ch/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Praxis",
+          "item": "https://ki-manager-ausbildung.ch/praxis/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tipps",
+          "item": "https://ki-manager-ausbildung.ch/praxis/tipps/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Prompt Engineering einfach erklärt: warum Kontext zählt",
+          "item": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#fragen",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was heisst Prompt Engineering auf Deutsch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Microsoft übersetzt Prompt mit Eingabeaufforderung, Engineering steht für das gezielte Bauen dieser Anweisung. Im Betrieb reicht das Wort Arbeitsanweisung an die KI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Brauche ich für gute Prompts Programmierkenntnisse?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Eine Arbeitsanweisung schreibst du in normaler Sprache, wie eine Mail an eine neue Mitarbeiterin. Was zählt, ist dein Wissen über den Ablauf, den Fall und das gewünschte Ergebnis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist der Unterschied zwischen Prompt Engineering und Retrieval Augmented Generation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Beim Prompt formulierst du die Anweisung selbst. Bei Retrieval Augmented Generation holt das System vor der Antwort passende Stellen aus abgelegten Dokumenten und legt sie dem Modell in den Kontext. Das eine ist Handwerk an der Anweisung, das andere ein Baustein eines Systems, das die Dokumente deines Betriebs kennt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie schreibe ich gute Prompts für Microsoft 365 Copilot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mit den vier Bausteinen Auftrag, Kontext, Beispiel und Prüfkriterium. Microsoft selbst empfiehlt für Copilot vier Elemente: Ziel, Kontext, Quelle und Erwartungen. Ziel und Erwartungen gehören zum Auftrag, die Quelle liefert Beispiel und Unterlagen; das Prüfkriterium ergänzt du selbst. Je nach Konto greift Copilot als Quelle auch auf Arbeitsmails, Chats und Dateien zu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich Prompting kostenlos lernen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, die Grundlagen stehen in den frei zugänglichen Leitfäden von OpenAI, Anthropic und Microsoft. Übe damit an einer eigenen Aufgabe, etwa einer Sitzungsnotiz ohne Namen, und prüfe jedes Ergebnis gegen das Original. Was dir kein Leitfaden gibt, ist der Kontext deines Betriebs; den legst du selbst an."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#begriffe",
+      "name": "Begriffe kurz erklärt: Prompt Engineering einfach erklärt: warum Kontext zählt",
+      "inLanguage": "de-CH",
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "name": "Prompt",
+          "description": "Die Eingabe an eine KI, bei Microsoft auf Deutsch Eingabeaufforderung: eine Anweisung oder Frage, mit der du dem Assistenten sagst, was du willst. Im Betrieb reicht das Wort Arbeitsanweisung.",
+          "inDefinedTermSet": {
+            "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#begriffe"
+          }
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Prompt Engineering",
+          "description": "Das Handwerk, eine Arbeitsanweisung so zu bauen, dass das Ergebnis brauchbar und prüfbar wird. OpenAI beschreibt es als das Schreiben wirksamer Anweisungen an ein Modell.",
+          "inDefinedTermSet": {
+            "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#begriffe"
+          }
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Systemanweisung",
+          "description": "Eine Anweisung, die vor jedem Gespräch gilt und Rolle, Regeln und Ton festlegt. Bei OpenAI heisst sie Entwicklernachricht und hat Vorrang vor der Eingabe der Nutzerin.",
+          "inDefinedTermSet": {
+            "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#begriffe"
+          }
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Kontext",
+          "description": "Alles, was das Modell im Moment der Antwort vor sich hat: deine Anweisung, angehängte Unterlagen, Beispiele, Regeln und die bisherigen Antworten im Gespräch.",
+          "inDefinedTermSet": {
+            "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#begriffe"
+          }
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Kontextfenster",
+          "description": "Die Menge an Text, die ein Modell gleichzeitig lesen und berücksichtigen kann, eine Art Arbeitsgedächtnis. Je voller es ist, desto schlechter findet das Modell einzelne Angaben darin wieder.",
+          "inDefinedTermSet": {
+            "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#begriffe"
+          }
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Context Engineering",
+          "description": "Die Pflege des gesamten Kontexts statt nur der Anweisung: Welche Angaben soll das Modell bei dieser Aufgabe sehen, und welche nicht? Ziel ist laut Anthropic die kleinste Menge an aussagekräftigen Angaben.",
+          "inDefinedTermSet": {
+            "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#begriffe"
+          }
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Beispiel im Prompt (Few-Shot)",
+          "description": "Ein oder mehrere gelungene Muster in der Anweisung, an denen sich das Modell orientiert, etwa eine frühere Offerte. OpenAI empfiehlt einige Eingabe-Ausgabe-Paare, um das Modell ohne Fine-Tuning zu steuern.",
+          "inDefinedTermSet": {
+            "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#begriffe"
+          }
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Prüfkriterium",
+          "description": "Die Frage, woran du vor der Weitergabe erkennst, dass ein Ergebnis stimmt: gegen welche Quelle, in welcher Form, mit welchen Pflichtangaben. Anthropic rät, Erfolgskriterien festzulegen, bevor an der Anweisung gefeilt wird.",
+          "inDefinedTermSet": {
+            "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#begriffe"
+          }
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Halluzination",
+          "description": "Eine Angabe, die das Modell erfindet, weil es aus Mustern schreibt und kein Wissensspeicher ist. BACS und EDÖB raten deshalb, KI-Ergebnisse kritisch zu prüfen.",
+          "inDefinedTermSet": {
+            "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#begriffe"
+          }
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Token",
+          "description": "Die kleinste Einheit, in der ein Modell Text verarbeitet: ein Wort, ein Wortteil oder ein Zeichen. Auch das Kontextfenster wird in Token gemessen.",
+          "inDefinedTermSet": {
+            "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#begriffe"
+          }
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Retrieval Augmented Generation",
+          "description": "Ein Verfahren, bei dem das System vor der Antwort passende Stellen aus abgelegten Dokumenten holt und dem Modell in den Kontext legt. So nutzt es Wissen, das nicht in seinem Training steckt.",
+          "inDefinedTermSet": {
+            "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#begriffe"
+          }
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Fine-Tuning",
+          "description": "Das Weitertrainieren eines fertigen Modells mit zusätzlichen Daten, damit es Muster oder Stil daraus übernimmt. Das ist Sache der Anbieter oder spezialisierter Dienstleister; im Büroalltag eines KMU kommt es kaum vor.",
+          "inDefinedTermSet": {
+            "@id": "https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/#begriffe"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="module" src="/skript/rahmen.mjs"></script>
+<script type="module" src="/skript/menue.mjs"></script>
+</head>
+<body class="seite-praxis seite-praxis-artikel">
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <a class="marke" href="/"><picture class="marke-logo"><source media="(max-width: 30em)" srcset="/bilder/marke/swisslean-bildmarke-schwarz-24.webp 1x, /bilder/marke/swisslean-bildmarke-schwarz-48.webp 2x, /bilder/marke/swisslean-bildmarke-schwarz-72.webp 3x" width="24" height="28"><img src="/bilder/marke/swisslean-logo-schwarz-137.webp" srcset="/bilder/marke/swisslean-logo-schwarz-137.webp 1x, /bilder/marke/swisslean-logo-schwarz-274.webp 2x, /bilder/marke/swisslean-logo-schwarz-411.webp 3x" width="137" height="28" alt="swissLean" decoding="async"></picture><span class="marke-text">KI-Manager-<span>Ausbildung</span></span></a>
+  <nav class="menue" aria-label="Hauptmenü">
+    <details class="menue-klapp">
+      <summary class="menue-knopf"><span class="menue-symbol" aria-hidden="true"></span><span class="menue-text">Menü</span></summary>
+      <ul class="menue-liste">
+        <li><a class="menue-link" href="/ausbildung/">Ausbildung</a></li>
+        <li class="menue-unter-platz">
+          <details class="menue-unter">
+            <summary class="menue-link">Leistungen</summary>
+            <div class="menue-panel">
+              <ul class="menue-leistungen">
+            <li><a href="/leistungen/prozessanalyse/"><img src="/bilder/leistungen/prozessanalyse-480.avif" width="480" height="270" alt="" loading="lazy" decoding="async"><span>Prozessanalyse</span></a></li>
+            <li><a href="/leistungen/lean-management/"><img src="/bilder/leistungen/lean-management-480.avif" width="480" height="270" alt="" loading="lazy" decoding="async"><span>Lean Management</span></a></li>
+            <li><a href="/leistungen/automatisierung/"><img src="/bilder/leistungen/automatisierung-480.avif" width="480" height="270" alt="" loading="lazy" decoding="async"><span>Automatisierung</span></a></li>
+            <li><a href="/ausbildung/"><img src="/bilder/leistungen/ki-ausbildung-480.avif" width="480" height="270" alt="" loading="lazy" decoding="async"><span>KI-Ausbildung</span></a></li>
+            <li><a href="/leistungen/ki-implementierung/"><img src="/bilder/leistungen/ki-implementierung-480.avif" width="480" height="270" alt="" loading="lazy" decoding="async"><span>KI-Implementierung</span></a></li>
+            <li><a href="/leistungen/ki-betriebssystem/"><img src="/bilder/leistungen/ki-betriebssystem-480.avif" width="480" height="270" alt="" loading="lazy" decoding="async"><span>KI-Betriebssystem</span></a></li>
+            <li><a href="/leistungen/digitale-transformation/"><img src="/bilder/leistungen/digitale-transformation-480.avif" width="480" height="270" alt="" loading="lazy" decoding="async"><span>Digitale Transformation</span></a></li>
+            <li><a href="/leistungen/strategische-beratung/"><img src="/bilder/leistungen/strategische-beratung-480.avif" width="480" height="270" alt="" loading="lazy" decoding="async"><span>Strategische Beratung</span></a></li>
+              </ul>
+              <a class="menue-alle" href="/leistungen/">Alle Leistungen im Überblick</a>
+            </div>
+          </details>
+        </li>
+        <li><a class="menue-link aktiv" href="/praxis/">Praxis</a></li>
+        <li><a class="menue-link" href="/free-content/">Kostenlos</a></li>
+        <li><a class="menue-link" href="/fragen/">Fragen</a></li>
+        <li class="menue-buchen-handy"><a class="knopf" href="https://anmeldung.ki-manager-ausbildung.ch/">Jetzt anmelden</a></li>
+      </ul>
+    </details>
+  </nav>
+  <a class="knopf knopf-klein menue-buchen" href="https://anmeldung.ki-manager-ausbildung.ch/">Jetzt anmelden</a>
+</header>
+
+<main id="inhalt" class="praxis-haupt">
+  <nav class="brotkrumen praxis-brotkrumen" aria-label="Brotkrumen" data-fingerabdruck="aus">
+    <ol>
+      <li><a href="/">Startseite</a></li>
+      <li><a href="/praxis/">Praxis</a></li>
+      <li><a href="/praxis/tipps/">Tipps</a></li>
+      <li><span aria-current="page">Prompt Engineering einfach erklärt: warum Kontext zählt</span></li>
+    </ol>
+  </nav>
+  <article class="praxis-artikel">
+    <div class="rahmen rahmen-schmal">
+      <h1 class="praxis-h1">Prompt Engineering: vier Bausteine, eine Grenze und der Schritt zum Kontext</h1>
+      <p class="praxis-meta" data-fingerabdruck="aus"><a href="/praxis/tipps/">Tipps</a> · Veröffentlicht am <time datetime="2026-12-31">31.12.2026</time> · Lesezeit 13 Minuten</p>
+      <p class="praxis-gespraech" data-fingerabdruck="aus"><a href="https://bookings.cloud.microsoft/book/Grobanalyse@swiss-lean.ch/s/bb764048-fe34-4ce4-ada8-b9b99915b2b5/" target="_blank" rel="noopener noreferrer" aria-describedby="hinweis-neuer-tab"><svg class="praxis-gespraech-zeichen" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5h11v9H3z M14 10.5l6-3.5v10l-6-3.5"/></svg>Infogespräch per Teams</a></p>
+      <p class="stand">Stand: <time datetime="2026-12-31">31.12.2026</time></p>
+      <figure class="praxis-titelbild">
+        <picture>
+          <source type="image/avif" srcset="/bilder/praxis/prompt-engineering-einfach-erklaert-480.avif 480w, /bilder/praxis/prompt-engineering-einfach-erklaert-800.avif 800w, /bilder/praxis/prompt-engineering-einfach-erklaert-1200.avif 1200w, /bilder/praxis/prompt-engineering-einfach-erklaert-1600.avif 1600w" sizes="(min-width: 50rem) 46rem, 100vw">
+          <img src="/bilder/praxis/prompt-engineering-einfach-erklaert-1200.webp" srcset="/bilder/praxis/prompt-engineering-einfach-erklaert-480.webp 480w, /bilder/praxis/prompt-engineering-einfach-erklaert-800.webp 800w, /bilder/praxis/prompt-engineering-einfach-erklaert-1200.webp 1200w, /bilder/praxis/prompt-engineering-einfach-erklaert-1600.webp 1600w" sizes="(min-width: 50rem) 46rem, 100vw" width="1600" height="900" alt="Ein Steinblock auf Böcken in einer Werkstatt, in einer schmalen Fuge leuchtet ein Glühfaden bis zu einer flachen Stahlschiene, eine zweite Fuge bleibt leer" fetchpriority="high" decoding="async">
+        </picture>
+        <figcaption class="praxis-bildnachweis">Bild: KI-generiert</figcaption>
+      </figure>
+      <p class="antwort praxis-antwort">Prompt Engineering ist das Formulieren von Arbeitsanweisungen an eine KI; im Büroalltag Schweizer KMU lässt es sich, Stand Dezember 2026, auf vier Bausteine bringen: Auftrag, Kontext, Beispiel, Prüfkriterium. Ab einem gewissen Punkt begrenzt nicht mehr die Formulierung die Qualität, sondern das, was die KI über deinen Betrieb nicht weiss. Mit den vier Bausteinen wird ein Ergebnis nach unserer Erfahrung brauchbar und vor der Weitergabe prüfbar.</p>
+      <section class="praxis-blick" aria-labelledby="praxis-blick-titel">
+        <h2 id="praxis-blick-titel">Auf einen Blick</h2>
+        <ul>
+        <li>Microsoft beschreibt Prompts als Anweisungen oder Fragen, mit denen du einem KI-Assistenten sagst, was du willst; im Betrieb passt das Wort Arbeitsanweisung.</li>
+        <li>Vier Bausteine: Auftrag, Kontext, Beispiel, Prüfkriterium. Microsoft nennt für Copilot Ziel, Kontext, Quelle, Erwartungen und rät daneben, Antworten zu prüfen.</li>
+        <li>Context Engineering meint laut Anthropic die Pflege aller Angaben, die das Modell bei der Arbeit vor sich hat, nicht nur der Anweisung.</li>
+        <li>Je voller das Kontextfenster, desto schlechter findet das Modell einzelne Angaben wieder; Kontext ist laut Anthropic eine knappe Ressource.</li>
+        <li>BACS und EDÖB raten seit Oktober 2026, vor jeder Eingabe auf Personendaten, Kundendaten und Geschäftsgeheimnisse zu prüfen und sie zu anonymisieren.</li>
+        <li>Das Datenschutzgesetz gilt laut EDÖB direkt für KI-gestützte Datenbearbeitungen, weil es technologieneutral formuliert ist.</li>
+        </ul>
+      </section>
+      <div class="praxis-hauptteil">
+      <section class="praxis-abschnitt" aria-labelledby="praxis-abschnitt-1">
+        <h2 id="praxis-abschnitt-1">Was ist Prompt Engineering, einfach erklärt?</h2>
+        <p>Prompt Engineering heisst, einer KI eine Anweisung so zu geben, dass ein brauchbares und prüfbares Ergebnis herauskommt. Prompt übersetzen wir im Betrieb mit Arbeitsanweisung; Engineering klingt nach Technik, gemeint ist Handwerk.</p>
+        <p>OpenAI nennt es das Schreiben wirksamer Anweisungen an ein Modell. Microsoft beschreibt Prompts für Copilot als Anweisungen oder Fragen, mit denen du sagst, was du willst. Die Antwort einer KI ist so gut wie die Anweisung und das Wissen, das sie dabei vor sich hat.</p>
+        <p>Ein typischer Mittwochmorgen im Büro eines Handwerksbetriebs. Die Inhaberin tippt in den Chat: Schreib eine Offerte für eine Küche. Zurück kommt ein glatter Text. Er passt zu jedem Betrieb der Schweiz, nur nicht zu ihrem. Was die KI über ihren Betrieb wissen müsste, steht nirgends in der Anweisung.</p>
+        <p>Wer KI bisher wie eine bessere Suchmaschine nutzt, hat den ersten Schritt gemacht; wer schon täglich Texte damit schreibt, auch den zweiten. Der nächste heisst: der KI einen Auftrag geben wie einer neuen Mitarbeiterin am ersten Tag. Was soll entstehen, wofür, woran soll sie sich halten, und woran prüfst du es? Diese vier Fragen sind die vier Bausteine.</p>
+      </section>
+      <div class="beobachtung praxis-beobachtung"><p>Warum muss ich der KI jede Mail neu erklären, und wie lernt sie, ob wir duzen oder siezen? In der KI-Manager-Ausbildung landet diese Frage mehrfach bei uns, im Support und in den Sessions. Nach unserem Eindruck geht es dabei um einen festen Ort für die Regeln des Hauses.</p></div>
+      <section class="praxis-abschnitt" aria-labelledby="praxis-abschnitt-2">
+        <h2 id="praxis-abschnitt-2">Wie schreibe ich klare Prompts für die Arbeit?</h2>
+        <p>Mit vier Bausteinen, die in jede Anweisung gehören. Der Auftrag sagt, was genau entstehen soll, in welcher Form und Länge. Der Kontext sagt, wofür es ist, für wen, und was die KI über den Fall noch nicht weiss. Das Beispiel ist ein gelungenes Stück aus deinem eigenen Unternehmen, an dem sich die KI orientiert. Das Prüfkriterium sagt, woran du vor der Weitergabe erkennst, dass das Ergebnis stimmt.</p>
+        <p>Die Hersteller nennen ähnliche Bausteine. Microsoft empfiehlt für Copilot Ziel, Kontext, Quelle und Erwartungen. OpenAI rät zu ausdrücklichen Anweisungen und zu einigen Beispielpaaren, damit das Modell die gewünschte Form trifft. Anthropic setzt noch davor an: erst die Erfolgskriterien und ein Weg, sie zu prüfen, dann das Feilen an der Anweisung.</p>
+        <p>Ein Beispiel ohne Namen. Vorher: Fass diese Sitzungsnotiz zusammen. Nachher: Fass die angehängte Sitzungsnotiz für das Team zusammen, höchstens acht Zeilen, zuerst die Entscheide, dann die offenen Punkte mit Zuständigkeit und Termin. Halte dich an die Form des angehängten Protokolls vom letzten Monat. Schreib in Schweizer Schreibweise mit ss, nüchtern, ohne Floskeln. Nenne am Schluss, welche Stellen in der Notiz unklar waren. Das ist die ganze Anweisung: vier Sätze statt einem, und alle vier Bausteine sind drin.</p>
+        <p>Der vierte Baustein fehlt aus unserer Erfahrung oft. Ohne Prüfkriterium liest du die Antwort und findest sie plausibel. Mit Prüfkriterium liest du sie gegen etwas: gegen die Notiz, gegen die Preisliste, gegen die letzte Offerte. Das Bundesamt für Cybersicherheit (BACS) und die Datenschutzbehörde des Bundes (EDÖB) raten dazu, Ergebnisse generativer KI kritisch zu prüfen. Sprachmodelle schreiben aus Mustern und können dabei erfinden.</p>
+      </section>
+      <div class="praxis-tabelle" role="region" aria-labelledby="praxis-tabelle-1-titel" tabindex="0">
+        <table>
+          <caption id="praxis-tabelle-1-titel">Vier Bausteine einer Arbeitsanweisung an die KI</caption>
+          <thead>
+            <tr><th scope="col">Baustein</th><th scope="col">Frage dahinter</th><th scope="col">Typischer Fehler im Büro</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Auftrag</th><td>Was genau soll entstehen, in welcher Form und Länge?</td><td>Ein einzelnes Wort wie Offerte oder Zusammenfassung, ohne Form, Länge und Empfänger</td></tr>
+            <tr><th scope="row">Kontext</th><td>Wofür ist es, für wen, und was weiss die KI über den Fall noch nicht?</td><td>Der Fall steckt im Kopf der Person; die KI bekommt nur den Auftrag und rät den Rest</td></tr>
+            <tr><th scope="row">Beispiel</th><td>Woran soll sich die KI orientieren?</td><td>Kein eigenes Muster angehängt, also kommt der Durchschnitt des Internets zurück</td></tr>
+            <tr><th scope="row">Prüfkriterium</th><td>Woran erkenne ich vor der Weitergabe, dass es stimmt?</td><td>Die Antwort klingt plausibel und geht ungeprüft an den Kunden</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="praxis-playbook" data-fingerabdruck="aus">
+        <p class="praxis-playbook-dach">Kostenlos als PDF</p>
+        <p class="praxis-playbook-titel">KI-Agenten-Playbook</p>
+        <p>Bau dir deinen ersten KI-Agenten und gib Routinearbeit ab. Egal wo du stehst, egal mit welchem Werkzeug.</p>
+        <p class="praxis-playbook-weiter"><a href="/free-content/ki-agenten-playbook/">Zum KI-Agenten-Playbook</a></p>
+      </div>
+      <section class="praxis-abschnitt" aria-labelledby="praxis-abschnitt-3">
+        <h2 id="praxis-abschnitt-3">Warum werden die Antworten trotz <span class="ganz">Prompt-Liste</span> nicht besser?</h2>
+        <p>Weil eine fertige Liste den Kontext deines Unternehmens nicht enthält. Solche Listen gibt es für jede Aufgabe, und falsch sind sie selten. Sie liefern den ersten Baustein, manchmal den vierten. Der zweite und der dritte fehlen: dein Fall und dein Muster.</p>
+        <p>Nach unserer Erfahrung werden die Entwürfe erst brauchbar, wenn ein echtes Beispiel aus dem eigenen Betrieb in der Anweisung steckt. Dazu kommen die Schreibregeln des Hauses: Anrede, Tonfall, Pflichtangaben.</p>
+        <p>Ein guter Prompt holt heraus, was die KI weiss; was sie über deinen Betrieb nicht weiss, ersetzt keine Formulierung. Ab diesem Punkt bringt jede weitere Variante der Anweisung weniger als eine Seite mit deinen Regeln und einem Muster.</p>
+      </section>
+      <section class="praxis-abschnitt" aria-labelledby="praxis-abschnitt-4">
+        <h2 id="praxis-abschnitt-4">Prompt Engineering oder Context Engineering: was ist der Unterschied?</h2>
+        <p>Prompt Engineering formt die Anweisung. Context Engineering kümmert sich um alles, was das Modell bei der Arbeit vor sich hat. Anthropic beschreibt den Kontext als die Gesamtheit der Angaben, die das Modell im Moment der Antwort sieht. Context Engineering pflegt diese Angaben: die kleinste Menge, die das gewünschte Ergebnis am wahrscheinlichsten macht. Die Anweisung ist nur noch ein Teil davon. Dazu kommen abgelegtes Wissen, Beispiele, Regeln und Ergebnisse früherer Schritte.</p>
+        <p>Mehr Kontext ist dabei nicht automatisch besser. Je voller das Kontextfenster, desto schlechter findet das Modell einzelne Angaben darin wieder. Anthropic rät deshalb, den Kontext wie eine knappe Ressource zu behandeln. Für den Betrieb heisst das: die richtigen zwei Seiten statt des ganzen Ordners.</p>
+        <p>Für ein KMU steckt hinter dem Begriff eine praktische Frage. Welche Regeln, Vorlagen und Beispiele soll die KI jedes Mal vor sich haben, ohne dass jemand sie neu eintippt? Wer das festlegt, arbeitet mit festen Anweisungen und abgelegtem Wissen. Ohne eine solche Ablage beginnt ein neuer Chat oft wieder bei null. Was ein Chat-Assistent im Büro heute kann und wo er aufhört, zeigt der Beitrag <a href="/praxis/claude-ki-im-kmu/">Claude KI im KMU</a>.</p>
+        <p>Die Tabelle ordnet vier Ansätze, die gern in einem Atemzug genannt werden. Die ersten zwei gehören nach unserer Einschätzung in den Büroalltag jedes KMU. Den dritten richtet die Person ein, die das KI-System pflegt, oder der Anbieter des Werkzeugs; den vierten machen fast nur Anbieter.</p>
+      </section>
+      <div class="praxis-tabelle" role="region" aria-labelledby="praxis-tabelle-2-titel" tabindex="0">
+        <table>
+          <caption id="praxis-tabelle-2-titel">Prompt, Kontext, Retrieval Augmented Generation, Fine-Tuning: was sich ändert</caption>
+          <thead>
+            <tr><th scope="col">Ansatz</th><th scope="col">Was sich ändert</th><th scope="col">Wer es im KMU macht</th><th scope="col">Wann es sich lohnt</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Prompt (Arbeitsanweisung)</th><td>Die Formulierung des Auftrags an das Modell, für eine einzelne Aufgabe</td><td>Jede Person, die mit der KI arbeitet</td><td>Immer, bei jeder Aufgabe im Alltag</td></tr>
+            <tr><th scope="row">Kontext (Context Engineering)</th><td>Was das Modell bei der Arbeit vor sich hat: Regeln, Wissen, Beispiele, Zwischenergebnisse</td><td>Wer das KI-System im Betrieb pflegt</td><td>Sobald dieselbe Aufgabe immer wieder kommt und die KI den Betrieb kennen soll</td></tr>
+            <tr><th scope="row">Retrieval Augmented Generation</th><td>Das System holt vor der Antwort passende Stellen aus abgelegten Dokumenten in den Kontext</td><td>Die Person, die das KI-System pflegt, oder der Anbieter des Werkzeugs</td><td>Wenn das Wissen in vielen Dokumenten steckt und aktuell bleiben muss</td></tr>
+            <tr><th scope="row">Fine-Tuning</th><td>Das Modell selbst wird mit zusätzlichen Daten weitertrainiert</td><td>Anbieter oder spezialisierte Dienstleister, kaum ein KMU selbst</td><td>Selten im KMU; wenn Stil oder Fachsprache in grossen Mengen gelernt werden sollen</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <section class="praxis-abschnitt" aria-labelledby="praxis-abschnitt-5">
+        <h2 id="praxis-abschnitt-5">Was darf in den Kontext, und was nie?</h2>
+        <p>Alles, was du auch einem Aussenstehenden ohne Vertrag geben würdest; alles andere erst nach einer Regel. BACS und EDÖB raten seit Oktober 2026 zu einer Prüfung vor jeder Eingabe. Stecken Personendaten, Kundendaten oder Geschäftsgeheimnisse im Text, anonymisierst du sie vorher. Als besonders heikel nennen die Behörden Kundendaten, Mitarbeitendendossiers, besonders schützenswerte Daten und Zugangsdaten zu Datenbanken mit Personendaten. Eingegebene Daten können künftige Modelle trainieren, wenn das nicht vertraglich ausgeschlossen ist. Zurückholen lassen sie sich kaum.</p>
+        <p>Für die Sitzungsnotiz aus dem Beispiel heisst das: Namen durch Rollen ersetzen, Kundennummern weglassen, die Preisliste nur im Firmenkonto anhängen. Ob deine Eingaben ins Training fliessen, hängt von Kontoart und Einstellungen des Werkzeugs ab. In der Ausbildung ist Datenschutz ab der ersten Stufe Teil des Programms; wie, steht in den <a href="/fragen/">Fragen und Antworten</a>.</p>
+        <p>Das Datenschutzgesetz gilt dabei direkt, auch wenn eine KI die Daten bearbeitet. Der EDÖB hat das im November 2023 festgehalten: Das Gesetz ist technologieneutral formuliert. Für Personendaten in einer Anweisung gilt also dasselbe Gesetz wie überall im Betrieb. Dazu kommt die Frage, was der Anbieter des Werkzeugs mit den Eingaben macht. Dieser Abschnitt ersetzt keine Rechtsberatung. Bei einem heiklen Fall ziehst du eine Fachperson für Datenschutz bei.</p>
+      </section>
+      <section class="praxis-abschnitt" aria-labelledby="praxis-abschnitt-6">
+        <h2 id="praxis-abschnitt-6">Wie lerne ich gute Prompts, und wann lohnt sich ein Kurs?</h2>
+        <p>Zuerst mit den Leitfäden der Hersteller, die frei zugänglich sind. OpenAI, Anthropic und Microsoft veröffentlichen eigene Anleitungen zum Schreiben von Anweisungen. Wer Prompting lernen will, findet dort die Technik. Was dort nicht steht, ist dein Betrieb.</p>
+        <p>Ein Kurs lohnt sich nach unserer Einschätzung nur, wenn du darin an eigenen Aufgaben übst: an deiner Offerte, deinem Inserat, deiner Sitzungsnotiz. Mit fremden Beispielen lernst du das Handwerk; den eigenen Fall musst du danach selbst übertragen. Ein Prompt-Engineering-Kurs, der nur Formulierungen übt, endet dort, wo dieser Artikel endet: an der Grenze des Kontexts. Wer im Team welche Tiefe braucht, zeigt der Beitrag <a href="/praxis/ki-kompetenz-im-betrieb-aufbauen/">KI-Kompetenz im Betrieb aufbauen</a>.</p>
+        <p>Welche Formate es in der Schweiz gibt, vom Online-Kurs bis zum Hochschullehrgang, vergleicht der Beitrag <a href="/praxis/ki-weiterbildung-schweiz/">KI-Weiterbildung Schweiz</a>. Dort stehen auch Zeitaufwand und Zulassung je Format.</p>
+        <p>In der <a href="/ausbildung/">KI-Manager-Ausbildung</a> heisst die erste Stufe KI-Anwender. Dort baust du deine eigene KI-Umgebung auf, arbeitest datenschutzkonform mit KI-Systemen und baust erste eigene Assistenten, die du sicher einsetzt. Geübt wird an deinen Abläufen, in einer Kleingruppe, mit Support dazwischen. Den Ablauf zeigt die Seite zur Ausbildung, dort steht auch, wo du die Kosten findest.</p>
+      </section>
+      <section class="praxis-abschnitt" aria-labelledby="praxis-abschnitt-7">
+        <h2 id="praxis-abschnitt-7">Wo stossen gute Prompts im Betrieb an Grenzen?</h2>
+        <p>Dort, wo dieselbe Aufgabe jede Woche kommt und jedes Mal dieselbe Erklärung braucht. Preisliste, Schreibregeln, das Muster der letzten Offerte: Wer das zum zwanzigsten Mal in den Chat kopiert, hat kein Formulierungsproblem. Er hat ein Ablageproblem. Hier beginnt der Schritt vom Prompt zum System.</p>
+        <p>Ein KI-Betriebssystem legt genau diesen Kontext dauerhaft ab: Firmenwissen, feste Arbeitsanweisungen und Prüfregeln, auf einem normalen Arbeitsplatzrechner ohne eigene Server. Die KI muss dann nicht jedes Mal neu erfahren, wie deine Firma schreibt und rechnet. Wie es aufgebaut wird, steht hier bewusst nicht; woraus es besteht, zeigt die Seite zum <a href="/leistungen/ki-betriebssystem/">KI-Betriebssystem</a>. Erledigt ein Baustein eines solchen Systems eine Aufgabe von Anfang bis Ende selbst, spricht man von einem KI-Agenten.</p>
+        <p>Dein erster Schritt dauert zehn Minuten. Nimm die Aufgabe, die du diese Woche am häufigsten in den Chat tippst. Schreib sie einmal mit allen vier Bausteinen auf, mit einem echten Beispiel aus deinem Betrieb, ohne Namen. Prüfe das Ergebnis gegen das Original und notiere, was du der KI dafür erklären musstest. Diese Notiz ist der Anfang deines Kontexts, und oft auch die erste Idee für ein eigenes Werkzeug.</p>
+        <p>Stell dir vor, dieser Kontext liegt dauerhaft bereit: Der Entwurf kommt im Ton deines Hauses zurück, und du prüfst und entscheidest. Den Weg zum eigenen System wählst du in Ruhe; Beispiele aus anderen Betrieben zeigen wir dir gern im Infogespräch.</p>
+      </section>
+      </div>
+      <section class="praxis-begriffe" aria-labelledby="praxis-begriffe-titel">
+        <h2 id="praxis-begriffe-titel">Begriffe kurz erklärt</h2>
+        <dl class="praxis-begriffsliste">
+          <dt>Prompt</dt>
+          <dd>Die Eingabe an eine KI, bei Microsoft auf Deutsch Eingabeaufforderung: eine Anweisung oder Frage, mit der du dem Assistenten sagst, was du willst. Im Betrieb reicht das Wort Arbeitsanweisung.</dd>
+          <dt>Prompt Engineering</dt>
+          <dd>Das Handwerk, eine Arbeitsanweisung so zu bauen, dass das Ergebnis brauchbar und prüfbar wird. OpenAI beschreibt es als das Schreiben wirksamer Anweisungen an ein Modell.</dd>
+          <dt>Systemanweisung</dt>
+          <dd>Eine Anweisung, die vor jedem Gespräch gilt und Rolle, Regeln und Ton festlegt. Bei OpenAI heisst sie Entwicklernachricht und hat Vorrang vor der Eingabe der Nutzerin.</dd>
+          <dt>Kontext</dt>
+          <dd>Alles, was das Modell im Moment der Antwort vor sich hat: deine Anweisung, angehängte Unterlagen, Beispiele, Regeln und die bisherigen Antworten im Gespräch.</dd>
+          <dt>Kontextfenster</dt>
+          <dd>Die Menge an Text, die ein Modell gleichzeitig lesen und berücksichtigen kann, eine Art Arbeitsgedächtnis. Je voller es ist, desto schlechter findet das Modell einzelne Angaben darin wieder.</dd>
+          <dt>Context Engineering</dt>
+          <dd>Die Pflege des gesamten Kontexts statt nur der Anweisung: Welche Angaben soll das Modell bei dieser Aufgabe sehen, und welche nicht? Ziel ist laut Anthropic die kleinste Menge an aussagekräftigen Angaben.</dd>
+          <dt>Beispiel im Prompt (Few-Shot)</dt>
+          <dd>Ein oder mehrere gelungene Muster in der Anweisung, an denen sich das Modell orientiert, etwa eine frühere Offerte. OpenAI empfiehlt einige Eingabe-Ausgabe-Paare, um das Modell ohne Fine-Tuning zu steuern.</dd>
+          <dt>Prüfkriterium</dt>
+          <dd>Die Frage, woran du vor der Weitergabe erkennst, dass ein Ergebnis stimmt: gegen welche Quelle, in welcher Form, mit welchen Pflichtangaben. Anthropic rät, Erfolgskriterien festzulegen, bevor an der Anweisung gefeilt wird.</dd>
+          <dt>Halluzination</dt>
+          <dd>Eine Angabe, die das Modell erfindet, weil es aus Mustern schreibt und kein Wissensspeicher ist. BACS und EDÖB raten deshalb, KI-Ergebnisse kritisch zu prüfen.</dd>
+          <dt>Token</dt>
+          <dd>Die kleinste Einheit, in der ein Modell Text verarbeitet: ein Wort, ein Wortteil oder ein Zeichen. Auch das Kontextfenster wird in Token gemessen.</dd>
+          <dt>Retrieval Augmented Generation</dt>
+          <dd>Ein Verfahren, bei dem das System vor der Antwort passende Stellen aus abgelegten Dokumenten holt und dem Modell in den Kontext legt. So nutzt es Wissen, das nicht in seinem Training steckt.</dd>
+          <dt>Fine-Tuning</dt>
+          <dd>Das Weitertrainieren eines fertigen Modells mit zusätzlichen Daten, damit es Muster oder Stil daraus übernimmt. Das ist Sache der Anbieter oder spezialisierter Dienstleister; im Büroalltag eines KMU kommt es kaum vor.</dd>
+        </dl>
+      </section>
+      <section class="praxis-bewusst-nicht" aria-labelledby="praxis-bewusst-nicht-titel">
+        <h2 id="praxis-bewusst-nicht-titel">Was dieser Artikel bewusst nicht zeigt</h2>
+        <p>Wie der Kontext deines Betriebs dauerhaft abgelegt, gepflegt und an Werkzeuge angebunden wird, steht hier nicht, und fertige Vorlagen für Offerten, Mails und Protokolle auch nicht. Die Ablage für dein Firmenwissen legst du in den ersten beiden Sessions der KI-Manager-Ausbildung an, zusammen mit einer ersten Datenquelle aus deinem Betrieb. Dafür kannst du ab heute jede Anweisung mit vier Bausteinen schreiben und weisst, wo sie an ihre Grenze kommt.</p>
+        <p>Wie das im eigenen Betrieb gebaut wird, lernst du in der <a href="/ausbildung/"><span class="ganz">KI-Manager-</span>Ausbildung</a>.</p>
+      </section>
+    </div>
+  </article>
+  <section class="praxis-aufruf" id="gespraech" aria-labelledby="praxis-aufruf-titel" data-fingerabdruck="aus">
+    <div class="rahmen rahmen-schmal">
+      <h2 id="praxis-aufruf-titel">Sprich mit uns über deinen Betrieb.</h2>
+      <p class="praxis-kosten">Was in der KI-Manager-Ausbildung enthalten ist und wo du die Kosten findest, steht unter <a href="/ausbildung/#kosten">Leistungen und Kosten</a>.</p>
+      <div class="knopfreihe">
+        <a class="knopf" href="https://anmeldung.ki-manager-ausbildung.ch/">Jetzt anmelden</a>
+        <a class="knopf knopf-leise" href="https://bookings.cloud.microsoft/book/Grobanalyse@swiss-lean.ch/s/bb764048-fe34-4ce4-ada8-b9b99915b2b5/" target="_blank" rel="noopener noreferrer" aria-describedby="hinweis-neuer-tab">Infogespräch per Teams buchen</a>
+        <a class="knopf knopf-leise" href="tel:+41554153333">Telefon 055 415 33 33</a>
+      </div>
+      <p class="hinweis">"Jetzt anmelden" führt auf die Anmeldeseite. Der Teams-Knopf öffnet den Buchungskalender von Microsoft Bookings in einem neuen Tab. Was dabei mit deinen Angaben geschieht, steht unter <a href="/datenschutz/">Datenschutz</a>.</p>
+    </div>
+  </section>
+  <section class="praxis-fragen" aria-labelledby="praxis-fragen-titel">
+    <div class="rahmen rahmen-schmal">
+      <h2 id="praxis-fragen-titel">Häufige Fragen</h2>
+      <h3>Was heisst Prompt Engineering auf Deutsch?</h3>
+      <p>Microsoft übersetzt Prompt mit Eingabeaufforderung, Engineering steht für das gezielte Bauen dieser Anweisung. Im Betrieb reicht das Wort Arbeitsanweisung an die KI.</p>
+      <h3>Brauche ich für gute Prompts Programmierkenntnisse?</h3>
+      <p>Nein. Eine Arbeitsanweisung schreibst du in normaler Sprache, wie eine Mail an eine neue Mitarbeiterin. Was zählt, ist dein Wissen über den Ablauf, den Fall und das gewünschte Ergebnis.</p>
+      <h3>Was ist der Unterschied zwischen Prompt Engineering und Retrieval Augmented Generation?</h3>
+      <p>Beim Prompt formulierst du die Anweisung selbst. Bei Retrieval Augmented Generation holt das System vor der Antwort passende Stellen aus abgelegten Dokumenten und legt sie dem Modell in den Kontext. Das eine ist Handwerk an der Anweisung, das andere ein Baustein eines Systems, das die Dokumente deines Betriebs kennt.</p>
+      <h3>Wie schreibe ich gute Prompts für Microsoft 365 Copilot?</h3>
+      <p>Mit den vier Bausteinen Auftrag, Kontext, Beispiel und Prüfkriterium. Microsoft selbst empfiehlt für Copilot vier Elemente: Ziel, Kontext, Quelle und Erwartungen. Ziel und Erwartungen gehören zum Auftrag, die Quelle liefert Beispiel und Unterlagen; das Prüfkriterium ergänzt du selbst. Je nach Konto greift Copilot als Quelle auch auf Arbeitsmails, Chats und Dateien zu.</p>
+      <h3>Kann ich Prompting kostenlos lernen?</h3>
+      <p>Ja, die Grundlagen stehen in den frei zugänglichen Leitfäden von OpenAI, Anthropic und Microsoft. Übe damit an einer eigenen Aufgabe, etwa einer Sitzungsnotiz ohne Namen, und prüfe jedes Ergebnis gegen das Original. Was dir kein Leitfaden gibt, ist der Kontext deines Betriebs; den legst du selbst an.</p>
+    </div>
+  </section>
+  <section class="praxis-autorkasten" aria-label="Autor" data-fingerabdruck="aus">
+    <div class="rahmen rahmen-schmal praxis-autor-raster">
+      <img class="praxis-portraet" src="/bilder/personen/stefan-bischof-240.webp" width="96" height="96" alt="Porträt von Stefan Bischof" loading="lazy" decoding="async">
+      <div>
+        <p class="praxis-autor-name"><a href="/ueber/stefan-bischof/">Stefan Bischof</a></p>
+        <p class="praxis-autor-rolle">Stellvertretender Geschäftsführer</p>
+        <p>Stefan Bischof ist stellvertretender Geschäftsführer der swissLean AG. Er verantwortet die Inhalte der KI-Manager-Ausbildung.</p>
+        <p class="praxis-ki-hinweis">Mit KI-Unterstützung erstellt, von Stefan Bischof geprüft.</p>
+        <p class="praxis-datum">Veröffentlicht am <time datetime="2026-12-31">31.12.2026</time></p>
+      </div>
+    </div>
+  </section>
+  <section class="praxis-verwandt" aria-labelledby="praxis-verwandt-titel" data-fingerabdruck="aus">
+    <div class="rahmen">
+      <h2 id="praxis-verwandt-titel">Verwandte Artikel</h2>
+      <ul class="praxis-liste" role="list">
+        <li class="praxis-kachel"><a href="/praxis/claude-ki-im-kmu/" data-rubrik="fragen-aus-dem-kurs"><picture class="praxis-kachel-bild"><source type="image/avif" srcset="/bilder/praxis/claude-ki-im-kmu-480.avif 480w, /bilder/praxis/claude-ki-im-kmu-800.avif 800w, /bilder/praxis/claude-ki-im-kmu-1200.avif 1200w" sizes="(min-width: 72rem) 23rem, (min-width: 42rem) 50vw, 100vw"><img src="/bilder/praxis/claude-ki-im-kmu-800.webp" srcset="/bilder/praxis/claude-ki-im-kmu-480.webp 480w, /bilder/praxis/claude-ki-im-kmu-800.webp 800w, /bilder/praxis/claude-ki-im-kmu-1200.webp 1200w" sizes="(min-width: 72rem) 23rem, (min-width: 42rem) 50vw, 100vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture><span class="praxis-kachel-meta">Fragen aus dem Kurs · <time datetime="2026-12-08">08.12.2026</time></span><h3 class="praxis-kachel-titel">Claude KI im KMU: was sie im Büroalltag kann und was nicht</h3><span class="praxis-kachel-text">Was Claude KI im Büro eines Schweizer KMU kann: Dokumente lesen, Texte überarbeiten, Tabellen auswerten. Dazu Grenzen, Datenweg und die Kontoart ohne Training.</span></a></li>
+        <li class="praxis-kachel"><a href="/praxis/ki-kompetenz-im-betrieb-aufbauen/" data-rubrik="tipps"><picture class="praxis-kachel-bild"><source type="image/avif" srcset="/bilder/praxis/ki-kompetenz-im-betrieb-aufbauen-480.avif 480w, /bilder/praxis/ki-kompetenz-im-betrieb-aufbauen-800.avif 800w, /bilder/praxis/ki-kompetenz-im-betrieb-aufbauen-1200.avif 1200w" sizes="(min-width: 72rem) 23rem, (min-width: 42rem) 50vw, 100vw"><img src="/bilder/praxis/ki-kompetenz-im-betrieb-aufbauen-800.webp" srcset="/bilder/praxis/ki-kompetenz-im-betrieb-aufbauen-480.webp 480w, /bilder/praxis/ki-kompetenz-im-betrieb-aufbauen-800.webp 800w, /bilder/praxis/ki-kompetenz-im-betrieb-aufbauen-1200.webp 1200w" sizes="(min-width: 72rem) 23rem, (min-width: 42rem) 50vw, 100vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture><span class="praxis-kachel-meta">Tipps · <time datetime="2026-12-09">09.12.2026</time></span><h3 class="praxis-kachel-titel"><span class="ganz">KI-Kompetenz</span> im Betrieb aufbauen: Stufen, Rollen, Regeln</h3><span class="praxis-kachel-text">KI-Kompetenz im Unternehmen aufbauen: was in der Schweiz gilt, welche drei Stufen ein KMU braucht und was die Person können muss, die das System betreut.</span></a></li>
+        <li class="praxis-kachel"><a href="/praxis/ki-schulung-mitarbeiter/" data-rubrik="tipps"><picture class="praxis-kachel-bild"><source type="image/avif" srcset="/bilder/praxis/ki-schulung-mitarbeiter-480.avif 480w, /bilder/praxis/ki-schulung-mitarbeiter-800.avif 800w, /bilder/praxis/ki-schulung-mitarbeiter-1200.avif 1200w" sizes="(min-width: 72rem) 23rem, (min-width: 42rem) 50vw, 100vw"><img src="/bilder/praxis/ki-schulung-mitarbeiter-800.webp" srcset="/bilder/praxis/ki-schulung-mitarbeiter-480.webp 480w, /bilder/praxis/ki-schulung-mitarbeiter-800.webp 800w, /bilder/praxis/ki-schulung-mitarbeiter-1200.webp 1200w" sizes="(min-width: 72rem) 23rem, (min-width: 42rem) 50vw, 100vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture><span class="praxis-kachel-meta">Tipps · <time datetime="2026-12-12">12.12.2026</time></span><h3 class="praxis-kachel-titel"><span class="ganz">KI-Schulung</span> für Mitarbeiter: was sie abdecken muss</h3><span class="praxis-kachel-text">Ist eine KI-Schulung für Mitarbeiter in der Schweiz Pflicht? Was Art. 4 der EU-KI-Verordnung verlangt, welche vier Inhalte nötig sind und wie du sie nachweist.</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+  <aside class="buchen-leiste" aria-label="Anmelden, Infogespräch buchen oder anrufen">
+    <a class="knopf knopf-leise leiste-buchung" href="https://bookings.cloud.microsoft/book/Grobanalyse@swiss-lean.ch/s/bb764048-fe34-4ce4-ada8-b9b99915b2b5/" target="_blank" rel="noopener noreferrer" aria-describedby="hinweis-neuer-tab"><svg class="leiste-zeichen" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5h11v9H3z M14 10.5l6-3.5v10l-6-3.5"/></svg><span class="leiste-text"><span class="lang">Infogespräch per </span>Teams<span class="kurz"> buchen</span></span></a>
+    <a class="knopf knopf-leise leiste-buchung leiste-anruf" href="tel:+41554153333"><svg class="leiste-zeichen" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h3l1.5 4.5-2 1.5a10 10 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg><span class="leiste-text">Anrufen<span class="nummer"> 055 415 33 33</span></span></a>
+    <a class="knopf anmelde-knopf" href="https://anmeldung.ki-manager-ausbildung.ch/"><span class="anmelde-haupt">Jetzt anmelden</span> <span class="anmelde-unter">zur <span class="ganz">KI-Manager-</span>Ausbildung</span><span class="nur-vorlesen">, Anmeldung oder allgemeine Anfrage</span><svg class="anmelde-pfeil" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15 M13 6l6 6-6 6"/></svg></a>
+  </aside>
+
+<footer class="fuss">
+  <div class="rahmen fuss-raster">
+    <p class="fuss-firma"><strong>swissLean AG</strong><br>Churerstrasse 88, 8808 Pfäffikon SZ</p>
+    <nav class="fuss-spalte" aria-label="Leistungen">
+      <p class="fuss-titel"><a href="/leistungen/">Leistungen</a></p>
+      <ul class="fuss-leistungen">
+        <li><a href="/leistungen/prozessanalyse/">Prozessanalyse</a></li>
+        <li><a href="/leistungen/lean-management/">Lean Management</a></li>
+        <li><a href="/leistungen/automatisierung/">Automatisierung</a></li>
+        <li><a href="/ausbildung/">KI-Ausbildung</a></li>
+        <li><a href="/leistungen/ki-implementierung/">KI-Implementierung</a></li>
+        <li><a href="/leistungen/ki-betriebssystem/">KI-Betriebssystem</a></li>
+        <li><a href="/leistungen/digitale-transformation/">Digitale Transformation</a></li>
+        <li><a href="/leistungen/strategische-beratung/">Strategische Beratung</a></li>
+      </ul>
+    </nav>
+    <ul class="fuss-links">
+      <li><a href="https://anmeldung.ki-manager-ausbildung.ch/">Anmeldung und Anfrage</a></li>
+      <li><a href="/ausbildung/">Ausbildung</a></li>
+      <li><a href="/fragen/">Fragen und Antworten</a></li>
+      <li><a href="/praxis/">Praxis</a></li>
+      <li><a href="/free-content/">Kostenlos</a></li>
+      <li><a href="https://swiss-lean.ch/" target="_blank" rel="noopener noreferrer">swiss-lean.ch</a></li>
+      <li><a href="/datenschutz/">Datenschutz</a></li>
+      <li><a href="/impressum/">Impressum</a></li>
+    </ul>
+  </div>
+  <span id="hinweis-neuer-tab" hidden>(öffnet neuen Tab)</span>
+<!-- messung-fuss -->
+<p class="rahmen fuss-einwilligung"><button type="button" class="fuss-knopf" data-einwilligung-oeffnen hidden>Cookie-Einstellungen</button></p>
+<!-- /messung-fuss -->
+</footer>
+<link rel="stylesheet" href="/stil/menue.css">
+<!-- messung -->
+<div class="einwilligung" id="einwilligung" role="region" aria-labelledby="einwilligung-titel" tabindex="-1" hidden>
+  <div class="rahmen einwilligung-kasten">
+    <p class="nur-vorlesen" id="einwilligung-titel">Cookie-Einstellungen</p>
+    <p data-fassung="hinweis" hidden>Wir messen mit Google Analytics und Google Ads, wie du auf diese Seite kommst und welche Seiten zu Anfragen führen. Dafür setzt Google Cookies auf deinem Gerät. Du kannst das hier oder jederzeit unten auf jeder Seite unter «Cookie-Einstellungen» ablehnen. Microsoft Clarity, das aufzeichnet, wie du die Seite nutzt, laden wir nur mit «Einverstanden»; Microsoft nutzt die Clarity-Daten auch für eigene Zwecke, einschliesslich Werbung. Wir selbst setzen keine personalisierte Werbung ein. Mehr dazu unter <a href="/datenschutz/#reichweitenmessung">Datenschutz</a>.</p>
+    <p data-fassung="optin" hidden>Wir möchten mit Google Analytics, Google Ads und Microsoft Clarity messen, wie du die Seite nutzt. Microsoft nutzt die Clarity-Daten auch für eigene Zwecke, einschliesslich Werbung. Ohne Einwilligung laden wir keinen dieser Dienste. Ändern kannst du deine Wahl jederzeit unter «Cookie-Einstellungen». Mehr dazu unter <a href="/datenschutz/#reichweitenmessung">Datenschutz</a>.</p>
+    <div class="einwilligung-knoepfe">
+      <button type="button" class="knopf knopf-leise knopf-klein" data-einwilligung="messen">Einverstanden</button>
+      <button type="button" class="knopf knopf-leise knopf-klein" data-einwilligung="nein">Ablehnen</button>
+      <button type="button" class="knopf knopf-leise knopf-klein" data-einstellungen aria-expanded="false" aria-controls="einwilligung-einstellungen">Einstellungen</button>
+    </div>
+    <div class="einwilligung-einstellungen" id="einwilligung-einstellungen" hidden>
+      <p><label><input type="checkbox" checked disabled> <strong>Notwendig</strong> (immer an): speichert deine Auswahl für zwölf Monate.</label></p>
+      <p><label><input type="checkbox" data-messen> <strong>Reichweite und Werbewirkung messen</strong> (Schweiz: an, abwählbar; sonst: aus): Google Analytics 4, Google-Ads-Conversion-Messung und Microsoft Clarity. Microsoft nutzt die Clarity-Daten auch für eigene Zwecke, einschliesslich Werbung. Wir sehen, über welche Anzeige oder Seite Anfragen entstehen. Wer du bist, erfahren wir nur, wenn du uns eine Anfrage schickst.</label></p>
+      <p><strong>Personalisierte Werbung:</strong> setzen wir nicht ein.</p>
+      <p><button type="button" class="knopf knopf-leise knopf-klein" data-speichern>Auswahl speichern</button></p>
+    </div>
+  </div>
+</div>
+<script type="module" src="/skript/messung.mjs"></script>
+<!-- /messung -->
+</body>
+</html>
