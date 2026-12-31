@@ -76,7 +76,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/fragen-aus-dem-kurs/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/ki-im-kmu-beispiele/</loc>
@@ -227,6 +227,13 @@
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/prompt-engineering-einfach-erklaert-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ki-manager-ausbildung.ch/praxis/ki-beratung-kmu-oder-selbst-aufbauen/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/ki-beratung-kmu-oder-selbst-aufbauen-1600.webp</image:loc>
     </image:image>
   </url>
   <url>
