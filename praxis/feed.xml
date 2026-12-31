@@ -7,6 +7,13 @@
     <language>de-CH</language>
     <lastBuildDate>Thu, 31 Dec 2026 06:00:00 +0100</lastBuildDate>
     <item>
+      <title>KI-Nutzung in Schweizer KMU: wo die Betriebe stehen</title>
+      <link>https://ki-manager-ausbildung.ch/praxis/ki-nutzung-schweizer-kmu/</link>
+      <guid isPermaLink="true">https://ki-manager-ausbildung.ch/praxis/ki-nutzung-schweizer-kmu/</guid>
+      <pubDate>Thu, 31 Dec 2026 06:00:00 +0100</pubDate>
+      <description>Drei von vier befragten Schweizer KMU nutzen KI, gut ein Drittel gezielt. Was die Erhebungen 2026 zur KI-Nutzung in Schweizer KMU zeigen und wo du stehst.</description>
+    </item>
+    <item>
       <title>Prompt Engineering einfach erklärt: warum Kontext zählt</title>
       <link>https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/</link>
       <guid isPermaLink="true">https://ki-manager-ausbildung.ch/praxis/prompt-engineering-einfach-erklaert/</guid>
@@ -138,13 +145,6 @@
       <guid isPermaLink="true">https://ki-manager-ausbildung.ch/praxis/claude-ki-im-kmu/</guid>
       <pubDate>Tue, 08 Dec 2026 06:00:00 +0100</pubDate>
       <description>Was Claude KI im Büro eines Schweizer KMU kann: Dokumente lesen, Texte überarbeiten, Tabellen auswerten. Dazu Grenzen, Datenweg und die Kontoart ohne Training.</description>
-    </item>
-    <item>
-      <title>KI im KMU einführen: woran es in der Praxis scheitert</title>
-      <link>https://ki-manager-ausbildung.ch/praxis/ki-im-kmu-woran-es-in-der-praxis-scheitert/</link>
-      <guid isPermaLink="true">https://ki-manager-ausbildung.ch/praxis/ki-im-kmu-woran-es-in-der-praxis-scheitert/</guid>
-      <pubDate>Mon, 07 Dec 2026 06:00:00 +0100</pubDate>
-      <description>KI im KMU einführen heisst mehr als ChatGPT testen. Sieben Fehlerbilder mit Schweizer Zahlen zeigen, woran es scheitert und wie du dein Vorhaben prüfst.</description>
     </item>
   </channel>
 </rss>

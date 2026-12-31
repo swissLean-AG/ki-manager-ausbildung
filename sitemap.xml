@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/zahlen/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/erfahrungen/</loc>
@@ -119,6 +119,13 @@
     <lastmod>2026-12-14</lastmod>
     <image:image>
       <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/ki-schulung-mitarbeiter-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ki-manager-ausbildung.ch/praxis/ki-nutzung-schweizer-kmu/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/ki-nutzung-schweizer-kmu-1600.webp</image:loc>
     </image:image>
   </url>
   <url>
