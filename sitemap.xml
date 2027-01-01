@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/praxis/erfahrungen/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://ki-manager-ausbildung.ch/ueber/stefan-bischof/</loc>
@@ -269,6 +269,13 @@
     <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/ki-manager-ausbildung-oder-hochschullehrgang-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ki-manager-ausbildung.ch/praxis/rechnungen-kontrollieren-mit-ki-fensterbranche/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image>
+      <image:loc>https://ki-manager-ausbildung.ch/bilder/praxis/rechnungen-kontrollieren-mit-ki-fensterbranche-1600.webp</image:loc>
     </image:image>
   </url>
 </urlset>
